@@ -1,0 +1,408 @@
+html.dacar-fb-preview-document {
+    --dacar-fb-preview-background: #FFFFFF;
+    --dacar-fb-preview-text: #222222;
+    --dacar-fb-preview-muted: #666666;
+    --dacar-fb-preview-soft: #555555;
+    --dacar-fb-preview-party-border: #E0E0E0;
+    --dacar-fb-preview-header-rule: #D8D8D8;
+    --dacar-fb-preview-row-rule: #EEEEEE;
+    --dacar-fb-preview-footer-rule: #DEDEDE;
+    --dacar-fb-preview-watermark: #F1F2F4;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+html.dacar-fb-preview-document.dacar-fb-preview-preset-sky-blue {
+    --dacar-fb-preview-background: #A7D8F5;
+    --dacar-fb-preview-muted: #5A6470;
+    --dacar-fb-preview-soft: #46515C;
+    --dacar-fb-preview-party-border: #D3ECFA;
+    --dacar-fb-preview-header-rule: #C4E4F6;
+    --dacar-fb-preview-row-rule: #BFE0F2;
+    --dacar-fb-preview-footer-rule: #C8E6F7;
+    --dacar-fb-preview-watermark: #F2FAFE;
+}
+
+html.dacar-fb-preview-document body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 10mm 12mm 12mm 12mm;
+    overflow: hidden;
+    background: var(--dacar-fb-preview-background);
+    color: var(--dacar-fb-preview-text);
+    font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.28;
+    box-sizing: border-box;
+}
+
+html.dacar-fb-preview-document .fbv3-invoice,
+html.dacar-fb-preview-document .fbv3-invoice * {
+    box-sizing: border-box;
+}
+
+html.dacar-fb-preview-document .fbv3-invoice {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 260mm;
+    margin: 0;
+    background: var(--dacar-fb-preview-background);
+    color: var(--dacar-fb-preview-text);
+    overflow: hidden;
+}
+
+html.dacar-fb-preview-document .fbv3-watermark {
+    position: absolute;
+    left: 0;
+    top: 180mm;
+    width: 100%;
+    text-align: center;
+    color: var(--dacar-fb-preview-watermark);
+    font-size: 48pt;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 0;
+    transform: rotate(-18deg);
+    transform-origin: center center;
+}
+
+html.dacar-fb-preview-document .fbv3-top,
+html.dacar-fb-preview-document .fbv3-parties,
+html.dacar-fb-preview-document .fbv3-lines,
+html.dacar-fb-preview-document .fbv3-bottom-spacer,
+html.dacar-fb-preview-document .fbv3-summary,
+html.dacar-fb-preview-document .fbv3-footer {
+    position: relative;
+    z-index: 2;
+}
+
+html.dacar-fb-preview-document table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+html.dacar-fb-preview-document .fbv3-top {
+    width: 100%;
+    margin-bottom: 8mm;
+}
+
+html.dacar-fb-preview-document .fbv3-brand {
+    width: 48%;
+    vertical-align: top;
+}
+
+html.dacar-fb-preview-document .fbv3-logo-cell {
+    width: 100%;
+    padding-top: 6mm;
+    padding-bottom: 0;
+}
+
+html.dacar-fb-preview-document .dacar-fb-preview-logo-left {
+    text-align: left;
+}
+
+html.dacar-fb-preview-document .dacar-fb-preview-logo-center {
+    text-align: center;
+}
+
+html.dacar-fb-preview-document .fbv3-doc-spacer {
+    width: 48%;
+}
+
+html.dacar-fb-preview-document .fbv3-doc {
+    width: 52%;
+    vertical-align: top;
+    text-align: right;
+}
+
+html.dacar-fb-preview-document .fbv3-logo-text {
+    font-size: 18pt;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-title {
+    font-size: 17pt;
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 3mm;
+}
+
+html.dacar-fb-preview-document .fbv3-meta {
+    font-size: 8.8pt;
+    color: var(--dacar-fb-preview-soft);
+}
+
+html.dacar-fb-preview-document .fbv3-meta strong {
+    color: var(--dacar-fb-preview-text);
+    font-weight: 700;
+}
+
+html.dacar-fb-preview-document .fbv3-operation {
+    margin-top: 2mm;
+    font-size: 8pt;
+    color: var(--dacar-fb-preview-muted);
+    text-align: right;
+}
+
+html.dacar-fb-preview-document .fbv3-parties {
+    width: 100%;
+    margin-bottom: 10mm;
+}
+
+html.dacar-fb-preview-document .fbv3-party {
+    width: 50%;
+    vertical-align: top;
+    border: 0.2mm solid var(--dacar-fb-preview-party-border);
+    padding: 4mm;
+}
+
+html.dacar-fb-preview-document .fbv3-party-full {
+    width: 100%;
+}
+
+html.dacar-fb-preview-document .fbv3-party + .fbv3-party {
+    border-left: 0;
+}
+
+html.dacar-fb-preview-document .fbv3-party-title {
+    font-size: 8pt;
+    color: var(--dacar-fb-preview-muted);
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 2mm;
+}
+
+html.dacar-fb-preview-document .fbv3-party-name {
+    font-weight: 700;
+    font-size: 10pt;
+    margin-bottom: 1.5mm;
+}
+
+html.dacar-fb-preview-document .fbv3-kv {
+    margin: 0 0 0.8mm 0;
+    color: var(--dacar-fb-preview-soft);
+    overflow-wrap: anywhere;
+}
+
+html.dacar-fb-preview-document .fbv3-kv strong {
+    color: var(--dacar-fb-preview-text);
+    font-weight: 600;
+}
+
+html.dacar-fb-preview-document .fbv3-lines {
+    width: 100%;
+    margin-bottom: 7mm;
+    page-break-inside: auto;
+}
+
+html.dacar-fb-preview-document .fbv3-lines thead {
+    display: table-header-group;
+}
+
+html.dacar-fb-preview-document .fbv3-lines th {
+    padding: 0 1.5mm 2.5mm 1.5mm;
+    border-bottom: 0.25mm solid var(--dacar-fb-preview-header-rule);
+    font-size: 9pt;
+    color: var(--dacar-fb-preview-text);
+    text-align: left;
+}
+
+html.dacar-fb-preview-document .fbv3-lines td {
+    padding: 2.8mm 1.5mm;
+    border-bottom: 0.2mm solid var(--dacar-fb-preview-row-rule);
+    vertical-align: top;
+}
+
+html.dacar-fb-preview-document .fbv3-lines tr {
+    page-break-inside: avoid;
+}
+
+html.dacar-fb-preview-document .fbv3-desc {
+    width: auto;
+    overflow-wrap: anywhere;
+}
+
+html.dacar-fb-preview-document .fbv3-num {
+    width: 19mm;
+    text-align: right;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-price {
+    width: 25mm;
+    text-align: right;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-total {
+    width: 27mm;
+    text-align: right;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-line-name {
+    font-weight: 600;
+    color: var(--dacar-fb-preview-text);
+}
+
+html.dacar-fb-preview-document .fbv3-line-note {
+    margin-top: 0.8mm;
+    color: var(--dacar-fb-preview-muted);
+    font-size: 8pt;
+}
+
+html.dacar-fb-preview-document .fbv3-bottom-spacer {
+    width: 100%;
+}
+
+html.dacar-fb-preview-document .fbv3-bottom-spacer td {
+    font-size: 1pt;
+    line-height: 1pt;
+}
+
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-0 { height: 0; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-3 { height: 3mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-12 { height: 12mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-15 { height: 15mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-24 { height: 24mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-27 { height: 27mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-36 { height: 36mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-39 { height: 39mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-48 { height: 48mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-51 { height: 51mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-60 { height: 60mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-63 { height: 63mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-72 { height: 72mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-75 { height: 75mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-84 { height: 84mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-87 { height: 87mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-96 { height: 96mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-99 { height: 99mm; }
+html.dacar-fb-preview-document .dacar-fb-preview-spacer-108 { height: 108mm; }
+
+html.dacar-fb-preview-document .fbv3-summary {
+    width: 100%;
+    page-break-inside: avoid;
+    margin-top: 3mm;
+}
+
+html.dacar-fb-preview-document .fbv3-summary-left {
+    width: 38%;
+    vertical-align: top;
+    color: var(--dacar-fb-preview-muted);
+    font-size: 8pt;
+    padding-right: 8mm;
+}
+
+html.dacar-fb-preview-document .fbv3-summary-right {
+    width: 62%;
+    vertical-align: top;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary th,
+html.dacar-fb-preview-document .fbv3-tax-summary td {
+    padding: 1.2mm 0;
+    font-size: 8.5pt;
+    text-align: right;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary th {
+    color: var(--dacar-fb-preview-soft);
+    font-weight: 600;
+    border-bottom: 0.2mm solid var(--dacar-fb-preview-header-rule);
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary th:first-child,
+html.dacar-fb-preview-document .fbv3-tax-summary td:first-child {
+    text-align: left;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary .fbv3-tax-empty td {
+    color: transparent;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary .fbv3-tax-grand td {
+    border-top: 0.3mm solid var(--dacar-fb-preview-text);
+    padding-top: 2mm;
+    font-size: 10.5pt;
+    font-weight: 700;
+}
+
+html.dacar-fb-preview-document .fbv3-tax-summary .fbv3-tax-grand-label {
+    text-align: right;
+    padding-right: 5mm;
+}
+
+html.dacar-fb-preview-document .fbv3-totals {
+    width: 100%;
+}
+
+html.dacar-fb-preview-document .fbv3-totals td {
+    padding: 1.5mm 0;
+    font-size: 9.5pt;
+}
+
+html.dacar-fb-preview-document .fbv3-totals .k {
+    color: var(--dacar-fb-preview-soft);
+    text-align: right;
+    padding-right: 5mm;
+}
+
+html.dacar-fb-preview-document .fbv3-totals .v {
+    width: 32mm;
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html.dacar-fb-preview-document .fbv3-totals .grand td {
+    border-top: 0.3mm solid var(--dacar-fb-preview-text);
+    padding-top: 2.2mm;
+    font-size: 11pt;
+}
+
+html.dacar-fb-preview-document .fbv3-footer {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 0.2mm solid var(--dacar-fb-preview-footer-rule);
+    color: var(--dacar-fb-preview-muted);
+    font-size: 8pt;
+    page-break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+
+html.dacar-fb-preview-document .fb-bonitas-preview-free-watermark {
+    position: fixed;
+    left: 50%;
+    top: 54%;
+    z-index: 1;
+    pointer-events: none;
+    width: max-content;
+    max-width: none;
+    color: #F2FAFE;
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(-18deg);
+}

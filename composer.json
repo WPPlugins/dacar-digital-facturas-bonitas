@@ -1,0 +1,20 @@
+{
+    "name": "dacardigital/facturas-bonitas",
+    "description": "Dependencias de runtime del plugin Facturas Bonitas.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "ext-dom": "*",
+        "ext-mbstring": "*",
+        "dompdf/dompdf": "^3.1",
+        "sabberworm/php-css-parser": "9.0.0"
+    },
+    "config": {
+        "allow-plugins": {},
+        "platform": {
+            "php": "7.4.0"
+        },
+        "sort-packages": true
+    }
+}

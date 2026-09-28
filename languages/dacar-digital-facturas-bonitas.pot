@@ -1,0 +1,1001 @@
+# Copyright (C) 2026 Dacar Digital
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DACAR Digital Facturas Bonitas 0.3.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dacar-digital-facturas-bonitas\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-27T20:41:12+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dacar-digital-facturas-bonitas\n"
+
+#. Plugin Name of the plugin
+#: facturas-bonitas.php
+msgid "DACAR Digital Facturas Bonitas"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: facturas-bonitas.php
+msgid "https://dacardigital.com/facturas-bonitas/"
+msgstr ""
+
+#. Description of the plugin
+#: facturas-bonitas.php
+msgid "Genera localmente facturas simplificadas y documentos de cortesía en PDF para WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: facturas-bonitas.php
+msgid "Dacar Digital"
+msgstr ""
+
+#. Author URI of the plugin
+#: facturas-bonitas.php
+msgid "https://dacardigital.com/"
+msgstr ""
+
+#: admin/class-fb-admin.php:27
+#: admin/class-fb-admin.php:28
+#: includes/class-fb-privacy.php:44
+msgid "Facturas Bonitas"
+msgstr ""
+
+#: admin/class-fb-admin.php:38
+#: admin/class-fb-admin.php:39
+msgid "Ajustes generales"
+msgstr ""
+
+#: admin/class-fb-admin.php:47
+#: admin/class-fb-admin.php:48
+#: admin/views/pdfs-page.php:42
+msgid "Documentos"
+msgstr ""
+
+#: admin/class-fb-admin.php:910
+msgid "No tienes permisos para acceder a esta sección."
+msgstr ""
+
+#: admin/class-fb-admin.php:942
+msgid "No tienes permisos para buscar facturas."
+msgstr ""
+
+#: admin/class-fb-admin.php:945
+msgid "Nonce inválido para buscar facturas."
+msgstr ""
+
+#: admin/class-fb-admin.php:1040
+msgid "WooCommerce no esta activo. La busqueda de salidas PDF ligadas a pedidos no esta disponible en modo limitado."
+msgstr ""
+
+#: admin/class-fb-admin.php:1046
+msgid "Introduce un número de factura para cargar el PDF."
+msgstr ""
+
+#. translators: %s: requested document reference.
+#: admin/class-fb-admin.php:1054
+#, php-format
+msgid "No se encontró ningún documento con la referencia \"%s\"."
+msgstr ""
+
+#: admin/class-fb-admin.php:1062
+#: admin/class-fb-admin.php:1070
+msgid "No se pudo determinar el tipo de documento."
+msgstr ""
+
+#. translators: %s: courtesy document reference.
+#: admin/class-fb-admin.php:1101
+#, php-format
+msgid "Documento de cortesía %s encontrado."
+msgstr ""
+
+#. translators: %s: invoice reference.
+#: admin/class-fb-admin.php:1106
+#, php-format
+msgid "Factura %s encontrada."
+msgstr ""
+
+#: admin/class-fb-admin.php:1287
+msgid "WooCommerce no esta activo. Puedes seguir usando Facturas Bonitas en WordPress."
+msgstr ""
+
+#: admin/class-fb-admin.php:1292
+msgid "No tienes permisos para guardar estos ajustes."
+msgstr ""
+
+#: admin/class-fb-admin.php:1295
+msgid "Nonce inválido para guardar."
+msgstr ""
+
+#: admin/class-fb-admin.php:1306
+msgid "La serie no es válida. Usa uno o dos segmentos alfanuméricos de hasta 7 caracteres."
+msgstr ""
+
+#: admin/class-fb-admin.php:1309
+msgid "Ajustes Free guardados localmente."
+msgstr ""
+
+#: admin/class-fb-admin.php:1369
+msgid "No se pudo cargar el proveedor visual de Bonitas."
+msgstr ""
+
+#: admin/class-fb-admin.php:1372
+msgid "No se pudo cargar el preview modular de Bonitas."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:33
+msgid "Operativa documental"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:33
+msgid "Operativa por factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:35
+msgid "Carga un documento de cortesía emitido en el visor A4. Desde ahí puedes descargarlo o imprimirlo sin salir del panel."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:36
+msgid "Carga una factura emitida en el visor A4. Desde ahí puedes descargarla o imprimirla sin salir del panel."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:37
+msgid "Nº de documento"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:37
+msgid "Nº de factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:38
+msgid "Cargar documento"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:38
+msgid "Cargar factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:39
+#: admin/views/pdfs-page.php:84
+#: includes/class-fb-payload-wc.php:100
+#: includes/class-fb-payload.php:124
+msgid "Documento"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:39
+#: admin/views/pdfs-page.php:143
+#: templates/plantillas/minimal-free-v3.php:128
+msgid "Factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:40
+#: admin/views/settings-page.php:23
+#: admin/views/tab-documento-cortesia.php:26
+#: admin/views/tab-documento-cortesia.php:93
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:82
+msgid "Documento de cortesía"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:40
+msgid "Factura emitida"
+msgstr ""
+
+#. translators: %s: courtesy document reference.
+#: admin/views/partials/factura-cabina.php:44
+#, php-format
+msgid "Documento de cortesía %s cargado en DIN A4 a escala 2/3."
+msgstr ""
+
+#. translators: %s: invoice reference.
+#: admin/views/partials/factura-cabina.php:49
+#, php-format
+msgid "Factura %s cargada en DIN A4 a escala 2/3."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:53
+msgid "Carga un documento para verlo aquí sin salir del panel."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:54
+msgid "Carga una factura para verla aquí sin salir del panel."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:56
+msgid "Vista documental de documento de cortesía a escala A4"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:57
+msgid "Vista documental de factura a escala A4"
+msgstr ""
+
+#. translators: %s: courtesy document reference.
+#: admin/views/partials/factura-cabina.php:61
+#, php-format
+msgid "Documento de cortesía %s"
+msgstr ""
+
+#. translators: %s: invoice reference.
+#: admin/views/partials/factura-cabina.php:66
+#, php-format
+msgid "Factura %s"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:69
+msgid "Acciones del documento"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:69
+msgid "Acciones de factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:75
+msgid "Ciclo base"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:78
+msgid "WooCommerce no está activo. Puedes seguir usando documentos manuales de WordPress."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:90
+msgid "Cargando..."
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:123
+msgid "FACTURA"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:124
+msgid "FN/000001/2026"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:127
+#: admin/views/tab-general.php:191
+#: templates/plantillas/minimal-free-v3.php:768
+msgid "Emisor"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:128
+#: admin/views/pdfs-page.php:87
+#: templates/plantillas/minimal-free-v3.php:778
+msgid "Cliente"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:137
+#: templates/plantillas/minimal-free-v3.php:148
+msgid "Total factura"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:147
+#: admin/views/partials/factura-cabina.php:149
+#: includes/pdf-output/class-fb-pdf-my-account.php:51
+#: includes/pdf-output/class-fb-pdf-my-account.php:72
+#: includes/pdf-output/class-fb-pdf-print.php:107
+#: includes/pdf-output/class-fb-pdf-print.php:173
+msgid "Imprimir"
+msgstr ""
+
+#: admin/views/partials/factura-cabina.php:152
+#: admin/views/partials/factura-cabina.php:154
+#: admin/views/pdfs-page.php:159
+#: includes/pdf-output/class-fb-pdf-my-account.php:43
+#: includes/pdf-output/class-fb-pdf-my-account.php:66
+msgid "Descargar"
+msgstr ""
+
+#: admin/views/pdfs-page.php:41
+msgid "Gestión documental Free"
+msgstr ""
+
+#: admin/views/pdfs-page.php:43
+msgid "Consulta documentos emitidos y trabaja con la cabina A4 sin salir de WordPress."
+msgstr ""
+
+#: admin/views/pdfs-page.php:47
+msgid "Vistas de documentos"
+msgstr ""
+
+#: admin/views/pdfs-page.php:49
+msgid "Cabina A4"
+msgstr ""
+
+#: admin/views/pdfs-page.php:53
+msgid "Documentos emitidos"
+msgstr ""
+
+#: admin/views/pdfs-page.php:65
+msgid "Listado simple"
+msgstr ""
+
+#: admin/views/pdfs-page.php:66
+msgid "Documentos localizados"
+msgstr ""
+
+#. translators: 1: first visible document, 2: last visible document, 3: total documents.
+#: admin/views/pdfs-page.php:72
+#, php-format
+msgid "%1$d–%2$d de %3$d"
+msgstr ""
+
+#: admin/views/pdfs-page.php:85
+msgid "Pedido"
+msgstr ""
+
+#: admin/views/pdfs-page.php:86
+#: templates/plantillas/minimal-free-v3.php:760
+msgid "Fecha"
+msgstr ""
+
+#: admin/views/pdfs-page.php:88
+msgid "Acciones"
+msgstr ""
+
+#: admin/views/pdfs-page.php:94
+msgid "Todavía no hay documentos emitidos con PDF disponible."
+msgstr ""
+
+#: admin/views/pdfs-page.php:143
+msgid "Cortesía"
+msgstr ""
+
+#: admin/views/pdfs-page.php:158
+#: includes/pdf-output/class-fb-pdf-my-account.php:38
+msgid "Ver"
+msgstr ""
+
+#: admin/views/pdfs-page.php:161
+msgid "Descarga no disponible"
+msgstr ""
+
+#: admin/views/pdfs-page.php:173
+msgid "Paginación de documentos"
+msgstr ""
+
+#: admin/views/pdfs-page.php:192
+msgid "Anterior"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages.
+#: admin/views/pdfs-page.php:195
+#, php-format
+msgid "Página %1$d de %2$d"
+msgstr ""
+
+#: admin/views/pdfs-page.php:199
+msgid "Siguiente"
+msgstr ""
+
+#: admin/views/settings-page.php:7
+msgid "Facturas Bonitas - Ajustes"
+msgstr ""
+
+#: admin/views/settings-page.php:8
+msgid "Configura la apariencia y las líneas documentales Free integradas con WooCommerce."
+msgstr ""
+
+#: admin/views/settings-page.php:21
+#: admin/views/tab-general.php:59
+msgid "Generales"
+msgstr ""
+
+#: admin/views/settings-page.php:22
+#: admin/views/tab-facturas.php:13
+msgid "Facturas"
+msgstr ""
+
+#: admin/views/settings-page.php:24
+msgid "Plantillas"
+msgstr ""
+
+#: admin/views/settings-page.php:25
+msgid "Bonitas"
+msgstr ""
+
+#: admin/views/settings-page.php:44
+msgid "Plantilla Free"
+msgstr ""
+
+#: admin/views/settings-page.php:45
+msgid "Esta edición utiliza exclusivamente la plantilla Minimal Free."
+msgstr ""
+
+#: admin/views/settings-page.php:50
+#: admin/views/settings-page.php:52
+#: admin/views/settings-page.php:196
+#: admin/views/settings-page.php:212
+#: includes/class-fb-templates.php:22
+#: includes/class-fb-templates.php:23
+#: includes/class-fb-templates.php:48
+msgid "Minimal Free"
+msgstr ""
+
+#: admin/views/settings-page.php:58
+msgid "Conoce Facturas Bonitas Premium"
+msgstr ""
+
+#: admin/views/settings-page.php:59
+msgid "Accede a la demo y descubre cómo podrían quedar tus facturas con las opciones de diseño Premium."
+msgstr ""
+
+#: admin/views/settings-page.php:60
+#: admin/views/settings-page.php:184
+msgid "Acceder a la demo"
+msgstr ""
+
+#: admin/views/settings-page.php:67
+msgid "No se pudo cargar el estado de la licencia."
+msgstr ""
+
+#: admin/views/settings-page.php:73
+msgid "Diseño no disponible temporalmente"
+msgstr ""
+
+#: admin/views/settings-page.php:74
+msgid "La validación de seguridad no permite editar ni previsualizar el diseño en esta petición. Los ajustes guardados permanecen intactos."
+msgstr ""
+
+#: admin/views/settings-page.php:101
+msgid "Logo"
+msgstr ""
+
+#: admin/views/settings-page.php:104
+msgid "El logo de esta edición es texto y puede alinearse a la izquierda o al centro."
+msgstr ""
+
+#: admin/views/settings-page.php:106
+msgid "Texto del logo"
+msgstr ""
+
+#: admin/views/settings-page.php:110
+msgid "Alineación"
+msgstr ""
+
+#: admin/views/settings-page.php:113
+msgid "Izquierda"
+msgstr ""
+
+#: admin/views/settings-page.php:114
+msgid "Centro"
+msgstr ""
+
+#: admin/views/settings-page.php:123
+msgid "Tipografías"
+msgstr ""
+
+#: admin/views/settings-page.php:127
+msgid "La edición Free utiliza DejaVu Sans como tipografía fija y predeterminada."
+msgstr ""
+
+#: admin/views/settings-page.php:133
+msgid "Colores"
+msgstr ""
+
+#: admin/views/settings-page.php:136
+msgid "Elige un estilo de fondo."
+msgstr ""
+
+#: admin/views/settings-page.php:140
+msgid "Blanco"
+msgstr ""
+
+#: admin/views/settings-page.php:144
+msgid "Azul cielo"
+msgstr ""
+
+#: admin/views/settings-page.php:152
+msgid "Pie de página"
+msgstr ""
+
+#: admin/views/settings-page.php:155
+#: templates/plantillas/minimal-free-v3.php:186
+msgid "Factura creada con Facturas Bonitas by Dacar Digital"
+msgstr ""
+
+#: admin/views/settings-page.php:156
+msgid "El pie de la edición Free es fijo."
+msgstr ""
+
+#: admin/views/settings-page.php:162
+msgid "Marca de agua"
+msgstr ""
+
+#: admin/views/settings-page.php:168
+msgid "Mostrar marca de agua"
+msgstr ""
+
+#: admin/views/settings-page.php:172
+msgid "Texto"
+msgstr ""
+
+#: admin/views/settings-page.php:175
+msgid "Máximo 20 caracteres, incluidos los espacios. Se convierten siempre a mayúsculas."
+msgstr ""
+
+#: admin/views/settings-page.php:176
+msgid "El modo, tamaño y ángulo son fijos."
+msgstr ""
+
+#: admin/views/settings-page.php:182
+msgid "Prueba el diseño Premium"
+msgstr ""
+
+#: admin/views/settings-page.php:183
+msgid "Descubre más opciones de diseño en la demo Premium."
+msgstr ""
+
+#: admin/views/settings-page.php:191
+msgid "Diseña tu factura"
+msgstr ""
+
+#: admin/views/settings-page.php:194
+msgid "Guardar ajustes"
+msgstr ""
+
+#: admin/views/settings-page.php:200
+msgid "Empieza por lo esencial"
+msgstr ""
+
+#: admin/views/settings-page.php:201
+msgid "Ajusta las opciones disponibles y comprueba el resultado en la vista previa local."
+msgstr ""
+
+#: admin/views/settings-page.php:209
+msgid "Vista previa local"
+msgstr ""
+
+#: admin/views/settings-page.php:214
+msgid "Actualizar vista previa"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:16
+msgid "Incluida en Free"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:18
+msgid "Activo"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:19
+msgid "Inactivo"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:25
+msgid "Documento no fiscal"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:27
+msgid "Activa un comprobante visual de la compra para los casos en los que no deba emitirse una factura desde esta configuración."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:31
+msgid "Estado"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:33
+msgid "Activación local Free"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:43
+msgid "Activación"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:44
+msgid "Usar documento de cortesía"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:45
+msgid "La activación guarda tu preferencia. No genera documentos ni cambia la numeración al guardar estos ajustes."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:75
+msgid "Activar documento de cortesía"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:76
+msgid "Activa localmente el documento de cortesía para los nuevos pedidos."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:87
+#: admin/views/tab-documento-cortesia.php:90
+msgid "Inactiva"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:94
+msgid "Utiliza una serie propia fija. Esta línea es no fiscal y permanece separada de las series legales."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:97
+msgid "Serie recomendada"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:100
+msgid "La serie Free DCFR/ está reservada y no se puede editar."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:106
+msgid "Vista previa actual"
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:108
+msgid "Numeración Free fija de cuatro dígitos, con un máximo de 9.999 documentos por serie y ejercicio."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:115
+msgid "El documento de cortesía no tiene validez fiscal y no sustituye a una factura. Es un comprobante de la compra."
+msgstr ""
+
+#: admin/views/tab-documento-cortesia.php:119
+#: admin/views/tab-general.php:178
+msgid "Guardar cambios"
+msgstr ""
+
+#: admin/views/tab-facturas.php:14
+msgid "Factura simplificada Free"
+msgstr ""
+
+#: admin/views/tab-facturas.php:15
+msgid "WooCommerce genera automáticamente una factura simplificada local cuando se completa el pedido y el documento de cortesía no está activo."
+msgstr ""
+
+#: admin/views/tab-facturas.php:19
+msgid "Línea fiscal"
+msgstr ""
+
+#: admin/views/tab-facturas.php:21
+#: admin/views/tab-facturas.php:37
+msgid "Activa por defecto"
+msgstr ""
+
+#: admin/views/tab-facturas.php:24
+msgid "Capacidad anual"
+msgstr ""
+
+#: admin/views/tab-facturas.php:26
+msgid "Por serie y ejercicio"
+msgstr ""
+
+#: admin/views/tab-facturas.php:32
+msgid "Numeración Free"
+msgstr ""
+
+#: admin/views/tab-facturas.php:33
+msgid "La serie FSFR y sus cuatro dígitos están reservados para evitar colisiones. No requieren configuración."
+msgstr ""
+
+#: admin/views/tab-facturas.php:38
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:83
+#: includes/class-fb-invoice.php:89
+#: includes/class-fb-invoice.php:97
+#: includes/class-fb-invoice.php:148
+msgid "Factura simplificada"
+msgstr ""
+
+#: admin/views/tab-facturas.php:39
+msgid "Utiliza los datos del pedido y los impuestos calculados por WooCommerce. El PDF se genera y se conserva localmente."
+msgstr ""
+
+#: admin/views/tab-facturas.php:41
+msgid "Vista previa de numeración"
+msgstr ""
+
+#: admin/views/tab-facturas.php:43
+msgid "Serie fija FSFR, cuatro dígitos y ejercicio."
+msgstr ""
+
+#: admin/views/tab-general.php:27
+msgid "Razón social"
+msgstr ""
+
+#: admin/views/tab-general.php:28
+msgid "NIF/CIF"
+msgstr ""
+
+#: admin/views/tab-general.php:29
+#: templates/plantillas/minimal-free-v3.php:771
+#: templates/plantillas/minimal-free-v3.php:781
+msgid "Dirección"
+msgstr ""
+
+#: admin/views/tab-general.php:30
+msgid "Ciudad"
+msgstr ""
+
+#: admin/views/tab-general.php:31
+msgid "Provincia"
+msgstr ""
+
+#: admin/views/tab-general.php:32
+msgid "Código postal"
+msgstr ""
+
+#: admin/views/tab-general.php:33
+msgid "País"
+msgstr ""
+
+#: admin/views/tab-general.php:51
+msgid "Perfil listo"
+msgstr ""
+
+#: admin/views/tab-general.php:52
+msgid "Configuración pendiente"
+msgstr ""
+
+#: admin/views/tab-general.php:60
+msgid "Datos generales del emisor"
+msgstr ""
+
+#: admin/views/tab-general.php:61
+msgid "Aquí defines la identidad fiscal y los datos de contacto del emisor que aparecerán en tus documentos."
+msgstr ""
+
+#: admin/views/tab-general.php:65
+msgid "Perfil del emisor"
+msgstr ""
+
+#: admin/views/tab-general.php:70
+msgid "Datos obligatorios"
+msgstr ""
+
+#: admin/views/tab-general.php:72
+#: admin/views/tab-general.php:115
+msgid "Identidad fiscal"
+msgstr ""
+
+#: admin/views/tab-general.php:85
+msgid "Datos del emisor"
+msgstr ""
+
+#: admin/views/tab-general.php:86
+msgid "Estos datos se usarán como emisor en los documentos y en sus salidas PDF; conviene dejarlos cerrados antes de validar diseño o lanzar documentos reales."
+msgstr ""
+
+#. translators: 1: completed required fields, 2: total required fields.
+#: admin/views/tab-general.php:91
+#, php-format
+msgid "%1$d de %2$d campos obligatorios"
+msgstr ""
+
+#: admin/views/tab-general.php:116
+msgid "Los datos principales que aparecerán en la cabecera del documento."
+msgstr ""
+
+#: admin/views/tab-general.php:120
+msgid "Razón social / Nombre y apellidos *"
+msgstr ""
+
+#: admin/views/tab-general.php:125
+msgid "NIF/CIF *"
+msgstr ""
+
+#: admin/views/tab-general.php:133
+msgid "Dirección fiscal"
+msgstr ""
+
+#: admin/views/tab-general.php:134
+msgid "Se usa en la cabecera legal del emisor y conviene dejarla completa antes de generar documentos reales."
+msgstr ""
+
+#: admin/views/tab-general.php:138
+msgid "Dirección completa *"
+msgstr ""
+
+#: admin/views/tab-general.php:142
+msgid "Ciudad *"
+msgstr ""
+
+#: admin/views/tab-general.php:146
+msgid "Provincia *"
+msgstr ""
+
+#: admin/views/tab-general.php:150
+msgid "Código postal *"
+msgstr ""
+
+#: admin/views/tab-general.php:154
+msgid "País *"
+msgstr ""
+
+#: admin/views/tab-general.php:162
+msgid "Contacto"
+msgstr ""
+
+#: admin/views/tab-general.php:163
+msgid "Campos opcionales para completar los datos del emisor."
+msgstr ""
+
+#: admin/views/tab-general.php:167
+msgid "Teléfono"
+msgstr ""
+
+#: admin/views/tab-general.php:171
+#: templates/plantillas/minimal-free-v3.php:774
+#: templates/plantillas/minimal-free-v3.php:784
+msgid "Email"
+msgstr ""
+
+#: admin/views/tab-general.php:179
+msgid "Consejo: cierra primero los datos obligatorios del emisor para evitar pruebas visuales con base documental incompleta."
+msgstr ""
+
+#: admin/views/tab-general.php:186
+msgid "Estado de la configuración"
+msgstr ""
+
+#: admin/views/tab-general.php:195
+msgid "Campos obligatorios pendientes:"
+msgstr ""
+
+#: admin/views/tab-general.php:202
+msgid "Todo lo necesario para el emisor está completo. Puedes pasar a diseño con una base documental sólida."
+msgstr ""
+
+#: admin/views/tab-general.php:211
+msgid "Plugin desarrollado por"
+msgstr ""
+
+#: facturas-bonitas.php:253
+msgid "WooCommerce no esta activo. Facturas Bonitas queda cargado en modo chasis local."
+msgstr ""
+
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:30
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:117
+#: includes/class-fb-payload.php:240
+msgid "Venta de bienes o servicios"
+msgstr ""
+
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:341
+msgid "No se pudo cargar la plantilla Free de preview."
+msgstr ""
+
+#: includes/class-fb-builder.php:68
+msgid "No se encontro la plantilla Free."
+msgstr ""
+
+#: includes/class-fb-integrations-wc.php:32
+#: includes/class-fb-integrations-wc.php:59
+msgid "NIF/CIF/VAT"
+msgstr ""
+
+#: includes/class-fb-invoice.php:147
+msgid "Documento de cortesia"
+msgstr ""
+
+#: includes/class-fb-orchestrator.php:176
+msgid "Facturas Bonitas no pudo completar el documento automaticamente. Revisa su estado antes de reintentar."
+msgstr ""
+
+#: includes/class-fb-privacy.php:25
+msgid "Facturas Bonitas utiliza localmente los datos de pedidos de WooCommerce para generar facturas simplificadas y documentos de cortesía en PDF. Este plugin Free no transmite esos datos a DACAR Digital."
+msgstr ""
+
+#: includes/class-fb-privacy.php:29
+msgid "El PDF y sus referencias se conservan localmente vinculados al pedido para permitir su consulta, descarga, impresión y envío como adjunto cuando corresponda."
+msgstr ""
+
+#: includes/class-fb-privacy.php:33
+msgid "Los datos del comprador pertenecen al pedido de WooCommerce y quedan sujetos a las herramientas y plazos de privacidad y conservación configurados en WooCommerce. Al desinstalar se conservan documentos, numeración, referencias y ajustes para evitar una pérdida accidental de información documental."
+msgstr ""
+
+#. translators: %s: WooCommerce privacy settings URL.
+#: includes/class-fb-privacy.php:39
+#, php-format
+msgid "Revisa los <a href=\"%s\">ajustes de privacidad de WooCommerce</a> y adapta este texto a las obligaciones y plazos de conservación de tu comercio."
+msgstr ""
+
+#: includes/class-fb-templates.php:38
+msgid "Cabecera"
+msgstr ""
+
+#: includes/class-fb-templates.php:39
+msgid "Detalle"
+msgstr ""
+
+#: includes/class-fb-templates.php:40
+msgid "Totales y pie"
+msgstr ""
+
+#: includes/class-fb-wc-document-adapter.php:202
+#: templates/plantillas/minimal-free-v3.php:240
+msgid "Impuestos"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:61
+#: includes/pdf-output/class-fb-pdf-my-account.php:106
+msgid "Ver factura"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:105
+#: includes/pdf-output/class-fb-pdf-print.php:108
+#: includes/pdf-output/class-fb-pdf-print.php:174
+msgid "Ver PDF"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:111
+#: includes/pdf-output/class-fb-pdf-print.php:109
+#: includes/pdf-output/class-fb-pdf-print.php:175
+msgid "Descargar PDF"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:112
+msgid "Descargar factura PDF"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:122
+#: includes/pdf-output/class-fb-pdf-print.php:168
+msgid "Imprimir documento de cortesía"
+msgstr ""
+
+#: includes/pdf-output/class-fb-pdf-my-account.php:123
+#: includes/pdf-output/class-fb-pdf-print.php:102
+msgid "Imprimir factura"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:143
+msgid "Comprobante de cortesía"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:146
+msgid "Referencia"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:147
+msgid "Número"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:148
+msgid "Importe del pedido"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:185
+msgid "Comprobante creado con Facturas Bonitas by Dacar Digital"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:757
+msgid "Documento sin validez fiscal — no es una factura"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:770
+#: templates/plantillas/minimal-free-v3.php:779
+msgid "NIF"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:773
+#: templates/plantillas/minimal-free-v3.php:783
+msgid "Ubicación"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:780
+msgid "Tax ID"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:793
+msgid "Descripción"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:794
+msgid "Cant."
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:795
+msgid "Precio"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:796
+#: templates/plantillas/minimal-free-v3.php:850
+msgid "Total"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:847
+msgid "IVA"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:848
+msgid "Base imponible"
+msgstr ""
+
+#: templates/plantillas/minimal-free-v3.php:849
+msgid "Cuota IVA"
+msgstr ""

@@ -1,0 +1,31 @@
+<?php
+namespace DacarDigital\FacturasBonitas;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Minimal value object representing the source of the current document flow.
+ */
+class FB_Document_Origin {
+
+    public const WOOCOMMERCE = 'woocommerce';
+    /** @var string */
+    private $key;
+
+    private function __construct($key)
+    {
+        $this->key = (string) $key;
+    }
+
+    public static function woocommerce()
+    {
+        return new self(self::WOOCOMMERCE);
+    }
+
+    public function key()
+    {
+        return $this->key;
+    }
+}

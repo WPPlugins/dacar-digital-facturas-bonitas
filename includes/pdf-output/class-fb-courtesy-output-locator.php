@@ -1,0 +1,74 @@
+<?php
+namespace DacarDigital\FacturasBonitas;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Resolves current non-fiscal courtesy document PDFs.
+ */
+class FB_Courtesy_Output_Locator
+{
+    public static function get_current_courtesy_document_path($order_or_id): string
+    {
+        $order_id = self::resolve_order_id($order_or_id);
+        if (!$order_id || !class_exists(__NAMESPACE__ . '\\FB_Storage')) {
+            return '';
+        }
+
+        $path = class_exists(__NAMESPACE__ . '\\FB_Order_Meta')
+            ? FB_Order_Meta::get($order_or_id, '_dacar_fb_courtesy_document_path', true, '')
+            : '';
+        $resolved = self::resolve_readable_pdf($path);
+        if ($resolved !== '') {
+            return $resolved;
+        }
+
+        $reference_path = self::get_output_reference_path($order_id);
+        $resolved = self::resolve_readable_pdf($reference_path);
+        if ($resolved !== '') {
+            return $resolved;
+        }
+
+        return '';
+    }
+
+    private static function resolve_order_id($order_or_id): int
+    {
+        if ($order_or_id instanceof \WC_Order) {
+            return absint($order_or_id->get_id());
+        }
+
+        return absint($order_or_id);
+    }
+
+    private static function resolve_readable_pdf($path): string
+    {
+        if (!is_string($path) || trim($path) === '' || !class_exists(__NAMESPACE__ . '\\FB_Storage')) {
+            return '';
+        }
+
+        $resolved = FB_Storage::resolve_courtesy_document_path($path);
+        if (!$resolved || !is_readable($resolved)) {
+            return '';
+        }
+
+        return wp_normalize_path($resolved);
+    }
+
+    private static function get_output_reference_path(int $order_id): string
+    {
+        if (!class_exists(__NAMESPACE__ . '\\FB_Courtesy_Document_Persistence') || !class_exists(__NAMESPACE__ . '\\FB_Document_Origin')) {
+            return '';
+        }
+
+        $reference = FB_Courtesy_Document_Persistence::get_current_output_reference(FB_Document_Origin::woocommerce(), $order_id);
+        if (!is_array($reference)) {
+            return '';
+        }
+
+        $path = $reference['storage_path'] ?? '';
+        return is_string($path) ? $path : '';
+    }
+}
