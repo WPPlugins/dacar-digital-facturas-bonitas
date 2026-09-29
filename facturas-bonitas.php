@@ -3,7 +3,7 @@
  * Plugin Name: DACAR Digital Facturas Bonitas
  * Plugin URI: https://dacardigital.com/facturas-bonitas/
  * Description: Genera localmente facturas simplificadas y documentos de cortesía en PDF para WooCommerce.
- * Version: 0.3.8
+ * Version: 0.3.9
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -85,7 +85,7 @@ add_action('before_woocommerce_init', function () {
 
 define('DACAR_FACTURAS_BONITAS_PATH', plugin_dir_path(__FILE__));
 define('DACAR_FACTURAS_BONITAS_URL', plugin_dir_url(__FILE__));
-define('DACAR_FACTURAS_BONITAS_VERSION', '0.3.8');
+define('DACAR_FACTURAS_BONITAS_VERSION', '0.3.9');
 
 if (!function_exists(__NAMESPACE__ . '\\fb_is_woocommerce_active')) {
     function fb_is_woocommerce_active() {
