@@ -1,0 +1,829 @@
+# Facturas Bonitas user interface. Internal document catalogs are separate.
+msgid ""
+msgstr ""
+"Project-Id-Version: Facturas Bonitas 0.3.9\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dacar-digital-facturas-bonitas/\n"
+"PO-Revision-Date: 2026-10-06 14:00+0000\n"
+"Last-Translator: Dacar Digital\n"
+"Language-Team: Dacar Digital\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: dacar-digital-facturas-bonitas\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#: admin/views/tab-general.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "%1$d of %2$d required field"
+msgid_plural "%1$d of %2$d required fields"
+msgstr[0] "%1$d champ obligatoire renseigné sur %2$d"
+msgstr[1] "%1$d champs obligatoires renseignés sur %2$d"
+
+#: admin/views/pdfs-page.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "%1$d–%2$d of %3$d"
+msgstr "%1$d–%2$d sur %3$d"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "A courtesy receipt has no fiscal validity and does not replace an invoice. It is a receipt of the purchase."
+msgstr "Un justificatif de courtoisie n’a aucune valeur fiscale et ne remplace pas une facture. Il sert de justificatif d’achat."
+
+#: admin/views/pdfs-page.php
+msgid "A4 workspace"
+msgstr "Espace A4"
+
+#: admin/views/pdfs-page.php
+msgid "Actions"
+msgstr "Actions"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Activation"
+msgstr "Activation"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Active"
+msgstr "Actif"
+
+#: admin/views/tab-facturas.php
+msgid "Active by default in Spain"
+msgstr "Actif par défaut en Espagne"
+
+#: admin/views/tab-general.php
+msgid "Address"
+msgstr "Adresse"
+
+#: admin/views/settings-page.php
+msgid "Adjust the available options and check the result in the local preview."
+msgstr "Ajustez les options disponibles et vérifiez le résultat dans l’aperçu local."
+
+#: admin/views/settings-page.php
+msgid "Alignment"
+msgstr "Alignement"
+
+#: admin/views/tab-general.php
+msgid "All required issuer details are complete. You can now check the design with complete document information."
+msgstr "Toutes les informations obligatoires de l’émetteur sont renseignées. Vous pouvez maintenant vérifier la présentation avec des informations documentaires complètes."
+
+#: admin/views/tab-facturas.php
+msgid "Annual capacity"
+msgstr "Capacité annuelle"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Basic workflow"
+msgstr "Fonctionnement de base"
+
+#: admin/views/tab-general.php
+msgid "Business name"
+msgstr "Raison sociale"
+
+#: admin/views/tab-general.php
+msgid "Business name / Full name *"
+msgstr "Raison sociale / Nom complet *"
+
+#: admin/views/settings-page.php
+msgid "Center"
+msgstr "Centre"
+
+#: admin/views/settings-page.php
+msgid "Choose a background style."
+msgstr "Choisissez un style de fond."
+
+#: admin/views/tab-general.php
+msgid "City"
+msgstr "Ville"
+
+#: admin/views/tab-general.php
+msgid "City *"
+msgstr "Ville *"
+
+#: admin/views/settings-page.php
+msgid "Colors"
+msgstr "Couleurs"
+
+#: admin/views/settings-page.php
+msgid "Configure the appearance and Free document types integrated with WooCommerce."
+msgstr "Configurez la présentation et les types de documents Free intégrés à WooCommerce."
+
+#: admin/views/tab-general.php
+msgid "Contact"
+msgstr "Contact"
+
+#: admin/views/tab-general.php
+msgid "Country"
+msgstr "Pays"
+
+#: admin/views/tab-general.php
+msgid "Country *"
+msgstr "Pays *"
+
+#: admin/views/pdfs-page.php
+msgid "Courtesy"
+msgstr "Courtoisie"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Courtesy receipt"
+msgstr "Justificatif de courtoisie"
+
+#: admin/views/partials/factura-cabina.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Courtesy receipt %s"
+msgstr "Justificatif de courtoisie %s"
+
+#: admin/class-fb-admin.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Courtesy receipt %s found."
+msgstr "Justificatif de courtoisie %s trouvé."
+
+#: admin/views/partials/factura-cabina.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Courtesy receipt %s loaded in DIN A4 at 2/3 scale."
+msgstr "Justificatif de courtoisie %s chargé au format DIN A4 à l’échelle 2/3."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Courtesy receipt viewer at A4 scale"
+msgstr "Visionneuse de justificatifs de courtoisie à l’échelle A4"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Current preview"
+msgstr "Aperçu actuel"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Customer"
+msgstr "Client"
+
+#: includes/class-fb-privacy.php
+msgid "Customer data belongs to the WooCommerce order and is subject to the privacy tools and retention periods configured in WooCommerce. Uninstalling preserves documents, numbering, references and settings to prevent accidental loss of document information."
+msgstr "Les données des clients appartiennent à la commande WooCommerce et sont soumises aux outils de confidentialité et aux durées de conservation définis dans WooCommerce. La désinstallation conserve les documents, la numérotation, les références et les réglages pour éviter toute perte accidentelle d’informations documentaires."
+
+#: admin/views/pdfs-page.php
+msgid "Date"
+msgstr "Date"
+
+#: admin/views/settings-page.php
+msgid "Design temporarily unavailable"
+msgstr "Présentation temporairement indisponible"
+
+#: admin/views/settings-page.php
+msgid "Design your invoice"
+msgstr "Créez votre facture"
+
+#: includes/class-fb-templates.php
+msgid "Details"
+msgstr "Détails"
+
+#: admin/views/settings-page.php
+msgid "Discover Facturas Bonitas Premium"
+msgstr "Découvrez Facturas Bonitas Premium"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Document"
+msgstr "Document"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Document actions"
+msgstr "Actions du document"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Document number"
+msgstr "Numéro du document"
+
+#: admin/views/pdfs-page.php
+msgid "Document pagination"
+msgstr "Pagination des documents"
+
+#: admin/views/pdfs-page.php
+msgid "Document views"
+msgstr "Vues des documents"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Document workspace"
+msgstr "Espace documentaire"
+
+#: admin/views/pdfs-page.php
+msgid "Documents"
+msgstr "Documents"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Download"
+msgstr "Télécharger"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Download PDF"
+msgstr "Télécharger le PDF"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Download invoice PDF"
+msgstr "Télécharger la facture PDF"
+
+#: admin/views/pdfs-page.php
+msgid "Download unavailable"
+msgstr "Téléchargement indisponible"
+
+#: admin/views/tab-general.php
+msgid "Email"
+msgstr "E-mail"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Enable a visual receipt of the purchase for cases where this configuration should not issue an invoice."
+msgstr "Activez un justificatif visuel de l’achat pour les cas où cette configuration ne doit pas émettre de facture."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Enable courtesy receipt"
+msgstr "Activer le justificatif de courtoisie"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Enable courtesy receipts locally for new orders."
+msgstr "Activez localement les justificatifs de courtoisie pour les nouvelles commandes."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Enabling this option saves your preference. Saving these settings does not generate documents or change numbering."
+msgstr "Activer cette option enregistre votre préférence. L’enregistrement de ces réglages ne génère aucun document et ne modifie pas la numérotation."
+
+#: admin/class-fb-admin.php
+msgid "Enter an invoice number to load the PDF."
+msgstr "Saisissez un numéro de facture pour charger le PDF."
+
+#: admin/views/settings-page.php
+msgid "Explore more design options in the Premium demo."
+msgstr "Découvrez davantage d’options de présentation dans la démo Premium."
+
+#: admin/views/settings-page.php
+msgid "Facturas Bonitas - Settings"
+msgstr "Facturas Bonitas - Réglages"
+
+#: includes/class-fb-orchestrator.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Facturas Bonitas Free supports up to %1$d product lines per document. This order contains %2$d lines; no document has been generated and no numbering has been used."
+msgstr "Facturas Bonitas Free prend en charge jusqu’à %1$d lignes de produits par document. Cette commande contient %2$d lignes ; aucun document n’a été généré et aucun numéro n’a été attribué."
+
+#: includes/class-fb-orchestrator.php
+msgid "Facturas Bonitas could not complete the document automatically. Check its status before trying again."
+msgstr "Facturas Bonitas n’a pas pu finaliser automatiquement le document. Vérifiez son état avant de réessayer."
+
+#: includes/class-fb-privacy.php
+msgid "Facturas Bonitas uses WooCommerce order data locally to generate simplified invoices and courtesy receipts in PDF format. This Free plugin does not transmit that data to DACAR Digital."
+msgstr "Facturas Bonitas utilise localement les données des commandes WooCommerce pour générer des factures simplifiées et des justificatifs de courtoisie au format PDF. Ce plugin Free ne transmet pas ces données à DACAR Digital."
+
+#: admin/views/tab-facturas.php
+msgid "Fixed FSFR series, four digits and year."
+msgstr "Série fixe FSFR, quatre chiffres et année."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Fixed four-digit Free numbering, with a maximum of 9,999 documents per series and year."
+msgstr "Numérotation Free fixe à quatre chiffres, avec un maximum de 9 999 documents par série et par année."
+
+#: admin/views/settings-page.php
+msgid "Fonts"
+msgstr "Polices"
+
+#: admin/views/settings-page.php
+msgid "Footer"
+msgstr "Pied de page"
+
+#: admin/views/tab-facturas.php
+msgid "For stores based in Spain, WooCommerce automatically generates a local simplified invoice when the order is completed and courtesy receipts are not enabled."
+msgstr "Pour les boutiques basées en Espagne, WooCommerce génère automatiquement une facture simplifiée locale lorsque la commande est terminée et que les justificatifs de courtoisie ne sont pas activés."
+
+#: admin/views/pdfs-page.php
+msgid "Free document management"
+msgstr "Gestion documentaire Free"
+
+#: admin/views/tab-facturas.php
+msgid "Free numbering"
+msgstr "Numérotation Free"
+
+#: admin/class-fb-admin.php
+msgid "Free settings saved locally."
+msgstr "Réglages Free enregistrés localement."
+
+#: admin/views/tab-facturas.php
+msgid "Free simplified invoice"
+msgstr "Facture simplifiée Free"
+
+#: admin/views/settings-page.php
+msgid "Free template"
+msgstr "Modèle Free"
+
+#: admin/views/tab-general.php
+msgid "Full address *"
+msgstr "Adresse complète *"
+
+#: admin/views/tab-general.php
+msgid "General"
+msgstr "Général"
+
+#: admin/class-fb-admin.php
+msgid "General settings"
+msgstr "Réglages généraux"
+
+#: facturas-bonitas.php
+msgid "Generate simplified invoices and courtesy receipts locally as PDFs for WooCommerce."
+msgstr "Générez localement des factures simplifiées et des justificatifs de courtoisie au format PDF pour WooCommerce."
+
+#: includes/class-fb-templates.php
+msgid "Header"
+msgstr "En-tête"
+
+#: admin/views/partials/factura-cabina.php
+msgid "INVOICE"
+msgstr "FACTURE"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Inactive"
+msgstr "Inactif"
+
+#: admin/views/tab-documento-cortesia.php
+msgctxt "Courtesy option badge"
+msgid "Inactive"
+msgstr "Inactive"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Included in Free"
+msgstr "Inclus dans Free"
+
+#: admin/class-fb-admin.php
+msgid "Invalid security token for saving settings."
+msgstr "Jeton de sécurité non valide pour l’enregistrement des réglages."
+
+#: admin/class-fb-admin.php
+msgid "Invalid security token for the invoice search."
+msgstr "Jeton de sécurité non valide pour la recherche de factures."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice"
+msgstr "Facture"
+
+#: admin/views/partials/factura-cabina.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Invoice %s"
+msgstr "Facture %s"
+
+#: admin/class-fb-admin.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Invoice %s found."
+msgstr "Facture %s trouvée."
+
+#: admin/views/partials/factura-cabina.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Invoice %s loaded in DIN A4 at 2/3 scale."
+msgstr "Facture %s chargée au format DIN A4 à l’échelle 2/3."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice actions"
+msgstr "Actions de la facture"
+
+#: admin/views/settings-page.php
+msgid "Invoice created with Facturas Bonitas by Dacar Digital"
+msgstr "Facture créée avec Facturas Bonitas by Dacar Digital"
+
+#: admin/views/tab-facturas.php
+msgid "Invoice document type"
+msgstr "Type de document de facturation"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice number"
+msgstr "Numéro de facture"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice total"
+msgstr "Total de la facture"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice viewer at A4 scale"
+msgstr "Visionneuse de factures à l’échelle A4"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Invoice workspace"
+msgstr "Espace de facturation"
+
+#: admin/views/settings-page.php
+msgid "Invoices"
+msgstr "Factures"
+
+#: admin/views/pdfs-page.php
+msgid "Issued documents"
+msgstr "Documents émis"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Issued invoice"
+msgstr "Facture émise"
+
+#: admin/views/tab-general.php
+msgid "Issuer"
+msgstr "Émetteur"
+
+#: admin/views/tab-general.php
+msgid "Issuer details"
+msgstr "Coordonnées de l’émetteur"
+
+#: admin/views/tab-general.php
+msgid "Issuer information"
+msgstr "Informations de l’émetteur"
+
+#: admin/views/tab-general.php
+msgid "Issuer profile"
+msgstr "Profil de l’émetteur"
+
+#: admin/views/settings-page.php
+msgid "Left"
+msgstr "Gauche"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load a document to view it here without leaving this screen."
+msgstr "Chargez un document pour le consulter ici sans quitter cet écran."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load an invoice to view it here without leaving this screen."
+msgstr "Chargez une facture pour la consulter ici sans quitter cet écran."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load an issued courtesy receipt in the A4 viewer. You can download or print it without leaving this screen."
+msgstr "Chargez un justificatif de courtoisie émis dans la visionneuse A4. Vous pouvez le télécharger ou l’imprimer sans quitter cet écran."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load an issued invoice in the A4 viewer. You can download or print it without leaving this screen."
+msgstr "Chargez une facture émise dans la visionneuse A4. Vous pouvez la télécharger ou l’imprimer sans quitter cet écran."
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load document"
+msgstr "Charger le document"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Load invoice"
+msgstr "Charger la facture"
+
+#: admin/views/partials/factura-cabina.php
+msgid "Loading..."
+msgstr "Chargement..."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Local Free activation"
+msgstr "Activation locale Free"
+
+#: admin/views/settings-page.php
+msgid "Local preview"
+msgstr "Aperçu local"
+
+#: admin/views/pdfs-page.php
+msgid "Located documents"
+msgstr "Documents trouvés"
+
+#: admin/views/settings-page.php
+msgid "Logo"
+msgstr "Logo"
+
+#: admin/views/settings-page.php
+msgid "Logo text"
+msgstr "Texte du logo"
+
+#: admin/views/settings-page.php
+msgid "Maximum 20 characters, including spaces. They are always converted to uppercase."
+msgstr "20 caractères maximum, espaces compris. Ils sont toujours convertis en majuscules."
+
+#: admin/views/pdfs-page.php
+msgid "Next"
+msgstr "Suivant"
+
+#: admin/class-fb-admin.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "No document was found with the reference \"%s\"."
+msgstr "Aucun document trouvé avec la référence \"%s\"."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Non-fiscal document"
+msgstr "Document non fiscal"
+
+#: admin/views/tab-facturas.php
+msgid "Numbering preview"
+msgstr "Aperçu de la numérotation"
+
+#: admin/views/settings-page.php
+msgid "Open the demo"
+msgstr "Ouvrir la démo"
+
+#: admin/views/tab-general.php
+msgid "Optional fields to complete the issuer's details."
+msgstr "Champs facultatifs pour compléter les coordonnées de l’émetteur."
+
+#: admin/views/pdfs-page.php
+msgid "Order"
+msgstr "Commande"
+
+#: includes/class-fb-privacy.php
+msgid "PDFs and their references are stored locally and linked to the order so they can be viewed, downloaded, printed and sent as attachments when applicable."
+msgstr "Les PDF et leurs références sont conservés localement et liés à la commande afin de pouvoir être consultés, téléchargés, imprimés et envoyés en pièces jointes lorsque cela s’applique."
+
+#: admin/views/pdfs-page.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d sur %2$d"
+
+#: admin/views/tab-facturas.php
+msgid "Per series and year"
+msgstr "Par série et par année"
+
+#: admin/views/tab-general.php
+msgid "Phone"
+msgstr "Téléphone"
+
+#: admin/views/tab-general.php
+msgid "Plugin developed by"
+msgstr "Plugin développé par"
+
+#: admin/views/tab-general.php
+msgid "Postal code"
+msgstr "Code postal"
+
+#: admin/views/tab-general.php
+msgid "Postal code *"
+msgstr "Code postal *"
+
+#: admin/views/pdfs-page.php
+msgid "Previous"
+msgstr "Précédent"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Print"
+msgstr "Imprimer"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Print courtesy receipt"
+msgstr "Imprimer le justificatif de courtoisie"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "Print invoice"
+msgstr "Imprimer la facture"
+
+#: admin/views/tab-general.php
+msgid "Profile ready"
+msgstr "Profil complet"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Recommended series"
+msgstr "Série recommandée"
+
+#: admin/views/tab-general.php
+msgid "Required details"
+msgstr "Informations obligatoires"
+
+#: admin/views/tab-general.php
+msgid "Required fields still missing:"
+msgstr "Champs obligatoires encore manquants :"
+
+#: includes/class-fb-privacy.php
+#. translators: Keep the numbered placeholders and HTML markup unchanged.
+#, php-format
+msgid "Review the <a href=\"%s\">WooCommerce privacy settings</a> and adapt this text to your store's obligations and retention periods."
+msgstr "Consultez les <a href=\"%s\">réglages de confidentialité de WooCommerce</a> et adaptez ce texte aux obligations et aux durées de conservation de votre boutique."
+
+#: admin/views/tab-general.php
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: admin/views/settings-page.php
+msgid "Save settings"
+msgstr "Enregistrer les réglages"
+
+#: admin/views/settings-page.php
+msgid "Security validation prevents editing or previewing the design in this request. Saved settings remain unchanged."
+msgstr "La validation de sécurité empêche de modifier ou de prévisualiser la présentation dans cette requête. Les réglages enregistrés restent inchangés."
+
+#: admin/views/tab-general.php
+msgid "Set the issuer's tax identity and contact details that will appear on your documents here."
+msgstr "Définissez ici l’identité fiscale et les coordonnées de l’émetteur qui figureront sur vos documents."
+
+#: admin/views/tab-general.php
+msgid "Setup pending"
+msgstr "Configuration à compléter"
+
+#: admin/views/tab-general.php
+msgid "Setup status"
+msgstr "État de la configuration"
+
+#: admin/views/settings-page.php
+msgid "Show watermark"
+msgstr "Afficher le filigrane"
+
+#: admin/views/pdfs-page.php
+msgid "Simple list"
+msgstr "Liste simple"
+
+#: admin/views/tab-facturas.php
+msgid "Simplified invoice"
+msgstr "Facture simplifiée"
+
+#: admin/views/settings-page.php
+msgid "Sky blue"
+msgstr "Bleu ciel"
+
+#: admin/views/settings-page.php
+msgid "Start with the essentials"
+msgstr "Commencez par l’essentiel"
+
+#: admin/views/tab-general.php
+msgid "State / province"
+msgstr "État / province"
+
+#: admin/views/tab-general.php
+msgid "State / province *"
+msgstr "État / province *"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Status"
+msgstr "État"
+
+#: admin/views/tab-general.php
+msgid "Tax ID (NIF/CIF in Spain)"
+msgstr "Identifiant fiscal (NIF/CIF en Espagne)"
+
+#: admin/views/tab-general.php
+msgid "Tax ID (NIF/CIF in Spain) *"
+msgstr "Identifiant fiscal (NIF/CIF en Espagne) *"
+
+#: includes/class-fb-integrations-wc.php
+msgid "Tax ID (NIF/CIF/VAT)"
+msgstr "Identifiant fiscal (NIF/CIF/TVA)"
+
+#: admin/views/tab-general.php
+msgid "Tax address"
+msgstr "Adresse fiscale"
+
+#: admin/views/tab-general.php
+msgid "Tax identity"
+msgstr "Identité fiscale"
+
+#: admin/views/settings-page.php
+msgid "Templates"
+msgstr "Modèles"
+
+#: admin/views/settings-page.php
+msgid "Text"
+msgstr "Texte"
+
+#: admin/class-fb-admin.php
+msgid "The Bonitas modular preview could not be loaded."
+msgstr "L’aperçu modulaire Bonitas n’a pas pu être chargé."
+
+#: admin/class-fb-admin.php
+msgid "The Bonitas visual provider could not be loaded."
+msgstr "Le fournisseur de présentation Bonitas n’a pas pu être chargé."
+
+#: admin/views/tab-facturas.php
+msgid "The FSFR series and its four digits are reserved to prevent collisions. No configuration is required."
+msgstr "La série FSFR et ses quatre chiffres sont réservés pour éviter les collisions. Aucune configuration n’est nécessaire."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "The Free DCFR/ series is reserved and cannot be edited."
+msgstr "La série Free DCFR/ est réservée et ne peut pas être modifiée."
+
+#: admin/views/settings-page.php
+msgid "The Free edition has a fixed footer."
+msgstr "L’édition Free possède un pied de page fixe."
+
+#: admin/views/settings-page.php
+msgid "The Free edition uses DejaVu Sans as its fixed default font."
+msgstr "L’édition Free utilise DejaVu Sans comme police par défaut fixe."
+
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php
+msgid "The Free preview template could not be loaded."
+msgstr "Le modèle Free de prévisualisation n’a pas pu être chargé."
+
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php
+msgid "The document language for the preview could not be prepared."
+msgstr "La langue du document n’a pas pu être préparée pour l’aperçu."
+
+#: admin/class-fb-admin.php
+msgid "The document type could not be determined."
+msgstr "Le type de document n’a pas pu être déterminé."
+
+#: admin/views/settings-page.php
+msgid "The license status could not be loaded."
+msgstr "L’état de la licence n’a pas pu être chargé."
+
+#: admin/views/tab-general.php
+msgid "The main details that will appear in the document header."
+msgstr "Les informations principales qui figureront dans l’en-tête du document."
+
+#: admin/views/settings-page.php
+msgid "The mode, size and angle are fixed."
+msgstr "Le mode, la taille et l’angle sont fixes."
+
+#: admin/class-fb-admin.php
+msgid "The series is invalid. Use one or two alphanumeric segments of up to 7 characters."
+msgstr "La série n’est pas valide. Utilisez un ou deux segments alphanumériques de 7 caractères maximum."
+
+#: admin/views/pdfs-page.php
+msgid "There are no issued documents with an available PDF yet."
+msgstr "Aucun document émis ne dispose encore d’un PDF disponible."
+
+#: admin/views/tab-general.php
+msgid "These details identify the issuer on documents and PDFs. Complete them before checking the design or issuing real documents."
+msgstr "Ces informations identifient l’émetteur sur les documents et les PDF. Complétez-les avant de vérifier la présentation ou d’émettre des documents réels."
+
+#: admin/views/tab-general.php
+msgid "This address appears in the issuer's legal header. Complete it before issuing real documents."
+msgstr "Cette adresse figure dans l’en-tête légal de l’émetteur. Complétez-la avant d’émettre des documents réels."
+
+#: admin/views/settings-page.php
+msgid "This edition uses a text logo that can be aligned to the left or center."
+msgstr "Cette édition utilise un logo textuel qui peut être aligné à gauche ou au centre."
+
+#: admin/views/settings-page.php
+msgid "This edition uses only the Minimal Free template."
+msgstr "Cette édition utilise uniquement le modèle Minimal Free."
+
+#: admin/views/tab-general.php
+msgid "Tip: complete the issuer's required details first so design checks use complete document information."
+msgstr "Conseil : complétez d’abord les coordonnées obligatoires de l’émetteur pour vérifier la présentation avec des informations documentaires complètes."
+
+#: includes/class-fb-templates.php
+msgid "Totals and footer"
+msgstr "Totaux et pied de page"
+
+#: admin/views/settings-page.php
+msgid "Try the Premium design"
+msgstr "Essayez la présentation Premium"
+
+#: admin/views/settings-page.php
+msgid "Update preview"
+msgstr "Actualiser l’aperçu"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Use a courtesy receipt"
+msgstr "Utiliser un justificatif de courtoisie"
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Uses its own fixed series. This document type is non-fiscal and remains separate from invoice series."
+msgstr "Utilise sa propre série fixe. Ce type de document est non fiscal et reste distinct des séries de factures."
+
+#: admin/views/tab-facturas.php
+msgid "Uses the order details and the taxes calculated by WooCommerce. The PDF is generated and stored locally."
+msgstr "Utilise les informations de la commande et les taxes calculées par WooCommerce. Le PDF est généré et conservé localement."
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "View"
+msgstr "Voir"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "View PDF"
+msgstr "Voir le PDF"
+
+#: includes/pdf-output/class-fb-pdf-my-account.php
+msgid "View invoice"
+msgstr "Voir la facture"
+
+#: admin/views/pdfs-page.php
+msgid "View issued documents and use the A4 workspace without leaving WordPress."
+msgstr "Consultez les documents émis et utilisez l’espace A4 sans quitter WordPress."
+
+#: admin/views/settings-page.php
+msgid "Visit the demo to see how your invoices could look with the Premium design options."
+msgstr "Consultez la démo pour découvrir l’aspect que pourraient avoir vos factures avec les options de présentation Premium."
+
+#: admin/views/settings-page.php
+msgid "Watermark"
+msgstr "Filigrane"
+
+#: admin/views/settings-page.php
+msgid "White"
+msgstr "Blanc"
+
+#: facturas-bonitas.php
+msgid "WooCommerce is inactive. Facturas Bonitas remains loaded in its limited local mode."
+msgstr "WooCommerce est inactif. Facturas Bonitas reste chargé dans son mode local limité."
+
+#: admin/class-fb-admin.php
+msgid "WooCommerce is inactive. Searching for order-linked PDF documents is unavailable in limited mode."
+msgstr "WooCommerce est inactif. La recherche de documents PDF liés aux commandes est indisponible en mode limité."
+
+#: admin/class-fb-admin.php
+msgid "WooCommerce is inactive. You can still use Facturas Bonitas in WordPress."
+msgstr "WooCommerce est inactif. Vous pouvez toujours utiliser Facturas Bonitas dans WordPress."
+
+#: admin/views/partials/factura-cabina.php
+msgid "WooCommerce is inactive. You can still use manual WordPress documents."
+msgstr "WooCommerce est inactif. Vous pouvez toujours utiliser les documents WordPress manuels."
+
+#: admin/class-fb-admin.php
+msgid "You do not have permission to access this section."
+msgstr "Vous n’avez pas l’autorisation d’accéder à cette section."
+
+#: admin/class-fb-admin.php
+msgid "You do not have permission to save these settings."
+msgstr "Vous n’avez pas l’autorisation d’enregistrer ces réglages."
+
+#: admin/class-fb-admin.php
+msgid "You do not have permission to search for invoices."
+msgstr "Vous n’avez pas l’autorisation de rechercher des factures."

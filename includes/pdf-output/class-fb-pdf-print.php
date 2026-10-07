@@ -99,14 +99,14 @@ class FB_PDF_Print {
         <head>
             <meta charset="<?php echo esc_attr(get_bloginfo('charset')); ?>">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title><?php echo esc_html__('Imprimir factura', 'dacar-digital-facturas-bonitas'); ?></title>
+            <title><?php echo esc_html__('Print invoice', 'dacar-digital-facturas-bonitas'); ?></title>
             <?php self::print_assets(); ?>
         </head>
         <body>
             <div class="fb-print-toolbar">
-                <button type="button" id="fb-print-button"><?php echo esc_html__('Imprimir', 'dacar-digital-facturas-bonitas'); ?></button>
-                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('Ver PDF', 'dacar-digital-facturas-bonitas'); ?></a>
-                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Descargar PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <button type="button" id="fb-print-button"><?php echo esc_html__('Print', 'dacar-digital-facturas-bonitas'); ?></button>
+                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Download PDF', 'dacar-digital-facturas-bonitas'); ?></a>
             </div>
             <iframe id="fb-print-frame" class="fb-print-frame" src="<?php echo esc_url($download_url); ?>"></iframe>
         </body>
@@ -165,14 +165,14 @@ class FB_PDF_Print {
         <head>
             <meta charset="<?php echo esc_attr(get_bloginfo('charset')); ?>">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title><?php echo esc_html__('Imprimir documento de cortesía', 'dacar-digital-facturas-bonitas'); ?></title>
+            <title><?php echo esc_html__('Print courtesy receipt', 'dacar-digital-facturas-bonitas'); ?></title>
             <?php self::print_assets(); ?>
         </head>
         <body>
             <div class="fb-print-toolbar">
-                <button type="button" id="fb-print-button"><?php echo esc_html__('Imprimir', 'dacar-digital-facturas-bonitas'); ?></button>
-                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('Ver PDF', 'dacar-digital-facturas-bonitas'); ?></a>
-                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Descargar PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <button type="button" id="fb-print-button"><?php echo esc_html__('Print', 'dacar-digital-facturas-bonitas'); ?></button>
+                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Download PDF', 'dacar-digital-facturas-bonitas'); ?></a>
             </div>
             <iframe id="fb-print-frame" class="fb-print-frame" src="<?php echo esc_url($download_url); ?>"></iframe>
         </body>

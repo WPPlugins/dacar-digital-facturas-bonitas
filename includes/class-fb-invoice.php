@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) {
 
 class FB_Invoice {
 
+    private const FREE_MAX_PRODUCT_LINES = 10;
     private const GENERATION_STATUS_META = '_dacar_fb_invoice_generation_status';
     private const GENERATION_ERROR_META = '_dacar_fb_invoice_generation_error';
     private const GENERATION_ATTEMPTS_META = '_dacar_fb_invoice_generation_attempts';
@@ -29,6 +30,28 @@ class FB_Invoice {
             : [];
         if (empty($payload)) {
             return self::abort_generation($order_id, 'payload_empty');
+        }
+        $items = isset($payload['items']) && is_array($payload['items']) ? $payload['items'] : [];
+        if (count($items) > self::FREE_MAX_PRODUCT_LINES) {
+            return self::abort_generation($order_id, 'free_document_line_limit_exceeded');
+        }
+
+        $decision = isset($context['document_decision']) && is_array($context['document_decision'])
+            ? $context['document_decision']
+            : [];
+        if (!class_exists(__NAMESPACE__ . '\\FB_Document_Runtime')) {
+            return self::abort_generation($order_id, 'document_i18n_runtime_unavailable');
+        }
+        $i18n = FB_Document_Runtime::prepare_for_order($order_id, $decision, $payload, (bool) $force);
+        if (empty($i18n['ok']) || empty($i18n['snapshot']) || !is_array($i18n['snapshot'])) {
+            return self::abort_generation(
+                $order_id,
+                (string) ($i18n['error_code'] ?? 'document_i18n_snapshot_failed')
+            );
+        }
+        $payload['_fb_document_i18n_snapshot'] = $i18n['snapshot'];
+        if (!empty($i18n['decision']) && is_array($i18n['decision'])) {
+            $context['document_decision'] = $i18n['decision'];
         }
 
         $numbering_result = self::apply_free_numbering($order_id, $payload, $context);
@@ -204,6 +227,12 @@ class FB_Invoice {
             'storage_path' => $path,
             'generated_at' => function_exists('current_time') ? current_time('mysql') : gmdate('Y-m-d H:i:s'),
         ];
+        if (class_exists(__NAMESPACE__ . '\\FB_Free_Document_Output_Reference')) {
+            $reference = array_merge(
+                $reference,
+                FB_Free_Document_Output_Reference::diagnostic_fields($payload)
+            );
+        }
 
         FB_Order_Meta::set($order_id, '_dacar_fb_courtesy_document_number', $number);
         FB_Order_Meta::set($order_id, '_dacar_fb_courtesy_document_logical_key', $logical_key);

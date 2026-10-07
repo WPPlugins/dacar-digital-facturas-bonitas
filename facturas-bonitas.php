@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: DACAR Digital Facturas Bonitas
+ * Plugin Name: Facturas Bonitas – PDF Invoices for WooCommerce
  * Plugin URI: https://dacardigital.com/facturas-bonitas/
- * Description: Genera localmente facturas simplificadas y documentos de cortesía en PDF para WooCommerce.
- * Version: 0.3.9
+ * Description: Create beautiful PDF invoices and courtesy receipts for WooCommerce, with local generation, email attachments and eight supported locales.
+ * Version: 0.4.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -12,7 +12,7 @@
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: dacar-digital-facturas-bonitas
- * Domain Path: /languages
+ * Domain Path: /languages/ui
  * Dacar FB Cooperative Bootstrap: 1
  */
 
@@ -85,7 +85,17 @@ add_action('before_woocommerce_init', function () {
 
 define('DACAR_FACTURAS_BONITAS_PATH', plugin_dir_path(__FILE__));
 define('DACAR_FACTURAS_BONITAS_URL', plugin_dir_url(__FILE__));
-define('DACAR_FACTURAS_BONITAS_VERSION', '0.3.9');
+define('DACAR_FACTURAS_BONITAS_VERSION', '0.4.0');
+// Register the bundled UI path after WordPress has established the locale.
+// The certified document catalog reads its own MO files independently.
+add_action('init', function () {
+    load_plugin_textdomain(
+        'dacar-digital-facturas-bonitas',
+        false,
+        dirname(plugin_basename(__FILE__)) . '/languages/ui'
+    );
+}, 0);
+
 
 if (!function_exists(__NAMESPACE__ . '\\fb_is_woocommerce_active')) {
     function fb_is_woocommerce_active() {
@@ -127,6 +137,7 @@ spl_autoload_register(function ($class) {
         'includes/numbering-local/class-' . $relative . '.php',
         'includes/numbering-free/class-' . $relative . '.php',
         'includes/documents/class-' . $relative . '.php',
+        'includes/i18n/class-' . $relative . '.php',
         'includes/pdf-output/class-' . $relative . '.php',
         'includes/bonitas/class-' . $relative . '.php',
         'includes/bonitas/context/class-' . $relative . '.php',
@@ -250,7 +261,7 @@ add_action('plugins_loaded', function () {
         if (is_admin()) {
             add_action('admin_notices', function () {
                 echo '<div class="notice notice-error"><p>' .
-                    esc_html__('WooCommerce no esta activo. Facturas Bonitas queda cargado en modo chasis local.', 'dacar-digital-facturas-bonitas') .
+                    esc_html__('WooCommerce is inactive. Facturas Bonitas remains loaded in its limited local mode.', 'dacar-digital-facturas-bonitas') .
                     '</p></div>';
             });
         }

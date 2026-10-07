@@ -29,7 +29,7 @@ class FB_Integrations_WC {
 
         $fields['billing']['billing_tax_id'] = [
             'type' => 'text',
-            'label' => __('NIF/CIF/VAT', 'dacar-digital-facturas-bonitas'),
+            'label' => __('Tax ID (NIF/CIF/VAT)', 'dacar-digital-facturas-bonitas'),
             'required' => false,
             'priority' => 120,
         ];
@@ -56,7 +56,7 @@ class FB_Integrations_WC {
         }
 
         $value = self::normalize_tax_id($order->get_meta('_billing_tax_id', true));
-        echo '<p><strong>' . esc_html__('NIF/CIF/VAT', 'dacar-digital-facturas-bonitas') . ':</strong> ' . esc_html($value) . '</p>';
+        echo '<p><strong>' . esc_html__('Tax ID (NIF/CIF/VAT)', 'dacar-digital-facturas-bonitas') . ':</strong> ' . esc_html($value) . '</p>';
     }
 
     public static function save_admin_tax_id($post_id) {

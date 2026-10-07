@@ -191,6 +191,7 @@ class FB_Payload_WC {
             'name'      => $order->get_formatted_billing_full_name(),
             'address'   => $order->get_billing_address_1(),
             'city'      => $order->get_billing_city(),
+            'state'     => method_exists($order, 'get_billing_state') ? $order->get_billing_state() : '',
             'postcode'  => $order->get_billing_postcode(),
             'country'   => $order->get_billing_country(),
             'email'     => $order->get_billing_email(),
@@ -396,6 +397,8 @@ class FB_Payload_WC {
             'subtotal' => $order->get_subtotal(),
             'discount' => $order->get_discount_total(),
             'shipping' => $order->get_shipping_total(),
+            'discount_tax' => $order->get_discount_tax(),
+            'shipping_tax' => $order->get_shipping_tax(),
             'tax'      => $order->get_total_tax(),
             'total'    => $order->get_total(),
         ];

@@ -1,0 +1,207 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DACAR Digital Facturas Bonitas 0.3.9\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: dacar-digital-facturas-bonitas\n"
+
+#. Document message key: document.title.generic_invoice
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.title.generic_invoice"
+msgid "Invoice"
+msgstr "Fatura"
+
+#. Document message key: document.title.simplified_invoice
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.title.simplified_invoice"
+msgid "Simplified invoice"
+msgstr "Fatura simplificada"
+
+#. Document message key: document.title.courtesy
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.title.courtesy"
+msgid "Courtesy receipt"
+msgstr "Comprovante de cortesia"
+
+#. Document message key: document.reference.number
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.reference.number"
+msgid "Number"
+msgstr "Número"
+
+#. Document message key: document.reference.reference
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.reference.reference"
+msgid "Reference"
+msgstr "Referência"
+
+#. Document message key: document.date
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.date"
+msgid "Date"
+msgstr "Data"
+
+#. Document message key: party.issuer
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.issuer"
+msgid "Issuer"
+msgstr "Emissor"
+
+#. Document message key: party.customer
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.customer"
+msgid "Customer"
+msgstr "Cliente"
+
+#. Document message key: party.tax_id.seller
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.tax_id.seller"
+msgid "Tax ID"
+msgstr "ID fiscal"
+
+#. Document message key: party.tax_id.customer
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.tax_id.customer"
+msgid "Tax ID"
+msgstr "ID fiscal"
+
+#. Document message key: party.address
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.address"
+msgid "Address"
+msgstr "Endereço"
+
+#. Document message key: party.location
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.location"
+msgid "Location"
+msgstr "Localização"
+
+#. Document message key: party.email
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: party.email"
+msgid "Email"
+msgstr "E-mail"
+
+#. Document message key: item.description
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: item.description"
+msgid "Description"
+msgstr "Descrição"
+
+#. Document message key: item.quantity
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: item.quantity"
+msgid "Qty."
+msgstr "Qtd."
+
+#. Document message key: item.unit_price
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: item.unit_price"
+msgid "Price"
+msgstr "Preço"
+
+#. Document message key: item.fallback_description
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: item.fallback_description"
+msgid "Product"
+msgstr "Produto"
+
+#. Document message key: tax.rate
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.rate"
+msgid "VAT"
+msgstr "IVA"
+
+#. Document message key: tax.taxable_base
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.taxable_base"
+msgid "Taxable base"
+msgstr "Base tributável"
+
+#. Document message key: tax.amount
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.amount"
+msgid "VAT amount"
+msgstr "Valor do IVA"
+
+#. Document message key: tax.generic
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.generic"
+msgid "Taxes"
+msgstr "Impostos"
+
+#. Document message key: common.total
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: common.total"
+msgid "Total"
+msgstr "Total"
+
+#. Document message key: document.grand_total.invoice
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.grand_total.invoice"
+msgid "Invoice total"
+msgstr "Total da fatura"
+
+#. Document message key: document.grand_total.courtesy
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: document.grand_total.courtesy"
+msgid "Order total"
+msgstr "Total do pedido"
+
+#. Document message key: footer.invoice
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: footer.invoice"
+msgid "Invoice created with Facturas Bonitas by Dacar Digital"
+msgstr "Fatura criada com Facturas Bonitas por Dacar Digital"
+
+#. Document message key: footer.courtesy
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: footer.courtesy"
+msgid "Courtesy receipt created with Facturas Bonitas by Dacar Digital"
+msgstr "Comprovante criado com Facturas Bonitas por Dacar Digital"
+
+#. Document message key: footer.non_fiscal_notice
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: footer.non_fiscal_notice"
+msgid "Document has no fiscal validity — this is not an invoice"
+msgstr "Documento sem validade fiscal — não é uma fatura"
+
+#. Document message key: common.subtotal
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: common.subtotal"
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. Document message key: common.discount
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: common.discount"
+msgid "Discount"
+msgstr "Desconto"
+
+#. Document message key: common.shipping
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: common.shipping"
+msgid "Shipping"
+msgstr "Frete"
+
+#. Document message key: tax.sales_tax.rate
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.sales_tax.rate"
+msgid "Sales tax"
+msgstr "Imposto sobre vendas"
+
+#. Document message key: tax.sales_tax.taxable_subtotal
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.sales_tax.taxable_subtotal"
+msgid "Taxable subtotal"
+msgstr "Subtotal tributável"
+
+#. Document message key: tax.sales_tax.amount
+#: includes/i18n/class-fb-document-catalog.php
+msgctxt "Document message key: tax.sales_tax.amount"
+msgid "Sales tax amount"
+msgstr "Valor do imposto sobre vendas"

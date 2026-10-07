@@ -22,21 +22,18 @@ final class FB_Privacy
             return;
         }
 
-        $content = '<p>' . esc_html__(
-            'Facturas Bonitas utiliza localmente los datos de pedidos de WooCommerce para generar facturas simplificadas y documentos de cortesía en PDF. Este plugin Free no transmite esos datos a DACAR Digital.',
+        $content = '<p>' . esc_html__('Facturas Bonitas uses WooCommerce order data locally to generate simplified invoices and courtesy receipts in PDF format. This Free plugin does not transmit that data to DACAR Digital.',
             'dacar-digital-facturas-bonitas'
         ) . '</p>';
-        $content .= '<p>' . esc_html__(
-            'El PDF y sus referencias se conservan localmente vinculados al pedido para permitir su consulta, descarga, impresión y envío como adjunto cuando corresponda.',
+        $content .= '<p>' . esc_html__('PDFs and their references are stored locally and linked to the order so they can be viewed, downloaded, printed and sent as attachments when applicable.',
             'dacar-digital-facturas-bonitas'
         ) . '</p>';
-        $content .= '<p>' . esc_html__(
-            'Los datos del comprador pertenecen al pedido de WooCommerce y quedan sujetos a las herramientas y plazos de privacidad y conservación configurados en WooCommerce. Al desinstalar se conservan documentos, numeración, referencias y ajustes para evitar una pérdida accidental de información documental.',
+        $content .= '<p>' . esc_html__('Customer data belongs to the WooCommerce order and is subject to the privacy tools and retention periods configured in WooCommerce. Uninstalling preserves documents, numbering, references and settings to prevent accidental loss of document information.',
             'dacar-digital-facturas-bonitas'
         ) . '</p>';
         $content .= '<p>' . sprintf(
             /* translators: %s: WooCommerce privacy settings URL. */
-            wp_kses_post(__('Revisa los <a href="%s">ajustes de privacidad de WooCommerce</a> y adapta este texto a las obligaciones y plazos de conservación de tu comercio.', 'dacar-digital-facturas-bonitas')),
+            wp_kses_post(__('Review the <a href="%s">WooCommerce privacy settings</a> and adapt this text to your store\'s obligations and retention periods.', 'dacar-digital-facturas-bonitas')),
             esc_url(admin_url('admin.php?page=wc-settings&tab=account'))
         ) . '</p>';
 

@@ -406,3 +406,20 @@ html.dacar-fb-preview-document .fb-bonitas-preview-free-watermark {
     white-space: nowrap;
     transform: translate(-50%, -50%) rotate(-18deg);
 }
+
+/* Europe informational amounts, outside the arithmetic total column. */
+.fbv3-information {
+        width: 100%;
+    }
+
+.fbv3-information td {
+        padding: 1.2mm 0;
+        font-size: 8pt;
+    }
+
+.fbv3-information td:last-child {
+        text-align: right;
+        padding-left: 2mm;
+        white-space: nowrap;
+    }
+

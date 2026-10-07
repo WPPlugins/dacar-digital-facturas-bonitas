@@ -35,8 +35,8 @@ class FB_Admin {
 
         add_submenu_page(
             'facturas-bonitas',
-            __('Ajustes generales', 'dacar-digital-facturas-bonitas'),
-            __('Ajustes generales', 'dacar-digital-facturas-bonitas'),
+            __('General settings', 'dacar-digital-facturas-bonitas'),
+            __('General settings', 'dacar-digital-facturas-bonitas'),
             'manage_options',
             'facturas-bonitas',
             [__CLASS__, 'render_page']
@@ -44,8 +44,8 @@ class FB_Admin {
 
         add_submenu_page(
             'facturas-bonitas',
-            __('Documentos', 'dacar-digital-facturas-bonitas'),
-            __('Documentos', 'dacar-digital-facturas-bonitas'),
+            __('Documents', 'dacar-digital-facturas-bonitas'),
+            __('Documents', 'dacar-digital-facturas-bonitas'),
             'manage_options',
             'facturas-bonitas-pdfs',
             [__CLASS__, 'render_pdfs_page']
@@ -907,7 +907,7 @@ class FB_Admin {
     /** Invoices screen. */
     public static function render_pdfs_page() {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('No tienes permisos para acceder a esta sección.', 'dacar-digital-facturas-bonitas'), 403);
+            wp_die(esc_html__('You do not have permission to access this section.', 'dacar-digital-facturas-bonitas'), 403);
         }
 
         $can_simple_listing = self::plan_can('pdf.simple_listing', 'pdf_simple_listing');
@@ -939,10 +939,10 @@ class FB_Admin {
         if ($request_method === 'POST' && (isset($_POST['dacar_fb_lookup_invoice_reference']) || isset($_POST['dacar_fb_lookup_order_id']))) {
             $facturas_view = 'cabina';
             if (!current_user_can('manage_options')) {
-                $pdf_notice = __('No tienes permisos para buscar facturas.', 'dacar-digital-facturas-bonitas');
+                $pdf_notice = __('You do not have permission to search for invoices.', 'dacar-digital-facturas-bonitas');
                 $pdf_notice_type = 'error';
             } elseif (!check_admin_referer('dacar_fb_lookup_action', 'dacar_fb_lookup_nonce')) {
-                $pdf_notice = __('Nonce inválido para buscar facturas.', 'dacar-digital-facturas-bonitas');
+                $pdf_notice = __('Invalid security token for the invoice search.', 'dacar-digital-facturas-bonitas');
                 $pdf_notice_type = 'error';
             } else {
                 $raw_lookup = isset($_POST['dacar_fb_lookup_invoice_reference'])
@@ -1037,13 +1037,13 @@ class FB_Admin {
         $result['lookup_order_id'] = $order_id;
 
         if (!function_exists('wc_get_order')) {
-            $result['pdf_notice'] = __('WooCommerce no esta activo. La busqueda de salidas PDF ligadas a pedidos no esta disponible en modo limitado.', 'dacar-digital-facturas-bonitas');
+            $result['pdf_notice'] = __('WooCommerce is inactive. Searching for order-linked PDF documents is unavailable in limited mode.', 'dacar-digital-facturas-bonitas');
             $result['pdf_notice_type'] = 'error';
             return $result;
         }
 
         if ($result['lookup_reference'] === '') {
-            $result['pdf_notice'] = __('Introduce un número de factura para cargar el PDF.', 'dacar-digital-facturas-bonitas');
+            $result['pdf_notice'] = __('Enter an invoice number to load the PDF.', 'dacar-digital-facturas-bonitas');
             $result['pdf_notice_type'] = 'error';
             return $result;
         }
@@ -1051,7 +1051,7 @@ class FB_Admin {
         if (!$order_id || !wc_get_order($order_id)) {
             $result['pdf_notice'] = sprintf(
                 /* translators: %s: requested document reference. */
-                __('No se encontró ningún documento con la referencia "%s".', 'dacar-digital-facturas-bonitas'),
+                __('No document was found with the reference "%s".', 'dacar-digital-facturas-bonitas'),
                 $result['lookup_reference']
             );
             $result['pdf_notice_type'] = 'error';
@@ -1059,7 +1059,7 @@ class FB_Admin {
         }
 
         if ($result['output_kind'] === '') {
-            $result['pdf_notice'] = __('No se pudo determinar el tipo de documento.', 'dacar-digital-facturas-bonitas');
+            $result['pdf_notice'] = __('The document type could not be determined.', 'dacar-digital-facturas-bonitas');
             $result['pdf_notice_type'] = 'error';
             return $result;
         }
@@ -1067,7 +1067,7 @@ class FB_Admin {
         if ($result['output_kind'] === 'courtesy') {
             $document_key = self::get_order_courtesy_logical_key($order_id);
             if ($document_key === '') {
-                $result['pdf_notice'] = __('No se pudo determinar el tipo de documento.', 'dacar-digital-facturas-bonitas');
+                $result['pdf_notice'] = __('The document type could not be determined.', 'dacar-digital-facturas-bonitas');
                 $result['pdf_notice_type'] = 'error';
                 return $result;
             }
@@ -1098,12 +1098,12 @@ class FB_Admin {
         $result['pdf_notice'] = $result['output_kind'] === 'courtesy'
             ? sprintf(
                 /* translators: %s: courtesy document reference. */
-                __('Documento de cortesía %s encontrado.', 'dacar-digital-facturas-bonitas'),
+                __('Courtesy receipt %s found.', 'dacar-digital-facturas-bonitas'),
                 $display_reference
             )
             : sprintf(
                 /* translators: %s: invoice reference. */
-                __('Factura %s encontrada.', 'dacar-digital-facturas-bonitas'),
+                __('Invoice %s found.', 'dacar-digital-facturas-bonitas'),
                 $display_reference
             );
         $result['pdf_notice_type'] = 'success';
@@ -1284,15 +1284,15 @@ class FB_Admin {
         $general_notice = '';
         $general_notice_type = '';
         if (!function_exists('wc_get_order')) {
-            $general_notice = __('WooCommerce no esta activo. Puedes seguir usando Facturas Bonitas en WordPress.', 'dacar-digital-facturas-bonitas');
+            $general_notice = __('WooCommerce is inactive. You can still use Facturas Bonitas in WordPress.', 'dacar-digital-facturas-bonitas');
             $general_notice_type = 'info';
         }
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dacar_fb_general_nonce'])) {
             if (!current_user_can('manage_options')) {
-                $general_notice = __('No tienes permisos para guardar estos ajustes.', 'dacar-digital-facturas-bonitas');
+                $general_notice = __('You do not have permission to save these settings.', 'dacar-digital-facturas-bonitas');
                 $general_notice_type = 'error';
             } elseif (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['dacar_fb_general_nonce'])), 'dacar_fb_save_general_settings')) {
-                $general_notice = __('Nonce inválido para guardar.', 'dacar-digital-facturas-bonitas');
+                $general_notice = __('Invalid security token for saving settings.', 'dacar-digital-facturas-bonitas');
                 $general_notice_type = 'error';
             } else {
                 $incoming = isset($_POST['dacar_fb_settings']) && is_array($_POST['dacar_fb_settings'])
@@ -1303,10 +1303,10 @@ class FB_Admin {
 
                 $settings = self::update_common_settings($incoming, $settings);
                 if (FB_Settings::has_numbering_validation_errors()) {
-                    $general_notice = __('La serie no es válida. Usa uno o dos segmentos alfanuméricos de hasta 7 caracteres.', 'dacar-digital-facturas-bonitas');
+                    $general_notice = __('The series is invalid. Use one or two alphanumeric segments of up to 7 characters.', 'dacar-digital-facturas-bonitas');
                     $general_notice_type = 'error';
                 } else {
-                    $general_notice = __('Ajustes Free guardados localmente.', 'dacar-digital-facturas-bonitas');
+                    $general_notice = __('Free settings saved locally.', 'dacar-digital-facturas-bonitas');
                     $general_notice_type = 'success';
                 }
             }
@@ -1366,10 +1366,10 @@ class FB_Admin {
                 if (is_string($rendered_preview)) {
                     $preview_html = $rendered_preview;
                 } else {
-                    $preview_error = __('No se pudo cargar el proveedor visual de Bonitas.', 'dacar-digital-facturas-bonitas');
+                    $preview_error = __('The Bonitas visual provider could not be loaded.', 'dacar-digital-facturas-bonitas');
                 }
             } else {
-                $preview_error = __('No se pudo cargar el preview modular de Bonitas.', 'dacar-digital-facturas-bonitas');
+                $preview_error = __('The Bonitas modular preview could not be loaded.', 'dacar-digital-facturas-bonitas');
             }
         }
         $visual_selection = class_exists(FB_Provider_Coordinator::class)

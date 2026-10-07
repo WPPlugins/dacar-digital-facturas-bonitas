@@ -16,29 +16,50 @@ class FB_Document_Policy
 {
     public static function resolve_for_woocommerce(int $order_id, array $payload = []): array
     {
-        $settings = class_exists(FB_Settings::class) ? FB_Settings::get() : [];
-        if (self::is_courtesy_enabled($settings)) {
-            return self::build_decision('free_cortesia', 'courtesy_free_enabled');
+        $territory = class_exists(FB_Store_Territory::class)
+            ? FB_Store_Territory::resolve()
+            : [
+                'country' => '',
+                'state' => '',
+                'scope' => 'unknown',
+                'reason' => 'territory_resolver_unavailable',
+            ];
+
+        if (($territory['scope'] ?? 'unknown') !== 'spain') {
+            $reason = ($territory['scope'] ?? 'unknown') === 'outside_spain'
+                ? 'store_country_outside_spain'
+                : 'store_country_unknown';
+            return self::build_decision('free_cortesia', $reason, $territory);
         }
 
-        $decision = self::build_decision('free_simplificada', 'free_local_simplified');
+        $settings = class_exists(FB_Settings::class) ? FB_Settings::get() : [];
+        if (self::is_courtesy_enabled($settings)) {
+            return self::build_decision('free_cortesia', 'courtesy_free_enabled', $territory);
+        }
+
+        $decision = self::build_decision('free_simplificada', 'free_local_simplified', $territory);
 
         $decision = apply_filters('dacar_fb_document_policy_decision', $decision, [
             'origin' => 'woocommerce',
             'order_id' => $order_id,
             'payload' => $payload,
+            'territory' => $territory,
         ]);
 
         if (!is_array($decision)) {
-            return self::build_decision('free_simplificada', 'invalid_policy_decision');
+            return self::build_decision('free_simplificada', 'invalid_policy_decision', $territory);
         }
 
         $line = self::normalize_line((string) ($decision['numbering_line'] ?? ''));
         if (self::is_courtesy_line($line)) {
-            return self::build_decision('free_cortesia', (string) ($decision['reason'] ?? 'free_courtesy_document'));
+            return self::build_decision(
+                'free_cortesia',
+                (string) ($decision['reason'] ?? 'free_courtesy_document'),
+                $territory
+            );
         }
 
-        return self::build_decision('free_simplificada', 'free_local_simplified');
+        return self::build_decision('free_simplificada', 'free_local_simplified', $territory);
     }
 
     public static function map_line_to_document_type(string $line): string
@@ -69,7 +90,7 @@ class FB_Document_Policy
         }
     }
 
-    private static function build_decision(string $line, string $reason): array
+    private static function build_decision(string $line, string $reason, array $territory = []): array
     {
         $line = self::normalize_line($line);
         if ($line === '') {
@@ -82,6 +103,9 @@ class FB_Document_Policy
             'document_type' => self::map_line_to_document_type($line),
             'document_label' => self::map_line_to_document_label($line),
             'reason' => sanitize_key($reason),
+            'store_country' => self::territory_value($territory, 'country'),
+            'store_state' => self::territory_value($territory, 'state'),
+            'territory_scope' => self::territory_scope($territory),
         ];
 
         if (self::is_courtesy_line($line)) {
@@ -89,6 +113,23 @@ class FB_Document_Policy
         }
 
         return $decision;
+    }
+
+    private static function territory_value(array $territory, string $key): string
+    {
+        $value = isset($territory[$key]) && is_scalar($territory[$key])
+            ? strtoupper(trim((string) $territory[$key]))
+            : '';
+        $value = preg_replace('/[^A-Z0-9-]/', '', $value);
+        return is_string($value) ? substr($value, 0, 32) : '';
+    }
+
+    private static function territory_scope(array $territory): string
+    {
+        $scope = sanitize_key((string) ($territory['scope'] ?? 'unknown'));
+        return in_array($scope, ['spain', 'outside_spain', 'unknown'], true)
+            ? $scope
+            : 'unknown';
     }
 
     private static function normalize_line(string $line): string

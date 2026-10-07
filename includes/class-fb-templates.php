@@ -35,9 +35,9 @@ class FB_Templates
     public static function get_region_registry()
     {
         return [
-            'head' => __('Cabecera', 'dacar-digital-facturas-bonitas'),
-            'body' => __('Detalle', 'dacar-digital-facturas-bonitas'),
-            'foot' => __('Totales y pie', 'dacar-digital-facturas-bonitas'),
+            'head' => __('Header', 'dacar-digital-facturas-bonitas'),
+            'body' => __('Details', 'dacar-digital-facturas-bonitas'),
+            'foot' => __('Totals and footer', 'dacar-digital-facturas-bonitas'),
         ];
     }
 
@@ -67,6 +67,21 @@ class FB_Templates
         return self::FREE_SLUG;
     }
 
+    /**
+     * Resolución exacta para documentos. No normaliza ni aplica fallback.
+     */
+    public static function resolve_exact_template_path(string $slug): string
+    {
+        if (!in_array($slug, [self::FREE_SLUG, 'minimal-free-sales-tax-v1'], true) || !defined('DACAR_FACTURAS_BONITAS_PATH')) {
+            return '';
+        }
+
+        $path = rtrim((string) DACAR_FACTURAS_BONITAS_PATH, '/\\')
+            . '/templates/plantillas/' . $slug . '.php';
+
+        return is_readable($path) ? $path : '';
+    }
+
     private static function get_preview_url(string $slug): string
     {
         if (!defined('DACAR_FACTURAS_BONITAS_URL')) {
@@ -76,4 +91,3 @@ class FB_Templates
         return DACAR_FACTURAS_BONITAS_URL . 'assets/img/templates/plantillas/' . $slug . '-preview.png';
     }
 }
-

@@ -31,11 +31,12 @@ class FB_PDF_Email_Attachments {
 
         $resolved = self::resolve_current_document_attachment($order);
         $path = (string) ($resolved['path'] ?? '');
-        $document_type = (string) ($resolved['document_type'] ?? 'invoice');
+        $document_type = (string) ($resolved['document_type'] ?? '');
+        $status = (string) ($resolved['status'] ?? 'none');
         if ($path === '') {
-            $missing_event = $document_type === 'courtesy'
-                ? 'email_courtesy_attachment_missing'
-                : 'email_invoice_attachment_missing';
+            $missing_event = $status === 'ambiguous'
+                ? 'email_document_identity_ambiguous'
+                : 'email_document_attachment_missing';
             self::log('warning', $missing_event, [
                 'order_id' => absint($order->get_id()),
                 'email_id' => (string) $email_id,
@@ -61,32 +62,41 @@ class FB_PDF_Email_Attachments {
     }
 
     /**
-     * @return array{path:string,document_type:string}
+     * @return array{path:string,document_type:string,status:string}
      */
     private static function resolve_current_document_attachment(\WC_Order $order): array
     {
-        $path = class_exists(__NAMESPACE__ . '\\FB_Document_Output_Facade')
-            ? FB_Document_Output_Facade::attach($order)
-            : '';
+        // Generation may have persisted the PDF through another order instance.
+        // Read persisted metadata without changing the shared email order object.
+        $persisted_order = clone $order;
+        $persisted_order->read_meta_data(true);
 
-        $decision = class_exists(__NAMESPACE__ . '\\FB_Document_Policy')
-            ? FB_Document_Policy::resolve_for_woocommerce(absint($order->get_id()))
+        $document = class_exists(__NAMESPACE__ . '\\FB_Persisted_Document_Identity')
+            ? FB_Persisted_Document_Identity::resolve($persisted_order)
             : [];
-        $line = sanitize_key((string) ($decision['numbering_line'] ?? ''));
-        $type = sanitize_key((string) ($decision['document_type'] ?? ''));
-        $is_courtesy = in_array($line, ['free_cortesia', 'documento_cortesia', 'courtesy'], true)
-            || $type === 'courtesy_document';
-
-        if ($is_courtesy) {
+        $status = sanitize_key((string) ($document['status'] ?? 'none'));
+        if ($status !== 'resolved') {
             return [
-                'path' => $path,
-                'document_type' => 'courtesy',
+                'path' => '',
+                'document_type' => '',
+                'status' => $status === 'ambiguous' ? 'ambiguous' : 'none',
+            ];
+        }
+
+        $type = sanitize_key((string) ($document['type'] ?? ''));
+        $path = is_string($document['path'] ?? null) ? (string) $document['path'] : '';
+        if (!in_array($type, ['invoice', 'courtesy'], true) || $path === '') {
+            return [
+                'path' => '',
+                'document_type' => '',
+                'status' => 'none',
             ];
         }
 
         return [
             'path' => $path,
-            'document_type' => 'invoice',
+            'document_type' => $type,
+            'status' => 'resolved',
         ];
     }
 

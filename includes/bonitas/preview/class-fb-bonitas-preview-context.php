@@ -8,8 +8,11 @@ if (!defined('ABSPATH')) {
 
 class FB_Bonitas_Preview_Context
 {
-    public static function build(array $settings = []): array
+    public static function build(array $settings = [], string $family_id = 'vat_gst'): array
     {
+        if (!in_array($family_id, ['vat_gst', 'sales_tax'], true)) {
+            return [];
+        }
         $requested_type = isset($settings['_fb_preview_document_type']) && is_string($settings['_fb_preview_document_type'])
             ? self::key($settings['_fb_preview_document_type'])
             : '';
@@ -22,7 +25,8 @@ class FB_Bonitas_Preview_Context
         $context = FB_Bonitas_Context::build($settings);
         $context['preview'] = [
             'enabled' => true,
-            'document_type' => $requested_type,
+            'family_id' => $family_id,
+            'document_type' => $family_id === 'sales_tax' ? 'courtesy_document' : $requested_type,
             'source' => 'free_local',
         ];
 

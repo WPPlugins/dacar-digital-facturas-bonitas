@@ -38,19 +38,19 @@ $fb_customer_name = static function ($order): string {
 <div class="wrap fb-wrap fb-issued-page">
     <header class="fb-issued-hero">
         <div>
-            <span class="fb-pdf-block-kicker"><?php esc_html_e('Gestión documental Free', 'dacar-digital-facturas-bonitas'); ?></span>
-            <h1><?php esc_html_e('Documentos', 'dacar-digital-facturas-bonitas'); ?></h1>
-            <p><?php esc_html_e('Consulta documentos emitidos y trabaja con la cabina A4 sin salir de WordPress.', 'dacar-digital-facturas-bonitas'); ?></p>
+            <span class="fb-pdf-block-kicker"><?php esc_html_e('Free document management', 'dacar-digital-facturas-bonitas'); ?></span>
+            <h1><?php esc_html_e('Documents', 'dacar-digital-facturas-bonitas'); ?></h1>
+            <p><?php esc_html_e('View issued documents and use the A4 workspace without leaving WordPress.', 'dacar-digital-facturas-bonitas'); ?></p>
         </div>
     </header>
 
-    <h2 class="nav-tab-wrapper fb-issued-tabs" aria-label="<?php esc_attr_e('Vistas de documentos', 'dacar-digital-facturas-bonitas'); ?>">
+    <h2 class="nav-tab-wrapper fb-issued-tabs" aria-label="<?php esc_attr_e('Document views', 'dacar-digital-facturas-bonitas'); ?>">
         <a class="nav-tab <?php echo $facturas_view === 'cabina' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=facturas-bonitas-pdfs&facturas_view=cabina')); ?>">
-            <?php esc_html_e('Cabina A4', 'dacar-digital-facturas-bonitas'); ?>
+            <?php esc_html_e('A4 workspace', 'dacar-digital-facturas-bonitas'); ?>
         </a>
         <?php if ($can_simple_listing) : ?>
             <a class="nav-tab <?php echo $facturas_view === 'emitidas' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(admin_url('admin.php?page=facturas-bonitas-pdfs&facturas_view=emitidas')); ?>">
-                <?php esc_html_e('Documentos emitidos', 'dacar-digital-facturas-bonitas'); ?>
+                <?php esc_html_e('Issued documents', 'dacar-digital-facturas-bonitas'); ?>
             </a>
         <?php endif; ?>
     </h2>
@@ -62,14 +62,14 @@ $fb_customer_name = static function ($order): string {
             <section class="fb-issued-table-card">
                 <div class="fb-issued-table-card__head">
                     <div>
-                        <span class="fb-pdf-block-kicker"><?php esc_html_e('Listado simple', 'dacar-digital-facturas-bonitas'); ?></span>
-                        <h2><?php esc_html_e('Documentos localizados', 'dacar-digital-facturas-bonitas'); ?></h2>
+                        <span class="fb-pdf-block-kicker"><?php esc_html_e('Simple list', 'dacar-digital-facturas-bonitas'); ?></span>
+                        <h2><?php esc_html_e('Located documents', 'dacar-digital-facturas-bonitas'); ?></h2>
                     </div>
                     <span class="fb-issued-count">
                         <?php
                         echo esc_html(sprintf(
                             /* translators: 1: first visible document, 2: last visible document, 3: total documents. */
-                            __('%1$d–%2$d de %3$d', 'dacar-digital-facturas-bonitas'),
+                            __('%1$d–%2$d of %3$d', 'dacar-digital-facturas-bonitas'),
                             $range_start,
                             $range_end,
                             $total_rows
@@ -81,17 +81,17 @@ $fb_customer_name = static function ($order): string {
                 <table class="widefat striped fb-issued-table">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Documento', 'dacar-digital-facturas-bonitas'); ?></th>
-                            <th><?php esc_html_e('Pedido', 'dacar-digital-facturas-bonitas'); ?></th>
-                            <th><?php esc_html_e('Fecha', 'dacar-digital-facturas-bonitas'); ?></th>
-                            <th><?php esc_html_e('Cliente', 'dacar-digital-facturas-bonitas'); ?></th>
-                            <th><?php esc_html_e('Acciones', 'dacar-digital-facturas-bonitas'); ?></th>
+                            <th><?php esc_html_e('Document', 'dacar-digital-facturas-bonitas'); ?></th>
+                            <th><?php esc_html_e('Order', 'dacar-digital-facturas-bonitas'); ?></th>
+                            <th><?php esc_html_e('Date', 'dacar-digital-facturas-bonitas'); ?></th>
+                            <th><?php esc_html_e('Customer', 'dacar-digital-facturas-bonitas'); ?></th>
+                            <th><?php esc_html_e('Actions', 'dacar-digital-facturas-bonitas'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
                     <?php if (empty($rows)) : ?>
                         <tr>
-                            <td colspan="5" class="fb-issued-empty"><?php esc_html_e('Todavía no hay documentos emitidos con PDF disponible.', 'dacar-digital-facturas-bonitas'); ?></td>
+                            <td colspan="5" class="fb-issued-empty"><?php esc_html_e('There are no issued documents with an available PDF yet.', 'dacar-digital-facturas-bonitas'); ?></td>
                         </tr>
                     <?php else : ?>
                         <?php foreach ($rows as $row) : ?>
@@ -140,7 +140,7 @@ $fb_customer_name = static function ($order): string {
                                 <td>
                                     <strong class="fb-issued-table__invoice"><?php echo esc_html($dacar_fb_document_reference); ?></strong>
                                     <span class="fb-issued-document-type fb-issued-document-type--<?php echo esc_attr($dacar_fb_output_kind); ?>">
-                                        <?php echo esc_html($dacar_fb_output_kind === 'courtesy' ? __('Cortesía', 'dacar-digital-facturas-bonitas') : __('Factura', 'dacar-digital-facturas-bonitas')); ?>
+                                        <?php echo esc_html($dacar_fb_output_kind === 'courtesy' ? __('Courtesy', 'dacar-digital-facturas-bonitas') : __('Invoice', 'dacar-digital-facturas-bonitas')); ?>
                                     </span>
                                 </td>
                                 <td>
@@ -155,10 +155,10 @@ $fb_customer_name = static function ($order): string {
                                 <td>
                                     <div class="fb-issued-row-actions">
                                         <?php if ($dacar_fb_base_url !== '') : ?>
-                                            <a class="button button-secondary fb-issued-icon-button" href="<?php echo esc_url($view_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Ver', 'dacar-digital-facturas-bonitas'); ?></a>
-                                            <a class="button button-secondary fb-issued-icon-button" href="<?php echo esc_url($download_url); ?>"><?php esc_html_e('Descargar', 'dacar-digital-facturas-bonitas'); ?></a>
+                                            <a class="button button-secondary fb-issued-icon-button" href="<?php echo esc_url($view_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View', 'dacar-digital-facturas-bonitas'); ?></a>
+                                            <a class="button button-secondary fb-issued-icon-button" href="<?php echo esc_url($download_url); ?>"><?php esc_html_e('Download', 'dacar-digital-facturas-bonitas'); ?></a>
                                         <?php else : ?>
-                                            <span class="fb-issued-action-unavailable"><?php esc_html_e('Descarga no disponible', 'dacar-digital-facturas-bonitas'); ?></span>
+                                            <span class="fb-issued-action-unavailable"><?php esc_html_e('Download unavailable', 'dacar-digital-facturas-bonitas'); ?></span>
                                         <?php endif; ?>
                                     </div>
                                 </td>
@@ -170,7 +170,7 @@ $fb_customer_name = static function ($order): string {
             </section>
 
             <?php if ($total_pages > 1) : ?>
-                <nav class="fb-issued-pagination" aria-label="<?php esc_attr_e('Paginación de documentos', 'dacar-digital-facturas-bonitas'); ?>">
+                <nav class="fb-issued-pagination" aria-label="<?php esc_attr_e('Document pagination', 'dacar-digital-facturas-bonitas'); ?>">
                     <?php
                     $previous_url = add_query_arg(
                         [
@@ -189,14 +189,14 @@ $fb_customer_name = static function ($order): string {
                         admin_url('admin.php')
                     );
                     ?>
-                    <a class="button button-secondary" href="<?php echo esc_url($previous_url); ?>" <?php echo $current_page <= 1 ? 'aria-disabled="true" tabindex="-1"' : ''; ?>><?php esc_html_e('Anterior', 'dacar-digital-facturas-bonitas'); ?></a>
+                    <a class="button button-secondary" href="<?php echo esc_url($previous_url); ?>" <?php echo $current_page <= 1 ? 'aria-disabled="true" tabindex="-1"' : ''; ?>><?php esc_html_e('Previous', 'dacar-digital-facturas-bonitas'); ?></a>
                     <span><?php echo esc_html(sprintf(
                         /* translators: 1: current page, 2: total pages. */
-                        __('Página %1$d de %2$d', 'dacar-digital-facturas-bonitas'),
+                        __('Page %1$d of %2$d', 'dacar-digital-facturas-bonitas'),
                         $current_page,
                         $total_pages
                     )); ?></span>
-                    <a class="button button-secondary" href="<?php echo esc_url($next_url); ?>" <?php echo $current_page >= $total_pages ? 'aria-disabled="true" tabindex="-1"' : ''; ?>><?php esc_html_e('Siguiente', 'dacar-digital-facturas-bonitas'); ?></a>
+                    <a class="button button-secondary" href="<?php echo esc_url($next_url); ?>" <?php echo $current_page >= $total_pages ? 'aria-disabled="true" tabindex="-1"' : ''; ?>><?php esc_html_e('Next', 'dacar-digital-facturas-bonitas'); ?></a>
                 </nav>
             <?php endif; ?>
         <?php endif; ?>

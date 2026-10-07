@@ -35,12 +35,12 @@ class FB_PDF_My_Account {
             $document_key = $document['document_key'];
             $actions['dacar_fb_view_courtesy_document'] = [
                 'url' => self::get_courtesy_pdf_url($order, $document_key, 'inline'),
-                'name' => __('Ver', 'dacar-digital-facturas-bonitas'),
+                'name' => __('View', 'dacar-digital-facturas-bonitas'),
             ];
 
             $actions['dacar_fb_download_courtesy_document'] = [
                 'url' => self::get_courtesy_pdf_url($order, $document_key, 'attachment'),
-                'name' => __('Descargar', 'dacar-digital-facturas-bonitas'),
+                'name' => __('Download', 'dacar-digital-facturas-bonitas'),
             ];
 
             if (class_exists(__NAMESPACE__ . '\\FB_PDF_Print')) {
@@ -48,7 +48,7 @@ class FB_PDF_My_Account {
                 if ($print_url !== '') {
                     $actions['dacar_fb_print_courtesy_document'] = [
                         'url' => $print_url,
-                        'name' => __('Imprimir', 'dacar-digital-facturas-bonitas'),
+                        'name' => __('Print', 'dacar-digital-facturas-bonitas'),
                     ];
                 }
             }
@@ -58,18 +58,18 @@ class FB_PDF_My_Account {
 
         $actions['dacar_fb_view_invoice'] = [
             'url' => self::get_pdf_url($order, 'inline'),
-            'name' => __('Ver factura', 'dacar-digital-facturas-bonitas'),
+            'name' => __('View invoice', 'dacar-digital-facturas-bonitas'),
         ];
 
         $actions['dacar_fb_download_invoice'] = [
             'url' => self::get_pdf_url($order, 'attachment'),
-            'name' => __('Descargar', 'dacar-digital-facturas-bonitas'),
+            'name' => __('Download', 'dacar-digital-facturas-bonitas'),
         ];
 
         if (class_exists(__NAMESPACE__ . '\\FB_PDF_Print')) {
             $actions['dacar_fb_print_invoice'] = [
                 'url' => FB_PDF_Print::get_print_url($order),
-                'name' => __('Imprimir', 'dacar-digital-facturas-bonitas'),
+                'name' => __('Print', 'dacar-digital-facturas-bonitas'),
             ];
         }
 
@@ -102,14 +102,14 @@ class FB_PDF_My_Account {
         echo '<p class="fb-my-account-invoice-download">';
         echo '<a class="button" href="' . esc_url($view_url) . '" target="_blank" rel="noopener">';
         echo $is_courtesy
-            ? esc_html__('Ver PDF', 'dacar-digital-facturas-bonitas')
-            : esc_html__('Ver factura', 'dacar-digital-facturas-bonitas');
+            ? esc_html__('View PDF', 'dacar-digital-facturas-bonitas')
+            : esc_html__('View invoice', 'dacar-digital-facturas-bonitas');
         echo '</a>';
         echo ' ';
         echo '<a class="button" href="' . esc_url($download_url) . '">';
         echo $is_courtesy
-            ? esc_html__('Descargar PDF', 'dacar-digital-facturas-bonitas')
-            : esc_html__('Descargar factura PDF', 'dacar-digital-facturas-bonitas');
+            ? esc_html__('Download PDF', 'dacar-digital-facturas-bonitas')
+            : esc_html__('Download invoice PDF', 'dacar-digital-facturas-bonitas');
         echo '</a>';
         if (class_exists(__NAMESPACE__ . '\\FB_PDF_Print')) {
             $print_url = $is_courtesy
@@ -119,8 +119,8 @@ class FB_PDF_My_Account {
                 echo ' ';
                 echo '<a class="button" href="' . esc_url($print_url) . '" target="_blank" rel="noopener">';
                 echo $is_courtesy
-                    ? esc_html__('Imprimir documento de cortesía', 'dacar-digital-facturas-bonitas')
-                    : esc_html__('Imprimir factura', 'dacar-digital-facturas-bonitas');
+                    ? esc_html__('Print courtesy receipt', 'dacar-digital-facturas-bonitas')
+                    : esc_html__('Print invoice', 'dacar-digital-facturas-bonitas');
                 echo '</a>';
             }
         }
@@ -136,29 +136,31 @@ class FB_PDF_My_Account {
             return [];
         }
 
-        $path = class_exists(__NAMESPACE__ . '\\FB_Document_Output_Facade')
-            ? FB_Document_Output_Facade::locate($order)
-            : '';
-        if ($path === '') {
+        $document = class_exists(__NAMESPACE__ . '\\FB_Persisted_Document_Identity')
+            ? FB_Persisted_Document_Identity::resolve($order)
+            : [];
+        $status = (string) ($document['status'] ?? 'none');
+        if ($status !== 'resolved') {
+            if ($status === 'ambiguous') {
+                self::log('warning', 'my_account_document_identity_ambiguous', [
+                    'order_id' => absint($order->get_id()),
+                ]);
+            }
             return [];
         }
 
-        $decision = class_exists(__NAMESPACE__ . '\\FB_Document_Policy')
-            ? FB_Document_Policy::resolve_for_woocommerce(absint($order->get_id()))
-            : [];
-        $line = sanitize_key((string) ($decision['numbering_line'] ?? ''));
-        $type = sanitize_key((string) ($decision['document_type'] ?? ''));
-        $is_courtesy = in_array($line, ['free_cortesia', 'documento_cortesia', 'courtesy'], true)
-            || $type === 'courtesy_document';
-
-        if (!$is_courtesy) {
+        $type = sanitize_key((string) ($document['type'] ?? ''));
+        if ($type === 'invoice') {
             return [
                 'type' => 'invoice',
                 'document_key' => '',
             ];
         }
+        if ($type !== 'courtesy') {
+            return [];
+        }
 
-        $document_key = self::get_courtesy_document_key($order);
+        $document_key = trim(sanitize_text_field((string) ($document['document_key'] ?? '')));
         if ($document_key === '') {
             return [];
         }
@@ -182,31 +184,11 @@ class FB_PDF_My_Account {
             && absint($order->get_user_id()) === $current_user_id;
     }
 
-    private static function get_courtesy_document_key(\WC_Order $order): string
+    private static function log(string $level, string $event, array $context = []): void
     {
-        if (!class_exists(__NAMESPACE__ . '\\FB_Courtesy_Document_Persistence')
-            || !class_exists(__NAMESPACE__ . '\\FB_Document_Origin')) {
-            return '';
+        if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
+            FB_Logger::log($level, $event, $context);
         }
-
-        $reference = FB_Courtesy_Document_Persistence::get_current_output_reference(
-            FB_Document_Origin::woocommerce(),
-            absint($order->get_id())
-        );
-        if (!is_array($reference)) {
-            return '';
-        }
-
-        foreach (['logical_key', 'document_id'] as $key) {
-            $document_key = isset($reference[$key])
-                ? trim(sanitize_text_field((string) $reference[$key]))
-                : '';
-            if ($document_key !== '') {
-                return $document_key;
-            }
-        }
-
-        return '';
     }
 
     private static function get_pdf_url(\WC_Order $order, string $disposition = 'inline'): string

@@ -2,7 +2,7 @@
 /**
  * @fbui-template: normal
  * @slug: minimal-free-v3
- * @locale: es_ES
+ * @locale: runtime_snapshot
  * @fb-layout: a4-v3
  * @render_mode: local_dompdf
  * @supports_pagination: false
@@ -19,11 +19,7 @@ $payload = is_array($payload ?? null) ? $payload : array();
 
 $seller = (array) ($payload['seller'] ?? array());
 $buyer = (array) ($payload['buyer'] ?? array());
-$document = (array) ($payload['document'] ?? array());
-$doc = (array) ($payload['doc'] ?? array());
-$items = (array) ($payload['items'] ?? ($payload['lines'] ?? array()));
-$totals = (array) ($payload['totals'] ?? array());
-$tax_breakdown = (array) ($payload['tax_breakdown'] ?? array());
+$items = (array) $payload['_fb_render_items'];
 $settings_branding = isset($settings['branding']) && is_array($settings['branding']) ? $settings['branding'] : array();
 $payload_branding = isset($payload['branding']) && is_array($payload['branding']) ? $payload['branding'] : array();
 $settings_watermark = isset($settings['watermark']) && is_array($settings['watermark']) ? $settings['watermark'] : array();
@@ -65,56 +61,6 @@ $first_text = static function (array $values, string $fallback = ''): string {
     return $fallback;
 };
 
-$short_text = static function ($value, int $max = 76): string {
-    $value = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $value)));
-    if ($value === '' || $max < 4) {
-        return $value;
-    }
-    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
-        return mb_strlen($value) > $max ? rtrim(mb_substr($value, 0, $max - 3)) . '...' : $value;
-    }
-    return strlen($value) > $max ? rtrim(substr($value, 0, $max - 3)) . '...' : $value;
-};
-
-$money = static function ($value): string {
-    if ($value === null || $value === '') {
-        return '-';
-    }
-    return (string) $value;
-};
-
-$format_money_amount = static function ($value) use ($payload): string {
-    if (!is_numeric($value)) {
-        return '-';
-    }
-
-    $currency = is_string($payload['currency'] ?? '') ? (string) $payload['currency'] : '';
-    if ($currency === '' && function_exists('get_woocommerce_currency')) {
-        $currency = (string) get_woocommerce_currency();
-    }
-
-    if (
-        function_exists('wc_get_price_decimals')
-        && function_exists('wc_get_price_decimal_separator')
-        && function_exists('wc_get_price_thousand_separator')
-        && function_exists('get_woocommerce_currency_symbol')
-    ) {
-        $symbol = html_entity_decode((string) get_woocommerce_currency_symbol($currency), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $formatted = number_format(
-            (float) $value,
-            (int) wc_get_price_decimals(),
-            (string) wc_get_price_decimal_separator(),
-            (string) wc_get_price_thousand_separator()
-        );
-
-        return $symbol !== '' ? $formatted . ' ' . $symbol : $formatted;
-    }
-
-    $symbol = strtoupper($currency) === 'EUR' || $currency === '' ? '€' : strtoupper($currency);
-
-    return number_format((float) $value, 2, ',', '.') . ($symbol !== '' ? ' ' . $symbol : '');
-};
-
 $join_location = static function (array $data): string {
     $parts = array();
     foreach (array('postcode', 'city', 'state', 'country') as $key) {
@@ -125,29 +71,16 @@ $join_location = static function (array $data): string {
     return trim(implode(' ', array_unique($parts)));
 };
 
-$doc_label = $first_text(array($document['document_label'] ?? '', $doc['label'] ?? ''), __('Factura', 'dacar-digital-facturas-bonitas'));
-$doc_number = $first_text(array($document['full_number'] ?? '', $doc['number'] ?? '', $payload['number'] ?? '', $payload['id'] ?? ''), '-');
-$doc_date = $first_text(array($document['issue_date'] ?? '', $doc['date'] ?? '', $payload['date'] ?? ''), '-');
-$dacar_fb_doc_date_display = $doc_date;
-$dacar_fb_doc_date_timestamp = strtotime($doc_date);
-if ($dacar_fb_doc_date_timestamp !== false) {
-    $dacar_fb_doc_date_display = function_exists('wp_date')
-        ? wp_date('d/m/Y', $dacar_fb_doc_date_timestamp)
-        : gmdate('d/m/Y', $dacar_fb_doc_date_timestamp);
-}
-$doc_operation_description = $first_text(array($document['operation_description'] ?? '', $payload['notes'] ?? ''), '');
-$document_type = strtolower($first_text(array($document['document_type'] ?? '', $document['type'] ?? '', $doc['document_type'] ?? '', $doc['type'] ?? ''), ''));
-$is_simplified = $document_type === 'simplified_invoice';
-$dacar_fb_is_courtesy_document = $document_type === 'courtesy_document';
-if ($dacar_fb_is_courtesy_document) {
-    $doc_label = __('Comprobante de cortesía', 'dacar-digital-facturas-bonitas');
-}
-$dacar_fb_document_reference_label = $dacar_fb_is_courtesy_document
-    ? __('Referencia', 'dacar-digital-facturas-bonitas')
-    : __('Número', 'dacar-digital-facturas-bonitas');
-$dacar_fb_grand_total_label = $dacar_fb_is_courtesy_document ? __('Importe del pedido', 'dacar-digital-facturas-bonitas') : __('Total factura', 'dacar-digital-facturas-bonitas');
-// Free remains simplified, but uses the normal visual structure for parties.
-$use_normal_visual_base = true;
+$doc_label = (string) $payload['_fb_document_label'];
+$doc_number = (string) $payload['_fb_document_number'];
+$dacar_fb_doc_date_display = (string) $payload['_fb_document_date_display'];
+$dacar_fb_is_courtesy_document = (bool) $payload['_fb_is_courtesy_document'];
+$dacar_fb_document_reference_label = (string) $payload['_fb_document_reference_label'];
+$dacar_fb_grand_total_label = (string) $payload['_fb_document_grand_total_label'];
+$dacar_fb_document_non_fiscal_notice = (string) $payload['_fb_document_non_fiscal_notice'];
+$dacar_fb_document_html_lang = (string) $payload['_fb_document_html_lang'];
+$dacar_fb_document_text_direction = (string) $payload['_fb_document_text_direction'];
+$dacar_fb_labels = (array) $payload['_fb_labels'];
 
 $brand_name = $first_text(array($branding['text'] ?? '', $seller['name'] ?? ''), '');
 $logo_align_raw = $branding['align'] ?? 'left';
@@ -166,8 +99,10 @@ $fb_color_party_border = $background_composition['party_border'];
 $fb_color_header_line = $background_composition['header_rule'];
 $fb_color_row_line = $background_composition['row_rule'];
 $fb_color_footer_line = $background_composition['footer_rule'];
-$watermark_type = is_string($watermark['type'] ?? '') ? strtolower(trim($watermark['type'])) : 'text';
-$watermark_text = is_string($watermark['text'] ?? '') ? trim(wp_strip_all_tags($watermark['text'])) : '';
+$watermark_type_raw = $watermark['type'] ?? '';
+$watermark_text_raw = $watermark['text'] ?? '';
+$watermark_type = is_string($watermark_type_raw) ? strtolower(trim($watermark_type_raw)) : 'text';
+$watermark_text = is_string($watermark_text_raw) ? trim(wp_strip_all_tags($watermark_text_raw)) : '';
 $watermark_enabled = !empty($watermark['enabled']) && $watermark_type === 'text' && $watermark_text !== '';
 if (!empty($payload['_fb_preview_disable_template_watermark'])) {
     $watermark_enabled = false;
@@ -181,175 +116,14 @@ $render_mode_value = is_string($render_mode_raw) ? strtolower($render_mode_raw) 
 $is_pdf_render = $render_context_value === 'pdf' || $render_mode_value === 'local_dompdf';
 $watermark_top = $is_pdf_render ? '180mm' : '145mm';
 
-$dacar_fb_footer_output_text = $dacar_fb_is_courtesy_document
-    ? __('Comprobante creado con Facturas Bonitas by Dacar Digital', 'dacar-digital-facturas-bonitas')
-    : __('Factura creada con Facturas Bonitas by Dacar Digital', 'dacar-digital-facturas-bonitas');
+$dacar_fb_footer_output_text = (string) $payload['_fb_document_footer_text'];
 
-$normalize_amount = static function ($value) {
-    if (is_numeric($value)) {
-        return (float) $value;
-    }
-    if (!is_string($value)) {
-        return null;
-    }
-    $clean = preg_replace('/[^0-9,.-]/', '', trim($value));
-    if ($clean === '' || $clean === '-' || $clean === '.' || $clean === ',') {
-        return null;
-    }
-    if (strpos($clean, ',') !== false && strpos($clean, '.') !== false) {
-        $clean = str_replace('.', '', $clean);
-        $clean = str_replace(',', '.', $clean);
-    } else {
-        $clean = str_replace(',', '.', $clean);
-    }
-    return is_numeric($clean) ? (float) $clean : null;
-};
+$tax_rows = isset($payload['_fb_tax_rows']) && is_array($payload['_fb_tax_rows'])
+    ? $payload['_fb_tax_rows']
+    : array();
 
-$subtotal_amount = $normalize_amount($totals['subtotal'] ?? ($totals['subtotal_text'] ?? null));
-$tax_amount = $normalize_amount($totals['tax'] ?? ($totals['tax_text'] ?? null));
-$shipping_amount = $normalize_amount($totals['shipping'] ?? ($totals['shipping_text'] ?? null));
-$discount_amount = $normalize_amount($totals['discount'] ?? ($totals['discount_text'] ?? null));
-
-$format_tax_rate = static function ($rate): string {
-    if (!is_numeric($rate)) {
-        return '';
-    }
-
-    return rtrim(rtrim(number_format((float) $rate, 2, ',', ''), '0'), ',');
-};
-
-$tax_rows = array();
-if (!empty($tax_breakdown)) {
-    foreach ($tax_breakdown as $tax_line) {
-        $tax_line = (array) $tax_line;
-        $tax_amount_line = $normalize_amount($tax_line['amount'] ?? ($tax_line['tax_amount_text'] ?? null));
-        if ($tax_amount_line === null || abs($tax_amount_line) < 0.00001) {
-            continue;
-        }
-
-        $tax_rate = isset($tax_line['rate']) && is_numeric($tax_line['rate']) ? (float) $tax_line['rate'] : null;
-        $tax_label_raw = $tax_line['label'] ?? '';
-        $tax_label = is_string($tax_label_raw) ? trim($tax_label_raw) : '';
-        if ($tax_rate === null && preg_match('/(\d+(?:[,.]\d+)?)\s*%/', $tax_label, $matches)) {
-            $tax_rate = (float) str_replace(',', '.', $matches[1]);
-        }
-        if ($tax_label === '' && $tax_rate !== null) {
-            $tax_label = 'IVA ' . $format_tax_rate($tax_rate) . '%';
-        }
-        if ($tax_label === '') {
-            $tax_label = __('Impuestos', 'dacar-digital-facturas-bonitas');
-        }
-
-        $tax_rate_text = $tax_rate !== null ? $format_tax_rate($tax_rate) . '%' : $tax_label;
-
-        $tax_base_line = $normalize_amount($tax_line['base'] ?? ($tax_line['base_text'] ?? null));
-
-        $tax_base_text_raw = $tax_line['base_text'] ?? '';
-        $tax_base_text = is_string($tax_base_text_raw) ? trim($tax_base_text_raw) : '';
-        if ($tax_base_text === '') {
-            $tax_base_text = $tax_base_line !== null ? $format_money_amount($tax_base_line) : '-';
-        }
-
-        $tax_amount_text_raw = $tax_line['tax_amount_text'] ?? '';
-        $tax_amount_text = is_string($tax_amount_text_raw) ? trim($tax_amount_text_raw) : '';
-        if ($tax_amount_text === '') {
-            $tax_amount_text = $format_money_amount($tax_amount_line);
-        }
-
-        $tax_total_line = $tax_base_line !== null ? $tax_base_line + $tax_amount_line : null;
-        $tax_total_text = $tax_total_line !== null ? $format_money_amount($tax_total_line) : '-';
-
-        $tax_rows[] = array(
-            'label' => $tax_label,
-            'rate' => $tax_rate,
-            'rate_text' => $tax_rate_text,
-            'base_text' => $tax_base_text,
-            'amount_text' => $tax_amount_text,
-            'total_text' => $tax_total_text,
-        );
-    }
-}
-if (count($tax_rows) > 1) {
-    usort($tax_rows, static function (array $a, array $b): int {
-        $rate_a = is_numeric($a['rate']) ? (float) $a['rate'] : 9999;
-        $rate_b = is_numeric($b['rate']) ? (float) $b['rate'] : 9999;
-        if ($rate_a === $rate_b) {
-            return strcmp((string) $a['label'], (string) $b['label']);
-        }
-        return $rate_a < $rate_b ? -1 : 1;
-    });
-}
-
-$standard_tax_rows = array(
-    4 => null,
-    10 => null,
-    21 => null,
-);
-$extra_tax_rows = array();
-foreach ($tax_rows as $tax_row) {
-    $rate = isset($tax_row['rate']) && is_numeric($tax_row['rate']) ? (float) $tax_row['rate'] : null;
-    $matched_standard_rate = null;
-    foreach (array_keys($standard_tax_rows) as $standard_rate) {
-        if ($rate !== null && abs($rate - (float) $standard_rate) < 0.001) {
-            $matched_standard_rate = $standard_rate;
-            break;
-        }
-    }
-
-    if ($matched_standard_rate !== null) {
-        $standard_tax_rows[$matched_standard_rate] = $tax_row;
-        continue;
-    }
-
-    $extra_tax_rows[] = $tax_row;
-}
-
-$fixed_tax_rows = array();
-foreach ($standard_tax_rows as $standard_rate => $tax_row) {
-    if (!is_array($tax_row)) {
-        continue;
-    }
-
-    $fixed_tax_rows[] = $tax_row;
-}
-
-foreach ($extra_tax_rows as $tax_row) {
-    $fixed_tax_rows[] = $tax_row;
-}
-
-$tax_rows = $fixed_tax_rows;
-
-$dacar_fb_display_width = static function (string $value): int {
-    if (function_exists('mb_strwidth')) {
-        return (int) mb_strwidth($value, 'UTF-8');
-    }
-    if (function_exists('mb_strlen')) {
-        return (int) mb_strlen($value);
-    }
-    return strlen($value);
-};
-
-$dacar_fb_render_items = array();
-$dacar_fb_visual_line_count = 0;
-foreach ($items as $dacar_fb_line) {
-    $dacar_fb_line = (array) $dacar_fb_line;
-    $dacar_fb_line_name = $short_text($first_text(array($dacar_fb_line['name'] ?? '', $dacar_fb_line['description'] ?? ''), ''), 76);
-    $dacar_fb_line_description = $short_text($first_text(array($dacar_fb_line['description'] ?? ''), ''), 90);
-    $dacar_fb_show_description = ($dacar_fb_line_description !== '' && $dacar_fb_line_description !== $dacar_fb_line_name);
-
-    // Keep the existing discrete spacer, but budget for the text lines that
-    // Dompdf can actually render instead of counting only product rows.
-    $dacar_fb_name_visual_lines = max(1, (int) ceil($dacar_fb_display_width($dacar_fb_line_name) / 48));
-    $dacar_fb_description_visual_lines = $dacar_fb_show_description
-        ? max(1, (int) ceil($dacar_fb_display_width($dacar_fb_line_description) / 56))
-        : 0;
-
-    $dacar_fb_line['_fb_display_name'] = $dacar_fb_line_name;
-    $dacar_fb_line['_fb_display_description'] = $dacar_fb_line_description;
-    $dacar_fb_line['_fb_show_description'] = $dacar_fb_show_description;
-    $dacar_fb_render_items[] = $dacar_fb_line;
-    $dacar_fb_visual_line_count += $dacar_fb_name_visual_lines + $dacar_fb_description_visual_lines;
-}
+$dacar_fb_render_items = $items;
+$dacar_fb_visual_line_count = count($dacar_fb_render_items);
 
 $dacar_fb_visual_line_count = max(1, $dacar_fb_visual_line_count);
 $spacer_by_lines = array(
@@ -365,18 +139,13 @@ $spacer_by_lines = array(
 );
 $bottom_spacer_mm = isset($spacer_by_lines[$dacar_fb_visual_line_count]) ? (int) $spacer_by_lines[$dacar_fb_visual_line_count] : 0;
 $bottom_spacer_mm = max(0, $bottom_spacer_mm - 9);
-if ($dacar_fb_is_courtesy_document) {
-    // Preserve the same one-page vertical budget after adding the fixed
-    // non-fiscal notice to the courtesy-document header.
-    $bottom_spacer_mm = max(0, $bottom_spacer_mm - 12);
-}
 $dacar_fb_preview_document_classes = $is_authorized_bonitas_preview
     ? 'dacar-fb-preview-document dacar-fb-preview-preset-' . str_replace('_', '-', $background_preset)
     : '';
 $dacar_fb_preview_logo_class = $is_authorized_bonitas_preview ? ' dacar-fb-preview-logo-' . $logo_align : '';
 $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-preview-spacer-' . $bottom_spacer_mm : '';
 ?><!doctype html>
-<html lang="es"<?php if ($dacar_fb_preview_document_classes !== '') : ?> class="<?php echo esc_attr($dacar_fb_preview_document_classes); ?>"<?php endif; ?>>
+<html lang="<?php echo esc_attr($dacar_fb_document_html_lang); ?>" dir="<?php echo esc_attr($dacar_fb_document_text_direction); ?>"<?php if ($dacar_fb_preview_document_classes !== '') : ?> class="<?php echo esc_attr($dacar_fb_preview_document_classes); ?>"<?php endif; ?>>
 <head>
 <meta charset="utf-8">
 <?php if ($is_authorized_bonitas_preview) : ?><?php wp_enqueue_style('dacar-fb-bonitas-preview'); wp_print_styles('dacar-fb-bonitas-preview'); ?>
@@ -566,6 +335,7 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
         width: 100%;
         margin-bottom: 7mm;
         page-break-inside: auto;
+        table-layout: fixed;
     }
 
     .fbv3-lines thead {
@@ -591,24 +361,24 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
     }
 
     .fbv3-desc {
-        width: auto;
-        overflow-wrap: anywhere;
+        width: 60%;
+        overflow: hidden;
     }
 
     .fbv3-num {
-        width: 19mm;
+        width: 10%;
         text-align: right;
         white-space: nowrap;
     }
 
     .fbv3-price {
-        width: 25mm;
+        width: 15%;
         text-align: right;
         white-space: nowrap;
     }
 
     .fbv3-total {
-        width: 27mm;
+        width: 15%;
         text-align: right;
         white-space: nowrap;
     }
@@ -616,12 +386,10 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
     .fbv3-line-name {
         font-weight: 600;
         color: <?php echo esc_html($fb_color_text); ?>;
-    }
-
-    .fbv3-line-note {
-        margin-top: 0.8mm;
-        color: <?php echo esc_html($fb_color_muted); ?>;
         font-size: 8pt;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .fbv3-bottom-spacer {
@@ -649,6 +417,21 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
         color: <?php echo esc_html($fb_color_muted); ?>;
         font-size: 8pt;
         padding-right: 8mm;
+    }
+
+    .fbv3-information {
+        width: 100%;
+    }
+
+    .fbv3-information td {
+        padding: 1.2mm 0;
+        font-size: 8pt;
+    }
+
+    .fbv3-information td:last-child {
+        text-align: right;
+        padding-left: 2mm;
+        white-space: nowrap;
     }
 
     .fbv3-summary-right {
@@ -753,79 +536,63 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
             </td>
             <td class="fbv3-doc">
                 <div class="fbv3-title"><?php echo esc_html($doc_label); ?></div>
-                <?php if ($dacar_fb_is_courtesy_document): ?>
-                    <div class="fbv3-non-fiscal-notice"><?php echo esc_html__('Documento sin validez fiscal — no es una factura', 'dacar-digital-facturas-bonitas'); ?></div>
-                <?php endif; ?>
                 <div class="fbv3-meta"><?php echo esc_html($dacar_fb_document_reference_label); ?>: <strong><?php echo esc_html($doc_number); ?></strong></div>
-                <div class="fbv3-meta"><?php echo esc_html__('Fecha', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($dacar_fb_doc_date_display); ?></strong></div>
+                <div class="fbv3-meta"><?php echo esc_html($dacar_fb_labels['document.date']); ?>: <strong><?php echo esc_html($dacar_fb_doc_date_display); ?></strong></div>
             </td>
         </tr>
     </table>
 
     <table class="fbv3-parties">
         <tr>
-            <td class="fbv3-party<?php echo (!$use_normal_visual_base && $is_simplified) ? ' fbv3-party-full' : ''; ?>"<?php echo (!$use_normal_visual_base && $is_simplified) ? ' colspan="2"' : ''; ?>>
-                <div class="fbv3-party-title"><?php echo esc_html__('Emisor', 'dacar-digital-facturas-bonitas'); ?></div>
+            <td class="fbv3-party">
+                <div class="fbv3-party-title"><?php echo esc_html($dacar_fb_labels['party.issuer']); ?></div>
                 <div class="fbv3-party-name"><?php echo esc_html($seller['name'] ?? ''); ?></div>
-                <?php if (!empty($seller['vat'])): ?><p class="fbv3-kv"><?php echo esc_html__('NIF', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($seller['vat']); ?></strong></p><?php endif; ?>
-                <?php if (!empty($seller['address'])): ?><p class="fbv3-kv"><?php echo esc_html__('Dirección', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($seller['address']); ?></strong></p><?php endif; ?>
+                <?php if (!empty($seller['vat'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.seller']); ?>: <strong><?php echo esc_html($seller['vat']); ?></strong></p><?php endif; ?>
+                <?php if (!empty($seller['address'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.address']); ?>: <strong><?php echo esc_html($seller['address']); ?></strong></p><?php endif; ?>
                 <?php $seller_location = $join_location($seller); ?>
-                <?php if ($seller_location !== ''): ?><p class="fbv3-kv"><?php echo esc_html__('Ubicación', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($seller_location); ?></strong></p><?php endif; ?>
-                <?php if (!empty($seller['email'])): ?><p class="fbv3-kv"><?php echo esc_html__('Email', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($seller['email']); ?></strong></p><?php endif; ?>
+                <?php if ($seller_location !== ''): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.location']); ?>: <strong><?php echo esc_html($seller_location); ?></strong></p><?php endif; ?>
+                <?php if (!empty($seller['email'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.email']); ?>: <strong><?php echo esc_html($seller['email']); ?></strong></p><?php endif; ?>
             </td>
-            <?php if ($use_normal_visual_base || !$is_simplified): ?>
+            <?php /* La estructura visual vigente siempre muestra ambas partes. */ ?>
                 <td class="fbv3-party">
-                    <div class="fbv3-party-title"><?php echo esc_html__('Cliente', 'dacar-digital-facturas-bonitas'); ?></div>
-                    <?php if (!empty($buyer['vat'])): ?><p class="fbv3-kv"><?php echo esc_html__('NIF', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($buyer['vat']); ?></strong></p><?php endif; ?>
-                    <?php if (!empty($buyer['tax_id'])): ?><p class="fbv3-kv"><?php echo esc_html__('Tax ID', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($buyer['tax_id']); ?></strong></p><?php endif; ?>
-                    <?php if (!empty($buyer['address'])): ?><p class="fbv3-kv"><?php echo esc_html__('Dirección', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($buyer['address']); ?></strong></p><?php endif; ?>
+                    <div class="fbv3-party-title"><?php echo esc_html($dacar_fb_labels['party.customer']); ?></div>
+                    <?php if (!empty($buyer['vat'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.seller']); ?>: <strong><?php echo esc_html($buyer['vat']); ?></strong></p><?php endif; ?>
+                    <?php if (!empty($buyer['tax_id'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.customer']); ?>: <strong><?php echo esc_html($buyer['tax_id']); ?></strong></p><?php endif; ?>
+                    <?php if (!empty($buyer['address'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.address']); ?>: <strong><?php echo esc_html($buyer['address']); ?></strong></p><?php endif; ?>
                     <?php $buyer_location = $join_location($buyer); ?>
-                    <?php if ($buyer_location !== ''): ?><p class="fbv3-kv"><?php echo esc_html__('Ubicación', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($buyer_location); ?></strong></p><?php endif; ?>
-                    <?php if (!empty($buyer['email'])): ?><p class="fbv3-kv"><?php echo esc_html__('Email', 'dacar-digital-facturas-bonitas'); ?>: <strong><?php echo esc_html($buyer['email']); ?></strong></p><?php endif; ?>
+                    <?php if ($buyer_location !== ''): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.location']); ?>: <strong><?php echo esc_html($buyer_location); ?></strong></p><?php endif; ?>
+                    <?php if (!empty($buyer['email'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.email']); ?>: <strong><?php echo esc_html($buyer['email']); ?></strong></p><?php endif; ?>
                 </td>
-            <?php endif; ?>
+            <?php /* Fin de la segunda parte materializada. */ ?>
         </tr>
     </table>
 
     <table class="fbv3-lines">
         <thead>
             <tr>
-                <th class="fbv3-desc"><?php echo esc_html__('Descripción', 'dacar-digital-facturas-bonitas'); ?></th>
-                <th class="fbv3-num"><?php echo esc_html__('Cant.', 'dacar-digital-facturas-bonitas'); ?></th>
-                <th class="fbv3-price"><?php echo esc_html__('Precio', 'dacar-digital-facturas-bonitas'); ?></th>
-                <th class="fbv3-total"><?php echo esc_html__('Total', 'dacar-digital-facturas-bonitas'); ?></th>
+                <th class="fbv3-desc"><?php echo esc_html($dacar_fb_labels['item.description']); ?></th>
+                <th class="fbv3-num"><?php echo esc_html($dacar_fb_labels['item.quantity']); ?></th>
+                <th class="fbv3-price"><?php echo esc_html($dacar_fb_labels['item.unit_price']); ?></th>
+                <th class="fbv3-total"><?php echo esc_html($dacar_fb_labels['common.total']); ?></th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($dacar_fb_render_items as $dacar_fb_line): ?>
                 <?php
                 $dacar_fb_line_name = (string) $dacar_fb_line['_fb_display_name'];
-                $dacar_fb_line_description = (string) $dacar_fb_line['_fb_display_description'];
-                $dacar_fb_show_description = (bool) $dacar_fb_line['_fb_show_description'];
                 ?>
                 <tr>
                     <td class="fbv3-desc">
                         <div class="fbv3-line-name"><?php echo esc_html($dacar_fb_line_name); ?></div>
-                        <?php if ($dacar_fb_show_description): ?>
-                            <div class="fbv3-line-note"><?php echo esc_html($dacar_fb_line_description); ?></div>
-                        <?php endif; ?>
                     </td>
-                    <td class="fbv3-num"><?php echo esc_html($dacar_fb_line['qty'] ?? ($dacar_fb_line['cantidad'] ?? '')); ?></td>
+                    <td class="fbv3-num"><?php echo esc_html($dacar_fb_line['_fb_quantity_display']); ?></td>
                     <td class="fbv3-price">
                         <?php
-                        if (!empty($dacar_fb_line['unit_price_text'])) {
-                            echo esc_html($dacar_fb_line['unit_price_text']);
-                        } elseif (isset($dacar_fb_line['unit_price'])) {
-                            echo esc_html($money($dacar_fb_line['unit_price']));
-                        } elseif (!empty($dacar_fb_line['subtotal_text'])) {
-                            echo esc_html($dacar_fb_line['subtotal_text']);
-                        } else {
-                            echo esc_html($money($dacar_fb_line['subtotal'] ?? ''));
-                        }
+                        echo esc_html($dacar_fb_line['_fb_unit_price_display']);
                         ?>
                     </td>
                     <td class="fbv3-total">
-                        <?php echo esc_html(!empty($dacar_fb_line['total_text']) ? $dacar_fb_line['total_text'] : $money($dacar_fb_line['total'] ?? ($dacar_fb_line['importe_bruto'] ?? ($dacar_fb_line['total_linea'] ?? '')))); ?>
+                        <?php echo esc_html($dacar_fb_line['_fb_line_total_display']); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -839,15 +606,23 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
     <div class="fbv3-closing">
         <table class="fbv3-summary">
             <tr>
-                <td class="fbv3-summary-left">&nbsp;</td>
+                <td class="fbv3-summary-left">
+                    <?php if (!empty($payload['_fb_europe_information_rows'])) : ?>
+                        <table class="fbv3-information">
+                            <?php foreach ($payload['_fb_europe_information_rows'] as $information_row) : ?>
+                                <tr><td><?php echo esc_html($information_row['label']); ?></td><td><?php echo esc_html($information_row['value']); ?></td></tr>
+                            <?php endforeach; ?>
+                        </table>
+                    <?php else : ?>&nbsp;<?php endif; ?>
+                </td>
                 <td class="fbv3-summary-right">
                     <table class="fbv3-tax-summary">
                         <thead>
                             <tr>
-                                <th><?php echo esc_html__('IVA', 'dacar-digital-facturas-bonitas'); ?></th>
-                                <th><?php echo esc_html__('Base imponible', 'dacar-digital-facturas-bonitas'); ?></th>
-                                <th><?php echo esc_html__('Cuota IVA', 'dacar-digital-facturas-bonitas'); ?></th>
-                                <th><?php echo esc_html__('Total', 'dacar-digital-facturas-bonitas'); ?></th>
+                                <th><?php echo esc_html($dacar_fb_labels['tax.rate']); ?></th>
+                                <th><?php echo esc_html($dacar_fb_labels['tax.taxable_base']); ?></th>
+                                <th><?php echo esc_html($dacar_fb_labels['tax.amount']); ?></th>
+                                <th><?php echo esc_html($dacar_fb_labels['common.total']); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -861,7 +636,7 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
                             <?php endforeach; ?>
                             <tr class="fbv3-tax-grand">
                                 <td class="fbv3-tax-grand-label" colspan="3"><?php echo esc_html($dacar_fb_grand_total_label); ?></td>
-                                <td><?php echo esc_html(!empty($totals['grand_total_text']) ? $totals['grand_total_text'] : $money($totals['total'] ?? ($totals['total_factura'] ?? ''))); ?></td>
+                                <td><?php echo esc_html($payload['_fb_grand_total_display']); ?></td>
                             </tr>
                         </tbody>
                     </table>
@@ -869,7 +644,7 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
             </tr>
         </table>
 
-        <div class="fbv3-footer"><?php echo esc_html($dacar_fb_footer_output_text); ?></div>
+        <div class="fbv3-footer"<?php if ($dacar_fb_is_courtesy_document): ?> style="white-space: nowrap;"<?php endif; ?>><?php echo esc_html($dacar_fb_footer_output_text); ?><?php if ($dacar_fb_is_courtesy_document): ?> <span class="fbv3-non-fiscal-notice" style="display: inline; margin: 0; padding: 0; color: #b42318; font-size: 7pt; font-weight: 400; line-height: 1; text-transform: none; white-space: nowrap;">· <?php echo esc_html($dacar_fb_document_non_fiscal_notice); ?></span><?php endif; ?></div>
     </div>
 </div>
 </body>

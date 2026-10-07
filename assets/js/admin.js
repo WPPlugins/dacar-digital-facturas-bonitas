@@ -8,7 +8,7 @@ $('.fb-pdf-order-form').on('submit', function(e) {
             return;
         }
 
-        const loadingLabel = $button.data('fbLoadingLabel') || 'Cargando...';
+        const loadingLabel = $button.data('fbLoadingLabel') || $button.text();
         const buttonName = $button.attr('name');
         if (buttonName) {
             $form.find('input[type="hidden"][data-fb-submit-proxy="1"]').remove();

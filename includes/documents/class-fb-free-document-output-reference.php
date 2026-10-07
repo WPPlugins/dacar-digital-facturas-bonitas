@@ -37,6 +37,7 @@ class FB_Free_Document_Output_Reference
             'is_current' => true,
             'flow_type' => 'free_local',
         ];
+        $reference = array_merge($reference, self::diagnostic_fields($payload));
 
         if (!class_exists(__NAMESPACE__ . '\\FB_Order_Meta')) {
             return false;
@@ -46,6 +47,42 @@ class FB_Free_Document_Output_Reference
         $ok_number = FB_Order_Meta::set($order_id, self::META_INVOICE_NUMBER, $document_id);
 
         return (bool) ($ok_reference && $ok_number);
+    }
+
+    /**
+     * Redundancia diagnóstica. Nunca selecciona familia, plantilla o render.
+     */
+    public static function diagnostic_fields(array $payload): array
+    {
+        $snapshot = isset($payload['_fb_document_i18n_snapshot']) && is_array($payload['_fb_document_i18n_snapshot'])
+            ? $payload['_fb_document_i18n_snapshot']
+            : [];
+        if ((int) ($snapshot['schema_version'] ?? 0) !== 2) {
+            return [];
+        }
+
+        $identity = self::sanitize_text((string) ($snapshot['document_identity'] ?? ''));
+        $type = self::sanitize_text((string) ($snapshot['document_type'] ?? ''));
+        $visual_hash = strtolower(trim((string) ($snapshot['visual_identity_sha256'] ?? '')));
+        $template_slug = self::sanitize_text((string) ($snapshot['template_slug'] ?? ''));
+        $template_version = (int) ($snapshot['template_version'] ?? 0);
+        if (
+            $identity === ''
+            || $type === ''
+            || preg_match('/^[a-f0-9]{64}$/', $visual_hash) !== 1
+            || $template_slug === ''
+            || $template_version <= 0
+        ) {
+            return [];
+        }
+
+        return [
+            'document_identity' => $identity,
+            'document_type' => $type,
+            'visual_snapshot_sha256' => $visual_hash,
+            'template_slug' => $template_slug,
+            'template_version' => $template_version,
+        ];
     }
 
     private static function resolve_document_id(array $payload): string
