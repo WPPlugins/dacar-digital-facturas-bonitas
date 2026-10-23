@@ -196,7 +196,7 @@ class FB_WC_Document_Adapter
         }
 
         if ($rate !== null) {
-            return 'IVA ' . $this->format_rate((float) $rate) . '%';
+            return $this->format_rate((float) $rate) . '%';
         }
 
         return __('Impuestos', 'dacar-digital-facturas-bonitas');

@@ -827,3 +827,11 @@ msgstr "Sie haben keine Berechtigung, diese Einstellungen zu speichern."
 #: admin/class-fb-admin.php
 msgid "You do not have permission to search for invoices."
 msgstr "Sie haben keine Berechtigung, nach Rechnungen zu suchen."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Facturas Bonitas Free creates documents from WooCommerce data and settings. Before using them as invoices, check that their content and tax presentation meet the requirements for your activity and country. If in doubt, consult your tax adviser. You can also use a courtesy receipt as an informational record: it has no fiscal validity and does not replace an invoice when one is required."
+msgstr "Facturas Bonitas Free erstellt Dokumente aus den Daten und Einstellungen von WooCommerce. Prüfen Sie vor der Verwendung als Rechnung, ob Inhalt und Steuerdarstellung den Anforderungen Ihrer Tätigkeit und Ihres Landes entsprechen. Fragen Sie im Zweifel Ihre Steuerberatung. Ein Kulanzbeleg dient nur zur Information: Er hat keine steuerliche Gültigkeit und ersetzt keine vorgeschriebene Rechnung."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Checked: courtesy receipt. Unchecked: invoice. This choice applies to new documents in any country; it does not change existing documents."
+msgstr "Aktiviert: Kulanzbeleg. Deaktiviert: Rechnung. Diese Auswahl gilt in jedem Land für neue Dokumente und ändert keine bestehenden Dokumente."

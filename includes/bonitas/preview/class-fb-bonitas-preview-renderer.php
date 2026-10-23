@@ -26,6 +26,7 @@ class FB_Bonitas_Preview_Renderer
         }
 
         $payload = self::build_preview_payload($context);
+        $payload['_fb_store_country'] = (string) (FB_Store_Territory::resolve()['country'] ?? '');
         $preview_document_type = self::preview_document_type($context);
         if (class_exists(FB_Payload::class)) {
             $payload = FB_Payload::normalize_document_payload($payload, [
@@ -104,7 +105,7 @@ class FB_Bonitas_Preview_Renderer
         $document_number = $is_courtesy ? 'DCFR/000001/2026' : 'FSFR/000001/2026';
         $document_label = $is_courtesy
             ? __('Documento de cortesía', 'dacar-digital-facturas-bonitas')
-            : __('Factura simplificada', 'dacar-digital-facturas-bonitas');
+            : ($document_type === 'generic_invoice' ? __('Invoice', 'dacar-digital-facturas-bonitas') : __('Factura simplificada', 'dacar-digital-facturas-bonitas'));
 
         return [
             'currency' => 'EUR',
@@ -258,7 +259,7 @@ class FB_Bonitas_Preview_Renderer
             : [];
         $type = self::string_value($preview, 'document_type', 'simplified_invoice');
 
-        return $type === 'courtesy_document' ? 'courtesy_document' : 'simplified_invoice';
+        return in_array($type, ['generic_invoice', 'courtesy_document'], true) ? $type : 'simplified_invoice';
     }
 
     private static function build_branding(array $context): array

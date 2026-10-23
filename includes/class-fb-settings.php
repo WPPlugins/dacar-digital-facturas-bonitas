@@ -23,7 +23,14 @@ class FB_Settings {
     public static function get()
     {
         $saved = function_exists('get_option') ? get_option(self::OPTION_KEY, []) : [];
-        return self::sanitize($saved, self::get_defaults());
+        $settings = self::sanitize($saved, self::get_defaults());
+        // Old foreign installations were effectively courtesy, even when false was saved.
+        // Reading settings never writes options, reserves numbers or changes documents.
+        $country = class_exists(FB_Store_Territory::class) ? FB_Store_Territory::resolve() : [];
+        if (empty($settings['document']['country_choice_version']) && ($country['country'] ?? '') !== 'ES') {
+            $settings['document']['courtesy_enabled'] = true;
+        }
+        return $settings;
     }
 
     public static function update($data)
@@ -83,11 +90,9 @@ class FB_Settings {
             : $fiscal_defaults;
         $fiscal_input = isset($input['fiscal']) && is_array($input['fiscal']) ? $input['fiscal'] : [];
         $fiscal_source = array_replace_recursive($fiscal_base, $fiscal_input);
-        $fiscal_country = strtoupper(self::text($fiscal_source['country'] ?? 'ES'));
+        $fiscal_country = strtoupper(self::text($fiscal_source['country'] ?? ''));
         $fiscal_country = preg_replace('/[^A-Z]/', '', $fiscal_country);
-        if ($fiscal_country !== 'ES') {
-            $fiscal_country = 'ES';
-        }
+        $fiscal_country = strlen($fiscal_country) === 2 ? $fiscal_country : '';
         $simplified_limit_mode = self::key($fiscal_source['simplified_limit_mode'] ?? 'general');
         if (!in_array($simplified_limit_mode, ['general', 'authorized_activity'], true)) {
             $simplified_limit_mode = 'general';
@@ -153,6 +158,7 @@ class FB_Settings {
             'number_custom' => self::text($document_source['number_custom'] ?? ''),
             'mode' => 'legal_invoice',
             'courtesy_enabled' => self::resolve_courtesy_enabled($input_document, $base_document),
+            'country_choice_version' => !empty($document_source['country_choice_version']) ? 1 : 0,
         ];
 
         $clean['mode'] = 'standalone';
@@ -191,7 +197,7 @@ class FB_Settings {
                 'city' => '',
                 'state' => '',
                 'postcode' => '',
-                'country' => 'ES',
+                'country' => '',
                 'phone' => '',
                 'email' => '',
             ],
@@ -228,9 +234,10 @@ class FB_Settings {
                 'number_custom' => '',
                 'mode' => 'legal_invoice',
                 'courtesy_enabled' => false,
+                'country_choice_version' => 0,
             ],
             'fiscal' => [
-                'country' => 'ES',
+                'country' => '',
                 'simplified_limit_mode' => 'general',
             ],
             'numbering' => [

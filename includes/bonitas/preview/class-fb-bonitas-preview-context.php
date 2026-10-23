@@ -16,10 +16,8 @@ class FB_Bonitas_Preview_Context
         $requested_type = isset($settings['_fb_preview_document_type']) && is_string($settings['_fb_preview_document_type'])
             ? self::key($settings['_fb_preview_document_type'])
             : '';
-        if (!in_array($requested_type, ['simplified_invoice', 'courtesy_document'], true)) {
-            $requested_type = !empty($settings['document']['courtesy_enabled'])
-                ? 'courtesy_document'
-                : 'simplified_invoice';
+        if (!in_array($requested_type, ['generic_invoice', 'simplified_invoice', 'courtesy_document'], true)) {
+            $requested_type = FB_Document_Policy::selected_document_type($settings);
         }
 
         $context = FB_Bonitas_Context::build($settings);

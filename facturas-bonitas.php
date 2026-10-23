@@ -3,7 +3,7 @@
  * Plugin Name: Facturas Bonitas – PDF Invoices for WooCommerce
  * Plugin URI: https://dacardigital.com/facturas-bonitas/
  * Description: Create beautiful PDF invoices and courtesy receipts for WooCommerce, with local generation, email attachments and eight supported locales.
- * Version: 0.4.0
+ * Version: 0.4.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -85,7 +85,7 @@ add_action('before_woocommerce_init', function () {
 
 define('DACAR_FACTURAS_BONITAS_PATH', plugin_dir_path(__FILE__));
 define('DACAR_FACTURAS_BONITAS_URL', plugin_dir_url(__FILE__));
-define('DACAR_FACTURAS_BONITAS_VERSION', '0.4.0');
+define('DACAR_FACTURAS_BONITAS_VERSION', '0.4.1');
 // Register the bundled UI path after WordPress has established the locale.
 // The certified document catalog reads its own MO files independently.
 add_action('init', function () {

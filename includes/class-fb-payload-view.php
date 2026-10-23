@@ -33,6 +33,14 @@ class FB_Payload_View
         $view['_fb_document_text_direction'] = (string) $snapshot['text_direction'];
         $view['_fb_document_fallback_reason'] = (string) $snapshot['fallback_reason'];
         $view['_fb_document_message_contract_sha256'] = (string) $snapshot['message_contract_sha256'];
+        $document_type = (string) ($snapshot['document_type'] ?? ($payload['document']['document_type'] ?? ''));
+        // Use only frozen generic vocabulary for general invoices and foreign courtesy.
+        // The observed store country is transport context, never inferred from locale/currency.
+        if ($document_type === 'generic_invoice' || ($document_type === 'courtesy_document'
+            && array_key_exists('_fb_store_country', $payload) && $payload['_fb_store_country'] !== 'ES')) {
+            $messages['tax.rate'] = $messages['tax.generic'];
+            $messages['tax.amount'] = $messages['tax.generic'];
+        }
         $view['_fb_labels'] = $messages;
 
         $document = isset($payload['document']) && is_array($payload['document']) ? $payload['document'] : [];
@@ -215,7 +223,7 @@ class FB_Payload_View
             $rows = [];
             $tax_id = self::first_text([$data['tax_id'] ?? '', $data['vat'] ?? '']);
             if ($tax_id !== '') $rows[] = ['label' => '', 'value' => $tax_id];
-            foreach (['address' => 'party.address', 'email' => 'party.email'] as $key => $label) {
+            foreach (['company' => 'party.customer', 'address' => 'party.address', 'address_2' => 'party.address', 'email' => 'party.email'] as $key => $label) {
                 $text = self::first_text([$data[$key] ?? '']);
                 if ($text !== '') $rows[] = ['label' => $messages[$label], 'value' => $text];
             }

@@ -19,7 +19,7 @@ final class FB_Document_Family_Registry
     public const LEGACY_FAMILY_VAT_GST = 'minimal_free_v3_european_tax';
     public const MESSAGE_CONTRACT_V1 = 'd048921c19ac22dc5e0c5bea57aaa373ca086729caf920390e6c9697fcc6c7b2';
     public const MESSAGE_CONTRACT_V2 = '41afad59a99742c9c91f25d621143cc0e42f5c72b835c54c30716e4842aaf43e';
-    public const TEMPLATE_VAT_GST_SHA256 = '0fd8aadddea2f97cc152d998803bdc32f0856f9deed6bae86f6fb28eeacfe574';
+    public const TEMPLATE_VAT_GST_SHA256 = 'ee0b9c27dd5bfe9886f15e3921033d6c0d4f648bc5d4384da5ce0e5476a64cd4';
     private const PREVIOUS_TEMPLATE_VAT_GST_SHA256 = 'e320a526f8088f9725073fa34f434dbf6178403e3565716b41f2d203545638d7';
     public const TEMPLATE_SALES_TAX_SHA256 = '1f3181d6ff0368ec4b78d7abb99ae8d01b46eb3d8fd71fcde6b5e77a768cc5ed';
     private const PREVIOUS_TEMPLATE_SALES_TAX_SHA256 = 'f9f24c06c5bd934529a498806017607d4df0711764eac59f784ae42c31cfd75e';
@@ -36,7 +36,7 @@ final class FB_Document_Family_Registry
                 'fiscal_vocabulary_profile' => 'vat',
                 'message_contract_schema' => 2,
                 'message_contract_sha256' => self::MESSAGE_CONTRACT_V2,
-                'allowed_document_types' => ['simplified_invoice', 'courtesy_document'],
+                'allowed_document_types' => ['generic_invoice', 'simplified_invoice', 'courtesy_document'],
                 'selectable' => true,
                 'legacy_aliases' => [self::LEGACY_FAMILY_VAT_GST],
             ],
@@ -109,12 +109,18 @@ final class FB_Document_Family_Registry
         ];
 
         if ($actual !== $expected) {
+            // General invoices did not exist in historical physical template tuples.
+            if ($document_type === 'generic_invoice') {
+                return self::failure('incompatible_document_visual_identity');
+            }
             // Only the previous complete tuple of this family is valid for historical reads.
             $historical = $expected;
             $historical['template_sha256'] = $family_id === self::FAMILY_SALES_TAX
                 ? self::PREVIOUS_TEMPLATE_SALES_TAX_SHA256
                 : self::PREVIOUS_TEMPLATE_VAT_GST_SHA256;
-            if ($require_selectable || $actual !== $historical) {
+            $source02 = $expected;
+            $source02['template_sha256'] = $family_id === self::FAMILY_SALES_TAX ? self::TEMPLATE_SALES_TAX_SHA256 : '0fd8aadddea2f97cc152d998803bdc32f0856f9deed6bae86f6fb28eeacfe574';
+            if ($require_selectable || ($actual !== $historical && $actual !== $source02)) {
                 return self::failure('incompatible_document_visual_identity');
             }
         }

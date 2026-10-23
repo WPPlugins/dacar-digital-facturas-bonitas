@@ -376,6 +376,7 @@ final class FB_Provider_Coordinator {
                 return '';
             }
             $map = [
+                'generic_invoice' => 'simplified', // Same local Free capability and numbering series.
                 'simplified_invoice' => 'simplified',
                 'standard_invoice' => 'normal',
                 'courtesy_document' => 'courtesy',

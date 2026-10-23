@@ -32,11 +32,7 @@ class FB_Bonitas
 
     private static function preview_settings(array $settings): array
     {
-        // Outside Spain, the administrative preview also represents courtesy.
-        $decision = FB_Document_Policy::resolve_for_woocommerce(0);
-        if (($decision['store_country'] ?? '') !== 'ES') {
-            $settings['_fb_preview_document_type'] = 'courtesy_document';
-        }
+        $settings['_fb_preview_document_type'] = FB_Document_Policy::selected_document_type($settings);
         return $settings;
     }
 

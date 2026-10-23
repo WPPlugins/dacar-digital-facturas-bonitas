@@ -556,9 +556,12 @@ $dacar_fb_preview_spacer_class = $is_authorized_bonitas_preview ? 'dacar-fb-prev
             <?php /* La estructura visual vigente siempre muestra ambas partes. */ ?>
                 <td class="fbv3-party">
                     <div class="fbv3-party-title"><?php echo esc_html($dacar_fb_labels['party.customer']); ?></div>
+                    <?php if (!empty($buyer['name'])): ?><div class="fbv3-party-name"><?php echo esc_html($buyer['name']); ?></div><?php endif; ?>
+                    <?php if (!empty($buyer['company'])): ?><p class="fbv3-kv"><strong><?php echo esc_html($buyer['company']); ?></strong></p><?php endif; ?>
                     <?php if (!empty($buyer['vat'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.seller']); ?>: <strong><?php echo esc_html($buyer['vat']); ?></strong></p><?php endif; ?>
-                    <?php if (!empty($buyer['tax_id'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.customer']); ?>: <strong><?php echo esc_html($buyer['tax_id']); ?></strong></p><?php endif; ?>
+                    <?php if (!empty($buyer['tax_id']) && ($buyer['tax_id'] !== ($buyer['vat'] ?? ''))): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.tax_id.customer']); ?>: <strong><?php echo esc_html($buyer['tax_id']); ?></strong></p><?php endif; ?>
                     <?php if (!empty($buyer['address'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.address']); ?>: <strong><?php echo esc_html($buyer['address']); ?></strong></p><?php endif; ?>
+                    <?php if (!empty($buyer['address_2'])): ?><p class="fbv3-kv"><strong><?php echo esc_html($buyer['address_2']); ?></strong></p><?php endif; ?>
                     <?php $buyer_location = $join_location($buyer); ?>
                     <?php if ($buyer_location !== ''): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.location']); ?>: <strong><?php echo esc_html($buyer_location); ?></strong></p><?php endif; ?>
                     <?php if (!empty($buyer['email'])): ?><p class="fbv3-kv"><?php echo esc_html($dacar_fb_labels['party.email']); ?>: <strong><?php echo esc_html($buyer['email']); ?></strong></p><?php endif; ?>

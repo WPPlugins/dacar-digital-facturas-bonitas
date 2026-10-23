@@ -163,7 +163,7 @@ class FB_Payload {
     {
         $value = sanitize_key((string) $value);
         $allowed = [
-            'simplified_invoice',
+            'generic_invoice', 'simplified_invoice',
             'courtesy_document',
         ];
 

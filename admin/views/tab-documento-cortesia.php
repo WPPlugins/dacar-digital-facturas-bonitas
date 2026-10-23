@@ -62,6 +62,7 @@ $courtesy_status_label = $courtesy_enabled
             <?php endif; ?>
 
             <div class="fb-document-mode-options fb-courtesy-activation-options">
+                <input type="hidden" name="dacar_fb_settings[document][country_choice_version]" value="1">
                 <input type="hidden" name="dacar_fb_settings[document][courtesy_enabled]" value="0">
                 <label class="fb-document-mode-option <?php echo $courtesy_enabled ? 'is-selected' : ''; ?>" for="fb-courtesy-enabled">
                     <input
@@ -73,10 +74,12 @@ $courtesy_status_label = $courtesy_enabled
                     >
                     <span class="fb-document-mode-option__body">
                         <span class="fb-document-mode-option__title"><?php esc_html_e('Enable courtesy receipt', 'dacar-digital-facturas-bonitas'); ?></span>
-                        <span class="fb-document-mode-option__text"><?php esc_html_e('Enable courtesy receipts locally for new orders.', 'dacar-digital-facturas-bonitas'); ?></span>
+                        <span class="fb-document-mode-option__text"><?php esc_html_e('Checked: courtesy receipt. Unchecked: invoice. This choice applies to new documents in any country; it does not change existing documents.', 'dacar-digital-facturas-bonitas'); ?></span>
                     </span>
                 </label>
             </div>
+
+            <div class="fb-document-mode-card__notice" role="note"><p><?php esc_html_e('Facturas Bonitas Free creates documents from WooCommerce data and settings. Before using them as invoices, check that their content and tax presentation meet the requirements for your activity and country. If in doubt, consult your tax adviser. You can also use a courtesy receipt as an informational record: it has no fiscal validity and does not replace an invoice when one is required.', 'dacar-digital-facturas-bonitas'); ?></p></div>
 
             <div class="fb-phase-grid fb-courtesy-config-grid" data-fb-courtesy-config>
                 <div class="fb-phase-card fb-phase-card--active">

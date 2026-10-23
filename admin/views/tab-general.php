@@ -16,7 +16,7 @@ $defaults = [
     'city'     => '',
     'state'    => '',
     'postcode' => '',
-    'country'  => 'ES',
+    'country'  => '',
     'phone'    => '',
     'email'    => '',
 ];

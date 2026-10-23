@@ -13,6 +13,7 @@ class FB_Document
     public const FAMILY_INVOICE = 'invoice';
     public const FAMILY_COMMERCIAL = 'commercial_document';
 
+    public const TYPE_GENERIC = 'generic_invoice';
     public const TYPE_SIMPLIFIED = 'simplified_invoice';
     public const TYPE_COURTESY = 'courtesy_document';
 
@@ -58,7 +59,8 @@ class FB_Document
             $line = 'free_simplificada';
         }
         $is_courtesy = self::is_courtesy_line($line);
-        $document_type = self::map_line_to_type($line);
+        $document_type = ($payload['document']['document_type'] ?? '') === self::TYPE_GENERIC && !$is_courtesy
+            ? self::TYPE_GENERIC : self::map_line_to_type($line);
         return new self([
             'document_family' => $is_courtesy ? self::FAMILY_COMMERCIAL : self::FAMILY_INVOICE,
             'document_type' => $document_type,
@@ -95,7 +97,8 @@ class FB_Document
         $line = isset($numbering['numbering_line']) ? sanitize_key((string) $numbering['numbering_line']) : '';
         if ($line !== '') {
             $this->data['numbering_line'] = $line;
-            $this->data['document_type'] = self::map_line_to_type($line);
+            $this->data['document_type'] = $this->data['document_type'] === self::TYPE_GENERIC && !self::is_courtesy_line($line)
+                ? self::TYPE_GENERIC : self::map_line_to_type($line);
             $this->data['type'] = $this->data['document_type'];
             $this->data['document_label'] = self::map_type_to_label($this->data['document_type']);
             if (self::is_courtesy_line($line)) {
@@ -198,6 +201,7 @@ class FB_Document
     {
         $value = sanitize_key((string) $value);
         $allowed = [
+            self::TYPE_GENERIC,
             self::TYPE_SIMPLIFIED,
             self::TYPE_COURTESY,
         ];
@@ -302,6 +306,8 @@ class FB_Document
     private static function map_type_to_label(string $type): string
     {
         switch ($type) {
+            case self::TYPE_GENERIC:
+                return 'Invoice';
             case self::TYPE_COURTESY:
                 return 'Documento de cortesía';
             case self::TYPE_SIMPLIFIED:

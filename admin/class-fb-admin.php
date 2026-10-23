@@ -1316,9 +1316,7 @@ class FB_Admin {
         $preview_error   = '';
         $preview_notice  = '';
         $preview_mode    = 'demo';
-        $preview_document_type = !empty($settings['document']['courtesy_enabled'])
-            ? 'courtesy_document'
-            : 'simplified_invoice';
+        $preview_document_type = FB_Document_Policy::selected_document_type($settings);
 
         if (!$preview_html) {
             $preview_mode = 'demo';
@@ -1347,9 +1345,7 @@ class FB_Admin {
             }
         }
 
-        $preview_document_type = !empty($settings['document']['courtesy_enabled'])
-            ? 'courtesy_document'
-            : 'simplified_invoice';
+        $preview_document_type = FB_Document_Policy::selected_document_type($settings);
 
         if (empty($preview_error) && $active_tab === 'bonitas') {
             if (class_exists('DacarDigital\\FacturasBonitas\\FB_Provider_Coordinator')) {

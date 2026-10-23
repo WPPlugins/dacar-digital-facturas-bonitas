@@ -827,3 +827,11 @@ msgstr "You do not have permission to save these settings."
 #: admin/class-fb-admin.php
 msgid "You do not have permission to search for invoices."
 msgstr "You do not have permission to search for invoices."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Facturas Bonitas Free creates documents from WooCommerce data and settings. Before using them as invoices, check that their content and tax presentation meet the requirements for your activity and country. If in doubt, consult your tax adviser. You can also use a courtesy receipt as an informational record: it has no fiscal validity and does not replace an invoice when one is required."
+msgstr "Facturas Bonitas Free creates documents from WooCommerce data and settings. Before using them as invoices, check that their content and tax presentation meet the requirements for your activity and country. If in doubt, consult your tax adviser. You can also use a courtesy receipt as an informational record: it has no fiscal validity and does not replace an invoice when one is required."
+
+#: admin/views/tab-documento-cortesia.php
+msgid "Checked: courtesy receipt. Unchecked: invoice. This choice applies to new documents in any country; it does not change existing documents."
+msgstr "Checked: courtesy receipt. Unchecked: invoice. This choice applies to new documents in any country; it does not change existing documents."

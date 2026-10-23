@@ -5,11 +5,11 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create beautiful PDF invoices and courtesy receipts for WooCommerce, with local generation, email attachments and eight supported locales.
+PDF invoices and courtesy receipts for WooCommerce, with local generation, email attachments and sixteen supported locales.
 
 == Description ==
 
@@ -17,12 +17,12 @@ Create beautiful PDF invoices and courtesy receipts for WooCommerce, with local 
 
 Your customers notice the details. Give the documents they receive the same care as the rest of your store. Facturas Bonitas by DACAR Digital turns WooCommerce orders into clear, professional PDF invoices and courtesy receipts, created and stored directly in your WordPress installation.
 
-Free includes simplified invoices for stores based in Spain and non-fiscal courtesy documents worldwide. [Check where you can invoice with Facturas Bonitas](https://dacardigital.com/facturas-bonitas/disponibilidad/).
+Free allows invoice or non-fiscal courtesy receipt selection in every WooCommerce country. Spanish stores retain simplified invoices; other stores use a generic invoice title. The issuer must verify applicable requirements. [Check where you can invoice with Facturas Bonitas](https://dacardigital.com/facturas-bonitas/disponibilidad/).
 
 = From order to PDF, inside WooCommerce =
 
 * Generate the applicable document when a WooCommerce order is completed.
-* Create simplified invoices in Spain and courtesy receipts for stores worldwide.
+* Choose invoice or courtesy receipt for new documents in any country; Spanish invoice behavior is preserved.
 * View, download and print your PDFs from the document list.
 * Attach documents to the applicable WooCommerce emails.
 * Let customers access their documents from My Account.
@@ -32,15 +32,19 @@ WooCommerce supplies the products, quantities, amounts and taxes. Facturas Bonit
 
 = A clean Minimal design, with your identity =
 
-Free includes the Minimal template, with layouts for VAT-style and US sales-tax presentation. The store's base country selects the appropriate document layout and available document type; the customer's country does not enable invoicing in a new territory.
+Free includes the Minimal template, with layouts for VAT-style and US sales-tax presentation. The selected mode governs new documents. The store country distinguishes the existing Spanish simplified invoice from a general invoice, without certifying fiscal compliance in any country.
 
 Add your business name as a text logo, choose left or centre alignment, select one of two included backgrounds and use an optional text watermark. Check the local preview before generating documents.
 
 Free supports up to ten product lines per document. It uses the main product description, limited to sixty characters and displayed on one line, to keep the layout clear and consistent.
 
-= Eight supported locales =
+= Sixteen supported locales =
 
 Both the interface and document labels are available in Spanish, English (US and UK), French, German, Italian and Portuguese (Portugal and Brazil): es_ES, en_US, en_GB, fr_FR, de_DE, it_IT, pt_PT and pt_BR.
+
+Free includes a shared Latin American Spanish translation base with es_AR, es_MX, es_UY, es_PE, es_CO, es_CL, es_PR and es_EC for both the interface and document labels. Regional number, currency and date presentation is explicit; the order currency and WooCommerce amounts are preserved. The common base is not a new WordPress language selector.
+
+When updating from an earlier version, stores outside Spain retain courtesy receipts until the user selects invoice in the normal settings. Existing PDFs, numbering and document identities are preserved.
 
 The interface follows the standard WordPress language settings. Existing documents retain their original language and identity. Choosing a language does not change where invoicing is available.
 
@@ -66,7 +70,7 @@ The interface follows the standard WordPress language settings. Existing documen
 
 = Can I generate invoices in my country? =
 
-Simplified-invoice generation in Free is currently available for stores based in Spain. Elsewhere, Free creates non-fiscal courtesy documents. The choice depends on the base country configured in WooCommerce. [See current availability](https://dacardigital.com/facturas-bonitas/disponibilidad/).
+The normal settings allow invoice or courtesy receipt selection in every country. An invoice outside Spain uses a generic title and WooCommerce amounts. Check invoice content and tax presentation against the requirements for your activity and country and consult your tax adviser if uncertain. Technical availability is not worldwide fiscal certification. [See current availability](https://dacardigital.com/facturas-bonitas/disponibilidad/).
 
 = What is a courtesy receipt? =
 
@@ -74,7 +78,7 @@ It is a PDF document that presents the order clearly and helps you maintain a co
 
 = Are PDFs generated automatically? =
 
-Yes. Completing an applicable WooCommerce order generates the local document according to the store's document settings and territorial availability. You can then view, download or print it from Facturas Bonitas.
+Yes. Completing an applicable WooCommerce order generates the local document according to the store's selected document mode. You can then view, download or print it from Facturas Bonitas.
 
 = What can I customise in Free? =
 
@@ -82,7 +86,7 @@ The included Minimal design offers a text logo, left or centre alignment, two ba
 
 = Does it support multiple languages? =
 
-Free includes the eight locales listed above for both its interface and document labels. The interface follows WordPress language settings. This does not imply a separate language choice per customer or tested integration with a multilingual-store plugin.
+Free includes the sixteen locales listed above for both its interface and document labels. The interface follows WordPress language settings. This does not imply a separate language choice per customer or tested integration with a multilingual-store plugin.
 
 = Does Facturas Bonitas change amounts or taxes? =
 
@@ -102,7 +106,7 @@ Technical tasks are cleared. Documents, numbering, order references and settings
 
 = Does installing the plugin guarantee tax compliance? =
 
-No. Your store's data, configuration and applicable obligations determine the suitability of a document. The availability page explains the product's current invoicing scope.
+No. Your store's data, configuration and applicable obligations determine the suitability of a document. Review the invoice content and tax presentation required for your activity and country, and consult your tax adviser if uncertain.
 
 == Screenshots ==
 
@@ -111,6 +115,13 @@ No. Your store's data, configuration and applicable obligations determine the su
 3. A US-style courtesy receipt: real Free PDF output in English, with sample order data and a visible non-fiscal notice.
 
 == Changelog ==
+
+= 0.4.1 =
+* Add Spanish variants for Argentina, Mexico, Uruguay, Peru, Colombia, Chile, Puerto Rico and Ecuador to the interface and document labels, alongside the eight existing locales.
+* Allow invoice or non-fiscal courtesy receipt selection for stores in every WooCommerce country; retain simplified invoices in Spain and use a generic invoice title elsewhere.
+* Include the billing name, company and both address lines supplied to WooCommerce without introducing new required fields.
+* Add guidance to review invoice content and taxes with a tax adviser; technical availability does not certify compliance in every country.
+* Preserve existing PDFs, numbering and document identities; existing stores outside Spain retain courtesy receipts until the user selects invoice.
 
 = 0.4.0 =
 * Add eight supported locales for the Free interface and document labels, including regional English and Portuguese variants.
@@ -147,6 +158,9 @@ No. Your store's data, configuration and applicable obligations determine the su
 * Improve WordPress.org compatibility and local PDF administration.
 
 == Upgrade Notice ==
+
+= 0.4.1 =
+Adds eight Spanish variants, fuller WooCommerce billing details and invoice/courtesy choice in every country. Review local requirements; existing PDFs are preserved.
 
 = 0.4.0 =
 Adds eight locales and international courtesy layouts. Simplified invoicing is available for Spain-based stores; existing PDFs remain unchanged.

@@ -280,7 +280,7 @@ final class FB_Document_I18n_Snapshot_V2
         $expected_document = $normalized['document_identity'] === 'free_cortesia'
             ? ['type' => 'courtesy_document', 'scope' => 'non_fiscal']
             : ($normalized['document_identity'] === 'free_simplificada'
-                ? ['type' => 'simplified_invoice', 'scope' => 'fiscal_candidate']
+                ? ['type' => $normalized['document_type'] === 'generic_invoice' && $normalized['provenance'] === 'new_document' ? 'generic_invoice' : 'simplified_invoice', 'scope' => 'fiscal_candidate']
                 : []);
         if (
             empty($expected_document)

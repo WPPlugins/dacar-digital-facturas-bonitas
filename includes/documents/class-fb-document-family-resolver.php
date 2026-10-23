@@ -22,13 +22,7 @@ final class FB_Document_Family_Resolver
             return self::failure('invalid_document_type');
         }
         $country = self::country((string) ($decision['store_country'] ?? ''));
-        if (!$transient_preview && $country !== 'ES' && $document_type !== 'courtesy_document') {
-            return self::failure($country === 'US'
-                ? 'us_fiscal_document_forbidden'
-                : 'non_es_fiscal_document_forbidden');
-        }
-
-        $target_family = $country === 'US'
+        $target_family = $country === 'US' && $document_type === 'courtesy_document'
             ? FB_Document_Family_Registry::FAMILY_SALES_TAX
             : FB_Document_Family_Registry::FAMILY_VAT_GST;
         $target = FB_Document_Family_Registry::get($target_family);
@@ -69,7 +63,7 @@ final class FB_Document_Family_Resolver
     private static function document_type(array $decision): string
     {
         $type = self::token((string) ($decision['document_type'] ?? ''));
-        if (in_array($type, ['simplified_invoice', 'courtesy_document'], true)) {
+        if (in_array($type, ['generic_invoice', 'simplified_invoice', 'courtesy_document'], true)) {
             return $type;
         }
         $line = self::token((string) ($decision['numbering_line'] ?? ''));

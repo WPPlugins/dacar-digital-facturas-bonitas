@@ -165,10 +165,10 @@ class FB_Invoice {
         $formatted_number = (string) $assignment['formatted_number'];
         $sequence_value = absint($assignment['sequence_value'] ?? 0);
         $numbering_line = $is_courtesy ? 'free_cortesia' : 'simplificada';
-        $document_type = $is_courtesy ? 'courtesy_document' : 'simplified_invoice';
+        $document_type = $is_courtesy ? 'courtesy_document' : (($decision['document_type'] ?? '') === 'generic_invoice' ? 'generic_invoice' : 'simplified_invoice');
         $document_label = $is_courtesy
             ? __('Documento de cortesia', 'dacar-digital-facturas-bonitas')
-            : __('Factura simplificada', 'dacar-digital-facturas-bonitas');
+            : ($document_type === 'generic_invoice' ? __('Invoice', 'dacar-digital-facturas-bonitas') : __('Factura simplificada', 'dacar-digital-facturas-bonitas'));
 
         $payload['doc']['number'] = $formatted_number;
         $payload['doc']['sequence_value'] = $sequence_value;

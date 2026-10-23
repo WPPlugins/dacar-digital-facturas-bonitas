@@ -146,7 +146,7 @@ class FB_Builder
         ];
         foreach ($candidates as $candidate) {
             $candidate = self::token((string) $candidate);
-            if (in_array($candidate, ['simplified_invoice', 'courtesy_document'], true)) {
+            if (in_array($candidate, ['generic_invoice', 'simplified_invoice', 'courtesy_document'], true)) {
                 return $candidate;
             }
         }

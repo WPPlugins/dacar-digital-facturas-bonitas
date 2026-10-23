@@ -25,19 +25,12 @@ class FB_Document_Policy
                 'reason' => 'territory_resolver_unavailable',
             ];
 
-        if (($territory['scope'] ?? 'unknown') !== 'spain') {
-            $reason = ($territory['scope'] ?? 'unknown') === 'outside_spain'
-                ? 'store_country_outside_spain'
-                : 'store_country_unknown';
-            return self::build_decision('free_cortesia', $reason, $territory);
-        }
-
         $settings = class_exists(FB_Settings::class) ? FB_Settings::get() : [];
         if (self::is_courtesy_enabled($settings)) {
             return self::build_decision('free_cortesia', 'courtesy_free_enabled', $territory);
         }
 
-        $decision = self::build_decision('free_simplificada', 'free_local_simplified', $territory);
+        $decision = self::invoice_decision($territory);
 
         $decision = apply_filters('dacar_fb_document_policy_decision', $decision, [
             'origin' => 'woocommerce',
@@ -47,7 +40,7 @@ class FB_Document_Policy
         ]);
 
         if (!is_array($decision)) {
-            return self::build_decision('free_simplificada', 'invalid_policy_decision', $territory);
+            return self::invoice_decision($territory);
         }
 
         $line = self::normalize_line((string) ($decision['numbering_line'] ?? ''));
@@ -59,7 +52,24 @@ class FB_Document_Policy
             );
         }
 
-        return self::build_decision('free_simplificada', 'free_local_simplified', $territory);
+        return self::invoice_decision($territory);
+    }
+
+    public static function selected_document_type(array $settings): string
+    {
+        if (self::is_courtesy_enabled($settings)) return 'courtesy_document';
+        $territory = FB_Store_Territory::resolve();
+        return ($territory['country'] ?? '') === 'ES' ? 'simplified_invoice' : 'generic_invoice';
+    }
+
+    private static function invoice_decision(array $territory): array
+    {
+        $decision = self::build_decision('free_simplificada', 'free_local_invoice', $territory);
+        if (($territory['country'] ?? '') !== 'ES') {
+            $decision['document_type'] = 'generic_invoice';
+            $decision['document_label'] = 'Invoice';
+        }
+        return $decision;
     }
 
     public static function map_line_to_document_type(string $line): string

@@ -111,6 +111,7 @@ class FB_Payload_WC {
             'notes'        => $order->get_customer_note(),
             'meta'         => self::get_meta($order),
             'tax_breakdown'=> self::resolve_tax_breakdown($context),
+            '_fb_store_country' => (string) ($context['document_decision']['store_country'] ?? ''),
             'document'     => $document,
             'doc'          => [
                 'label'  => $doc_label,
@@ -189,7 +190,9 @@ class FB_Payload_WC {
         $tax_id = self::get_tax_id($order);
         return [
             'name'      => $order->get_formatted_billing_full_name(),
+            'company'   => $order->get_billing_company(),
             'address'   => $order->get_billing_address_1(),
+            'address_2' => $order->get_billing_address_2(),
             'city'      => $order->get_billing_city(),
             'state'     => method_exists($order, 'get_billing_state') ? $order->get_billing_state() : '',
             'postcode'  => $order->get_billing_postcode(),
@@ -278,10 +281,6 @@ class FB_Payload_WC {
             return true;
         }
 
-        if (!self::is_courtesy_document($context)) {
-            return false;
-        }
-
         return is_object($order)
             && method_exists($order, 'get_prices_include_tax')
             && (bool) $order->get_prices_include_tax();
@@ -339,6 +338,7 @@ class FB_Payload_WC {
         $line = isset($decision['numbering_line']) ? sanitize_key((string) $decision['numbering_line']) : '';
         $type = isset($decision['document_type']) ? sanitize_key((string) $decision['document_type']) : '';
 
+        if ($type === 'generic_invoice') return false;
         if ($line !== '') {
             return in_array($line, ['free_simplificada', 'simplificada'], true);
         }

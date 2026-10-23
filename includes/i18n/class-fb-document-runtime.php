@@ -44,7 +44,7 @@ final class FB_Document_Runtime
         if ($identity === '') {
             return self::failure('invalid_document_identity');
         }
-        $effective_decision = self::decision_for_identity($decision, $identity);
+        $effective_decision = self::decision_for_identity($legacy_identity !== '' ? [] : $decision, $identity);
 
         if ($legacy_identity !== '') {
             $registered = FB_Document_Family_Registry::get(FB_Document_Family_Registry::FAMILY_VAT_GST);
@@ -217,7 +217,7 @@ final class FB_Document_Runtime
                 return self::failure((string) ($v1['error_code'] ?? 'snapshot_read_failed'), $identity);
             }
 
-            $type = self::type_for_identity($identity);
+            $type = !empty($v2['ok']) ? (string) $v2['snapshot']['document_type'] : self::type_for_identity($identity);
             if (!empty($v2['ok']) && !empty($v1['ok'])) {
                 $coherent = self::coherent_v1_v2($v1['snapshot'], $v2['snapshot'], $type);
                 if (!$coherent) {
@@ -279,7 +279,7 @@ final class FB_Document_Runtime
             'error_code' => '',
             'document_identity' => $identity,
             'document_type' => $type,
-            'decision' => self::decision_for_identity([], $identity),
+            'decision' => self::decision_for_identity(['document_type' => $type], $identity),
             'snapshot' => $snapshot,
             'visual_identity' => $visual_identity,
         ];
@@ -444,7 +444,8 @@ final class FB_Document_Runtime
 
     private static function decision_for_identity(array $decision, string $identity): array
     {
-        $type = self::type_for_identity($identity);
+        $type = $identity === 'free_simplificada' && ($decision['document_type'] ?? '') === 'generic_invoice'
+            ? 'generic_invoice' : self::type_for_identity($identity);
         $decision['numbering_line'] = $identity;
         $decision['document_type'] = $type;
         $decision['document_scope'] = $type === 'courtesy_document' ? 'non_fiscal' : 'fiscal_candidate';
