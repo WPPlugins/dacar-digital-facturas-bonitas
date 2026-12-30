@@ -1,1200 +1,3818 @@
+# Translations template for Facturas Bonitas Premium UI.
 # Copyright (C) 2026 Dacar Digital
-# This file is distributed under the GPLv2 or later.
+# This file is distributed under the same license as the Facturas Bonitas Premium UI project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: DACAR Digital Facturas Bonitas 0.3.9\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dacar-digital-facturas-bonitas\n"
+"Project-Id-Version: Facturas Bonitas Premium UI 0.4.0\n"
+"Report-Msgid-Bugs-To: https://dacardigital.com/\n"
+"POT-Creation-Date: 2026-10-11 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-27T20:41:12+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: dacar-digital-facturas-bonitas\n"
+"Generated-By: Babel 2.10.3\n"
 
-#. Plugin Name of the plugin
-#: facturas-bonitas.php
-msgid "DACAR Digital Facturas Bonitas"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:216 admin/views/tab-general.php:186
+msgctxt "plugin interface"
+msgid "%1$d of %2$d required fields"
 msgstr ""
 
-#. Plugin URI of the plugin
-#: facturas-bonitas.php
-msgid "https://dacardigital.com/facturas-bonitas/"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:319
+#, python-format
+msgctxt "plugin interface"
+msgid "%d active document types"
 msgstr ""
 
-#. Description of the plugin
-#: facturas-bonitas.php
-msgid "Genera localmente facturas simplificadas y documentos de cortesía en PDF para WooCommerce."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:244
+#, python-format
+msgctxt "plugin interface"
+msgid "%d on screen"
 msgstr ""
 
-#. Author of the plugin
-#: facturas-bonitas.php
-msgid "Dacar Digital"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:167
+msgctxt "plugin interface"
+msgid "A confirmed reference is required to save."
 msgstr ""
 
-#. Author URI of the plugin
-#: facturas-bonitas.php
-msgid "https://dacardigital.com/"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:184
+msgctxt "plugin interface"
+msgid ""
+"A courtesy receipt has no fiscal validity and does not replace an invoice. It is a receipt of the"
+" purchase."
 msgstr ""
 
-#: admin/class-fb-admin.php:27
-#: admin/class-fb-admin.php:28
-#: includes/class-fb-privacy.php:44
-msgid "Facturas Bonitas"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:63
+msgctxt "plugin interface"
+msgid "A draft is pending; the selection does not change documents until you save the design."
 msgstr ""
 
-#: admin/class-fb-admin.php:38
-#: admin/class-fb-admin.php:39
-msgid "Ajustes generales"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:390 admin/views/tab-facturas.php:432 admin/views/tab-general.php:355
+#: admin/views/tab-general.php:397
+msgctxt "plugin interface"
+msgid "A-Z, 0-9; the second segment is optional."
 msgstr ""
 
-#: admin/class-fb-admin.php:47
-#: admin/class-fb-admin.php:48
-#: admin/views/pdfs-page.php:42
-msgid "Documentos"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:357 admin/views/tab-general.php:322
+msgctxt "plugin interface"
+msgid "A-Z, 0-9; you can add an optional second segment, for example FS/BYP/."
 msgstr ""
 
-#: admin/class-fb-admin.php:910
-msgid "No tienes permisos para acceder a esta sección."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:140
+msgctxt "plugin interface"
+msgid "A4 workspace"
 msgstr ""
 
-#: admin/class-fb-admin.php:942
-msgid "No tienes permisos para buscar facturas."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1255
+msgctxt "plugin interface"
+msgid "ACTIVE"
 msgstr ""
 
-#: admin/class-fb-admin.php:945
-msgid "Nonce inválido para buscar facturas."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:257
+msgctxt "plugin interface"
+msgid "Actions"
 msgstr ""
 
-#: admin/class-fb-admin.php:1040
-msgid "WooCommerce no esta activo. La busqueda de salidas PDF ligadas a pedidos no esta disponible en modo limitado."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1265
+msgctxt "plugin interface"
+msgid "Activate"
 msgstr ""
 
-#: admin/class-fb-admin.php:1046
-msgid "Introduce un número de factura para cargar el PDF."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:97
+msgctxt "plugin interface"
+msgid "Activate license"
 msgstr ""
 
-#. translators: %s: requested document reference.
-#: admin/class-fb-admin.php:1054
-#, php-format
-msgid "No se encontró ningún documento con la referencia \"%s\"."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:80
+msgctxt "plugin interface"
+msgid ""
+"Activating Premium sends the code, domain, environment, required versions and technical site "
+"identifiers. Premium features may send visual settings, assets and the document data needed to "
+"provide the service."
 msgstr ""
 
-#: admin/class-fb-admin.php:1062
-#: admin/class-fb-admin.php:1070
-msgid "No se pudo determinar el tipo de documento."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:139
+msgctxt "plugin interface"
+msgid "Activating template..."
 msgstr ""
 
-#. translators: %s: courtesy document reference.
-#: admin/class-fb-admin.php:1101
-#, php-format
-msgid "Documento de cortesía %s encontrado."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:59
+msgctxt "plugin interface"
+msgid "Activation"
 msgstr ""
 
-#. translators: %s: invoice reference.
-#: admin/class-fb-admin.php:1106
-#, php-format
-msgid "Factura %s encontrada."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:95
+msgctxt "plugin interface"
+msgid "Activation code"
 msgstr ""
 
-#: admin/class-fb-admin.php:1287
-msgid "WooCommerce no esta activo. Puedes seguir usando Facturas Bonitas en WordPress."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:162
+msgctxt "plugin interface"
+msgid "Active design not verified; your draft is kept."
 msgstr ""
 
-#: admin/class-fb-admin.php:1292
-msgid "No tienes permisos para guardar estos ajustes."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:174
+msgctxt "plugin interface"
+msgid "Active period"
 msgstr ""
 
-#: admin/class-fb-admin.php:1295
-msgid "Nonce inválido para guardar."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1101
+msgctxt "plugin interface"
+msgid "Add a full-page corporate background to your invoice."
 msgstr ""
 
-#: admin/class-fb-admin.php:1306
-msgid "La serie no es válida. Usa uno o dos segmentos alfanuméricos de hasta 7 caracteres."
-msgstr ""
-
-#: admin/class-fb-admin.php:1309
-msgid "Ajustes Free guardados localmente."
-msgstr ""
-
-#: admin/class-fb-admin.php:1369
-msgid "No se pudo cargar el proveedor visual de Bonitas."
-msgstr ""
-
-#: admin/class-fb-admin.php:1372
-msgid "No se pudo cargar el preview modular de Bonitas."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:33
-msgid "Operativa documental"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:33
-msgid "Operativa por factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:35
-msgid "Carga un documento de cortesía emitido en el visor A4. Desde ahí puedes descargarlo o imprimirlo sin salir del panel."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:36
-msgid "Carga una factura emitida en el visor A4. Desde ahí puedes descargarla o imprimirla sin salir del panel."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:37
-msgid "Nº de documento"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:37
-msgid "Nº de factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:38
-msgid "Cargar documento"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:38
-msgid "Cargar factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:39
-#: admin/views/pdfs-page.php:84
-#: includes/class-fb-payload-wc.php:100
-#: includes/class-fb-payload.php:124
-msgid "Documento"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:39
-#: admin/views/pdfs-page.php:143
-#: templates/plantillas/minimal-free-v3.php:128
-msgid "Factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:40
-#: admin/views/settings-page.php:23
-#: admin/views/tab-documento-cortesia.php:26
-#: admin/views/tab-documento-cortesia.php:93
-#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:82
-msgid "Documento de cortesía"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:40
-msgid "Factura emitida"
-msgstr ""
-
-#. translators: %s: courtesy document reference.
-#: admin/views/partials/factura-cabina.php:44
-#, php-format
-msgid "Documento de cortesía %s cargado en DIN A4 a escala 2/3."
-msgstr ""
-
-#. translators: %s: invoice reference.
-#: admin/views/partials/factura-cabina.php:49
-#, php-format
-msgid "Factura %s cargada en DIN A4 a escala 2/3."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:53
-msgid "Carga un documento para verlo aquí sin salir del panel."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:54
-msgid "Carga una factura para verla aquí sin salir del panel."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:56
-msgid "Vista documental de documento de cortesía a escala A4"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:57
-msgid "Vista documental de factura a escala A4"
-msgstr ""
-
-#. translators: %s: courtesy document reference.
-#: admin/views/partials/factura-cabina.php:61
-#, php-format
-msgid "Documento de cortesía %s"
-msgstr ""
-
-#. translators: %s: invoice reference.
-#: admin/views/partials/factura-cabina.php:66
-#, php-format
-msgid "Factura %s"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:69
-msgid "Acciones del documento"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:69
-msgid "Acciones de factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:75
-msgid "Ciclo base"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:78
-msgid "WooCommerce no está activo. Puedes seguir usando documentos manuales de WordPress."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:90
-msgid "Cargando..."
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:123
-msgid "FACTURA"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:124
-msgid "FN/000001/2026"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:127
-#: admin/views/tab-general.php:191
-#: templates/plantillas/minimal-free-v3.php:768
-msgid "Emisor"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:128
-#: admin/views/pdfs-page.php:87
-#: templates/plantillas/minimal-free-v3.php:778
-msgid "Cliente"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:137
-#: templates/plantillas/minimal-free-v3.php:148
-msgid "Total factura"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:147
-#: admin/views/partials/factura-cabina.php:149
-#: includes/pdf-output/class-fb-pdf-my-account.php:51
-#: includes/pdf-output/class-fb-pdf-my-account.php:72
-#: includes/pdf-output/class-fb-pdf-print.php:107
-#: includes/pdf-output/class-fb-pdf-print.php:173
-msgid "Imprimir"
-msgstr ""
-
-#: admin/views/partials/factura-cabina.php:152
-#: admin/views/partials/factura-cabina.php:154
-#: admin/views/pdfs-page.php:159
-#: includes/pdf-output/class-fb-pdf-my-account.php:43
-#: includes/pdf-output/class-fb-pdf-my-account.php:66
-msgid "Descargar"
-msgstr ""
-
-#: admin/views/pdfs-page.php:41
-msgid "Gestión documental Free"
-msgstr ""
-
-#: admin/views/pdfs-page.php:43
-msgid "Consulta documentos emitidos y trabaja con la cabina A4 sin salir de WordPress."
-msgstr ""
-
-#: admin/views/pdfs-page.php:47
-msgid "Vistas de documentos"
-msgstr ""
-
-#: admin/views/pdfs-page.php:49
-msgid "Cabina A4"
-msgstr ""
-
-#: admin/views/pdfs-page.php:53
-msgid "Documentos emitidos"
-msgstr ""
-
-#: admin/views/pdfs-page.php:65
-msgid "Listado simple"
-msgstr ""
-
-#: admin/views/pdfs-page.php:66
-msgid "Documentos localizados"
-msgstr ""
-
-#. translators: 1: first visible document, 2: last visible document, 3: total documents.
-#: admin/views/pdfs-page.php:72
-#, php-format
-msgid "%1$d–%2$d de %3$d"
-msgstr ""
-
-#: admin/views/pdfs-page.php:85
-msgid "Pedido"
-msgstr ""
-
-#: admin/views/pdfs-page.php:86
-#: templates/plantillas/minimal-free-v3.php:760
-msgid "Fecha"
-msgstr ""
-
-#: admin/views/pdfs-page.php:88
-msgid "Acciones"
-msgstr ""
-
-#: admin/views/pdfs-page.php:94
-msgid "Todavía no hay documentos emitidos con PDF disponible."
-msgstr ""
-
-#: admin/views/pdfs-page.php:143
-msgid "Cortesía"
-msgstr ""
-
-#: admin/views/pdfs-page.php:158
-#: includes/pdf-output/class-fb-pdf-my-account.php:38
-msgid "Ver"
-msgstr ""
-
-#: admin/views/pdfs-page.php:161
-msgid "Descarga no disponible"
-msgstr ""
-
-#: admin/views/pdfs-page.php:173
-msgid "Paginación de documentos"
-msgstr ""
-
-#: admin/views/pdfs-page.php:192
-msgid "Anterior"
-msgstr ""
-
-#. translators: 1: current page, 2: total pages.
-#: admin/views/pdfs-page.php:195
-#, php-format
-msgid "Página %1$d de %2$d"
-msgstr ""
-
-#: admin/views/pdfs-page.php:199
-msgid "Siguiente"
-msgstr ""
-
-#: admin/views/settings-page.php:7
-msgid "Facturas Bonitas - Ajustes"
-msgstr ""
-
-#: admin/views/settings-page.php:8
-msgid "Configura la apariencia y las líneas documentales Free integradas con WooCommerce."
-msgstr ""
-
-#: admin/views/settings-page.php:21
-#: admin/views/tab-general.php:59
-msgid "Generales"
-msgstr ""
-
-#: admin/views/settings-page.php:22
-#: admin/views/tab-facturas.php:13
-msgid "Facturas"
-msgstr ""
-
-#: admin/views/settings-page.php:24
-msgid "Plantillas"
-msgstr ""
-
-#: admin/views/settings-page.php:25
-msgid "Bonitas"
-msgstr ""
-
-#: admin/views/settings-page.php:44
-msgid "Plantilla Free"
-msgstr ""
-
-#: admin/views/settings-page.php:45
-msgid "Esta edición utiliza exclusivamente la plantilla Minimal Free."
-msgstr ""
-
-#: admin/views/settings-page.php:50
-#: admin/views/settings-page.php:52
-#: admin/views/settings-page.php:196
-#: admin/views/settings-page.php:212
-#: includes/class-fb-templates.php:22
-#: includes/class-fb-templates.php:23
-#: includes/class-fb-templates.php:48
-msgid "Minimal Free"
-msgstr ""
-
-#: admin/views/settings-page.php:58
-msgid "Conoce Facturas Bonitas Premium"
-msgstr ""
-
-#: admin/views/settings-page.php:59
-msgid "Accede a la demo y descubre cómo podrían quedar tus facturas con las opciones de diseño Premium."
-msgstr ""
-
-#: admin/views/settings-page.php:60
-#: admin/views/settings-page.php:184
-msgid "Acceder a la demo"
-msgstr ""
-
-#: admin/views/settings-page.php:67
-msgid "No se pudo cargar el estado de la licencia."
-msgstr ""
-
-#: admin/views/settings-page.php:73
-msgid "Diseño no disponible temporalmente"
-msgstr ""
-
-#: admin/views/settings-page.php:74
-msgid "La validación de seguridad no permite editar ni previsualizar el diseño en esta petición. Los ajustes guardados permanecen intactos."
-msgstr ""
-
-#: admin/views/settings-page.php:101
-msgid "Logo"
-msgstr ""
-
-#: admin/views/settings-page.php:104
-msgid "El logo de esta edición es texto y puede alinearse a la izquierda o al centro."
-msgstr ""
-
-#: admin/views/settings-page.php:106
-msgid "Texto del logo"
-msgstr ""
-
-#: admin/views/settings-page.php:110
-msgid "Alineación"
-msgstr ""
-
-#: admin/views/settings-page.php:113
-msgid "Izquierda"
-msgstr ""
-
-#: admin/views/settings-page.php:114
-msgid "Centro"
-msgstr ""
-
-#: admin/views/settings-page.php:123
-msgid "Tipografías"
-msgstr ""
-
-#: admin/views/settings-page.php:127
-msgid "La edición Free utiliza DejaVu Sans como tipografía fija y predeterminada."
-msgstr ""
-
-#: admin/views/settings-page.php:133
-msgid "Colores"
-msgstr ""
-
-#: admin/views/settings-page.php:136
-msgid "Elige un estilo de fondo."
-msgstr ""
-
-#: admin/views/settings-page.php:140
-msgid "Blanco"
-msgstr ""
-
-#: admin/views/settings-page.php:144
-msgid "Azul cielo"
-msgstr ""
-
-#: admin/views/settings-page.php:152
-msgid "Pie de página"
-msgstr ""
-
-#: admin/views/settings-page.php:155
-#: templates/plantillas/minimal-free-v3.php:186
-msgid "Factura creada con Facturas Bonitas by Dacar Digital"
-msgstr ""
-
-#: admin/views/settings-page.php:156
-msgid "El pie de la edición Free es fijo."
-msgstr ""
-
-#: admin/views/settings-page.php:162
-msgid "Marca de agua"
-msgstr ""
-
-#: admin/views/settings-page.php:168
-msgid "Mostrar marca de agua"
-msgstr ""
-
-#: admin/views/settings-page.php:172
-msgid "Texto"
-msgstr ""
-
-#: admin/views/settings-page.php:175
-msgid "Máximo 20 caracteres, incluidos los espacios. Se convierten siempre a mayúsculas."
-msgstr ""
-
-#: admin/views/settings-page.php:176
-msgid "El modo, tamaño y ángulo son fijos."
-msgstr ""
-
-#: admin/views/settings-page.php:182
-msgid "Prueba el diseño Premium"
-msgstr ""
-
-#: admin/views/settings-page.php:183
-msgid "Descubre más opciones de diseño en la demo Premium."
-msgstr ""
-
-#: admin/views/settings-page.php:191
-msgid "Diseña tu factura"
-msgstr ""
-
-#: admin/views/settings-page.php:194
-msgid "Guardar ajustes"
-msgstr ""
-
-#: admin/views/settings-page.php:200
-msgid "Empieza por lo esencial"
-msgstr ""
-
-#: admin/views/settings-page.php:201
-msgid "Ajusta las opciones disponibles y comprueba el resultado en la vista previa local."
-msgstr ""
-
-#: admin/views/settings-page.php:209
-msgid "Vista previa local"
-msgstr ""
-
-#: admin/views/settings-page.php:214
-msgid "Actualizar vista previa"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:16
-msgid "Incluida en Free"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:18
-msgid "Activo"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:19
-msgid "Inactivo"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:25
-msgid "Documento no fiscal"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:27
-msgid "Activa un comprobante visual de la compra para los casos en los que no deba emitirse una factura desde esta configuración."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:31
-msgid "Estado"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:33
-msgid "Activación local Free"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:43
-msgid "Activación"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:44
-msgid "Usar documento de cortesía"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:45
-msgid "La activación guarda tu preferencia. No genera documentos ni cambia la numeración al guardar estos ajustes."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:75
-msgid "Activar documento de cortesía"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:76
-msgid "Activa localmente el documento de cortesía para los nuevos pedidos."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:87
-#: admin/views/tab-documento-cortesia.php:90
-msgid "Inactiva"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:94
-msgid "Utiliza una serie propia fija. Esta línea es no fiscal y permanece separada de las series legales."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:97
-msgid "Serie recomendada"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:100
-msgid "La serie Free DCFR/ está reservada y no se puede editar."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:106
-msgid "Vista previa actual"
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:108
-msgid "Numeración Free fija de cuatro dígitos, con un máximo de 9.999 documentos por serie y ejercicio."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:115
-msgid "El documento de cortesía no tiene validez fiscal y no sustituye a una factura. Es un comprobante de la compra."
-msgstr ""
-
-#: admin/views/tab-documento-cortesia.php:119
-#: admin/views/tab-general.php:178
-msgid "Guardar cambios"
-msgstr ""
-
-#: admin/views/tab-facturas.php:14
-msgid "Factura simplificada Free"
-msgstr ""
-
-#: admin/views/tab-facturas.php:15
-msgid "WooCommerce genera automáticamente una factura simplificada local cuando se completa el pedido y el documento de cortesía no está activo."
-msgstr ""
-
-#: admin/views/tab-facturas.php:19
-msgid "Línea fiscal"
-msgstr ""
-
-#: admin/views/tab-facturas.php:21
-#: admin/views/tab-facturas.php:37
-msgid "Activa por defecto"
-msgstr ""
-
-#: admin/views/tab-facturas.php:24
-msgid "Capacidad anual"
-msgstr ""
-
-#: admin/views/tab-facturas.php:26
-msgid "Por serie y ejercicio"
-msgstr ""
-
-#: admin/views/tab-facturas.php:32
-msgid "Numeración Free"
-msgstr ""
-
-#: admin/views/tab-facturas.php:33
-msgid "La serie FSFR y sus cuatro dígitos están reservados para evitar colisiones. No requieren configuración."
-msgstr ""
-
-#: admin/views/tab-facturas.php:38
-#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:83
-#: includes/class-fb-invoice.php:89
-#: includes/class-fb-invoice.php:97
-#: includes/class-fb-invoice.php:148
-msgid "Factura simplificada"
-msgstr ""
-
-#: admin/views/tab-facturas.php:39
-msgid "Utiliza los datos del pedido y los impuestos calculados por WooCommerce. El PDF se genera y se conserva localmente."
-msgstr ""
-
-#: admin/views/tab-facturas.php:41
-msgid "Vista previa de numeración"
-msgstr ""
-
-#: admin/views/tab-facturas.php:43
-msgid "Serie fija FSFR, cuatro dígitos y ejercicio."
-msgstr ""
-
-#: admin/views/tab-general.php:27
-msgid "Razón social"
-msgstr ""
-
-#: admin/views/tab-general.php:28
-msgid "NIF/CIF"
-msgstr ""
-
-#: admin/views/tab-general.php:29
-#: templates/plantillas/minimal-free-v3.php:771
-#: templates/plantillas/minimal-free-v3.php:781
-msgid "Dirección"
-msgstr ""
-
-#: admin/views/tab-general.php:30
-msgid "Ciudad"
-msgstr ""
-
-#: admin/views/tab-general.php:31
-msgid "Provincia"
-msgstr ""
-
-#: admin/views/tab-general.php:32
-msgid "Código postal"
-msgstr ""
-
-#: admin/views/tab-general.php:33
-msgid "País"
-msgstr ""
-
-#: admin/views/tab-general.php:51
-msgid "Perfil listo"
-msgstr ""
-
-#: admin/views/tab-general.php:52
-msgid "Configuración pendiente"
-msgstr ""
-
-#: admin/views/tab-general.php:60
-msgid "Datos generales del emisor"
-msgstr ""
-
-#: admin/views/tab-general.php:61
-msgid "Aquí defines la identidad fiscal y los datos de contacto del emisor que aparecerán en tus documentos."
-msgstr ""
-
-#: admin/views/tab-general.php:65
-msgid "Perfil del emisor"
-msgstr ""
-
-#: admin/views/tab-general.php:70
-msgid "Datos obligatorios"
-msgstr ""
-
-#: admin/views/tab-general.php:72
-#: admin/views/tab-general.php:115
-msgid "Identidad fiscal"
-msgstr ""
-
-#: admin/views/tab-general.php:85
-msgid "Datos del emisor"
-msgstr ""
-
-#: admin/views/tab-general.php:86
-msgid "Estos datos se usarán como emisor en los documentos y en sus salidas PDF; conviene dejarlos cerrados antes de validar diseño o lanzar documentos reales."
-msgstr ""
-
-#. translators: 1: completed required fields, 2: total required fields.
-#: admin/views/tab-general.php:91
-#, php-format
-msgid "%1$d de %2$d campos obligatorios"
-msgstr ""
-
-#: admin/views/tab-general.php:116
-msgid "Los datos principales que aparecerán en la cabecera del documento."
-msgstr ""
-
-#: admin/views/tab-general.php:120
-msgid "Razón social / Nombre y apellidos *"
-msgstr ""
-
-#: admin/views/tab-general.php:125
-msgid "NIF/CIF *"
-msgstr ""
-
-#: admin/views/tab-general.php:133
-msgid "Dirección fiscal"
-msgstr ""
-
-#: admin/views/tab-general.php:134
-msgid "Se usa en la cabecera legal del emisor y conviene dejarla completa antes de generar documentos reales."
-msgstr ""
-
-#: admin/views/tab-general.php:138
-msgid "Dirección completa *"
-msgstr ""
-
-#: admin/views/tab-general.php:142
-msgid "Ciudad *"
-msgstr ""
-
-#: admin/views/tab-general.php:146
-msgid "Provincia *"
-msgstr ""
-
-#: admin/views/tab-general.php:150
-msgid "Código postal *"
-msgstr ""
-
-#: admin/views/tab-general.php:154
-msgid "País *"
-msgstr ""
-
-#: admin/views/tab-general.php:162
-msgid "Contacto"
-msgstr ""
-
-#: admin/views/tab-general.php:163
-msgid "Campos opcionales para completar los datos del emisor."
-msgstr ""
-
-#: admin/views/tab-general.php:167
-msgid "Teléfono"
-msgstr ""
-
-#: admin/views/tab-general.php:171
-#: templates/plantillas/minimal-free-v3.php:774
-#: templates/plantillas/minimal-free-v3.php:784
-msgid "Email"
-msgstr ""
-
-#: admin/views/tab-general.php:179
-msgid "Consejo: cierra primero los datos obligatorios del emisor para evitar pruebas visuales con base documental incompleta."
-msgstr ""
-
-#: admin/views/tab-general.php:186
-msgid "Estado de la configuración"
-msgstr ""
-
-#: admin/views/tab-general.php:195
-msgid "Campos obligatorios pendientes:"
-msgstr ""
-
-#: admin/views/tab-general.php:202
-msgid "Todo lo necesario para el emisor está completo. Puedes pasar a diseño con una base documental sólida."
-msgstr ""
-
-#: admin/views/tab-general.php:211
-msgid "Plugin desarrollado por"
-msgstr ""
-
-#: facturas-bonitas.php:253
-msgid "WooCommerce no esta activo. Facturas Bonitas queda cargado en modo chasis local."
-msgstr ""
-
-#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:30
-#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:117
-#: includes/class-fb-payload.php:240
-msgid "Venta de bienes o servicios"
-msgstr ""
-
-#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:341
-msgid "No se pudo cargar la plantilla Free de preview."
-msgstr ""
-
-#: includes/class-fb-builder.php:68
-msgid "No se encontro la plantilla Free."
-msgstr ""
-
-#: includes/class-fb-integrations-wc.php:32
-#: includes/class-fb-integrations-wc.php:59
-msgid "NIF/CIF/VAT"
-msgstr ""
-
-#: includes/class-fb-invoice.php:147
-msgid "Documento de cortesia"
-msgstr ""
-
-#: includes/class-fb-orchestrator.php:176
-msgid "Facturas Bonitas no pudo completar el documento automaticamente. Revisa su estado antes de reintentar."
-msgstr ""
-
-#: includes/class-fb-privacy.php:25
-msgid "Facturas Bonitas utiliza localmente los datos de pedidos de WooCommerce para generar facturas simplificadas y documentos de cortesía en PDF. Este plugin Free no transmite esos datos a DACAR Digital."
-msgstr ""
-
-#: includes/class-fb-privacy.php:29
-msgid "El PDF y sus referencias se conservan localmente vinculados al pedido para permitir su consulta, descarga, impresión y envío como adjunto cuando corresponda."
-msgstr ""
-
-#: includes/class-fb-privacy.php:33
-msgid "Los datos del comprador pertenecen al pedido de WooCommerce y quedan sujetos a las herramientas y plazos de privacidad y conservación configurados en WooCommerce. Al desinstalar se conservan documentos, numeración, referencias y ajustes para evitar una pérdida accidental de información documental."
-msgstr ""
-
-#. translators: %s: WooCommerce privacy settings URL.
-#: includes/class-fb-privacy.php:39
-#, php-format
-msgid "Revisa los <a href=\"%s\">ajustes de privacidad de WooCommerce</a> y adapta este texto a las obligaciones y plazos de conservación de tu comercio."
-msgstr ""
-
-#: includes/class-fb-templates.php:38
-msgid "Cabecera"
-msgstr ""
-
-#: includes/class-fb-templates.php:39
-msgid "Detalle"
-msgstr ""
-
-#: includes/class-fb-templates.php:40
-msgid "Totales y pie"
-msgstr ""
-
-#: includes/class-fb-wc-document-adapter.php:202
-#: templates/plantillas/minimal-free-v3.php:240
-msgid "Impuestos"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:61
-#: includes/pdf-output/class-fb-pdf-my-account.php:106
-msgid "Ver factura"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:105
-#: includes/pdf-output/class-fb-pdf-print.php:108
-#: includes/pdf-output/class-fb-pdf-print.php:174
-msgid "Ver PDF"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:111
-#: includes/pdf-output/class-fb-pdf-print.php:109
-#: includes/pdf-output/class-fb-pdf-print.php:175
-msgid "Descargar PDF"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:112
-msgid "Descargar factura PDF"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:122
-#: includes/pdf-output/class-fb-pdf-print.php:168
-msgid "Imprimir documento de cortesía"
-msgstr ""
-
-#: includes/pdf-output/class-fb-pdf-my-account.php:123
-#: includes/pdf-output/class-fb-pdf-print.php:102
-msgid "Imprimir factura"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:143
-msgid "Comprobante de cortesía"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:146
-msgid "Referencia"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:147
-msgid "Número"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:148
-msgid "Importe del pedido"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:185
-msgid "Comprobante creado con Facturas Bonitas by Dacar Digital"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:757
-msgid "Documento sin validez fiscal — no es una factura"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:770
-#: templates/plantillas/minimal-free-v3.php:779
-msgid "NIF"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:773
-#: templates/plantillas/minimal-free-v3.php:783
-msgid "Ubicación"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:780
-msgid "Tax ID"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:793
-msgid "Descripción"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:794
-msgid "Cant."
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:795
-msgid "Precio"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:796
-#: templates/plantillas/minimal-free-v3.php:850
-msgid "Total"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:847
-msgid "IVA"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:848
-msgid "Base imponible"
-msgstr ""
-
-#: templates/plantillas/minimal-free-v3.php:849
-msgid "Cuota IVA"
-msgstr ""
-# Document contract v1 (27 statically extractable English msgids)
-
-#. Document message key: document.title.generic_invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.generic_invoice"
-msgid "Invoice"
-msgstr ""
-
-#. Document message key: document.title.simplified_invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.simplified_invoice"
-msgid "Simplified invoice"
-msgstr ""
-
-#. Document message key: document.title.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.courtesy"
-msgid "Courtesy receipt"
-msgstr ""
-
-#. Document message key: document.reference.number
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.reference.number"
-msgid "Number"
-msgstr ""
-
-#. Document message key: document.reference.reference
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.reference.reference"
-msgid "Reference"
-msgstr ""
-
-#. Document message key: document.date
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.date"
-msgid "Date"
-msgstr ""
-
-#. Document message key: party.issuer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.issuer"
-msgid "Issuer"
-msgstr ""
-
-#. Document message key: party.customer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.customer"
-msgid "Customer"
-msgstr ""
-
-#. Document message key: party.tax_id.seller
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.tax_id.seller"
-msgid "Tax ID"
-msgstr ""
-
-#. Document message key: party.tax_id.customer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.tax_id.customer"
-msgid "Tax ID"
-msgstr ""
-
-#. Document message key: party.address
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.address"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:124 admin/views/tab-general.php:113
+msgctxt "plugin interface"
 msgid "Address"
 msgstr ""
 
-#. Document message key: party.location
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.location"
-msgid "Location"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:158 admin/views/tab-general.php:147
+msgctxt "plugin interface"
+msgid "Advanced document settings"
 msgstr ""
 
-#. Document message key: party.email
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.email"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:419
+msgctxt "plugin interface"
+msgid "Alignment"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:38 admin/views/pdfs-page.php:215
+msgctxt "plugin interface"
+msgid "All"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:332 admin/views/tab-general.php:297
+msgctxt "plugin interface"
+msgid ""
+"All required issuer details are complete. You can now check the design with complete document "
+"information."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:400 admin/views/tab-general.php:365
+msgctxt "plugin interface"
+msgid "Allow standard invoices on customer request"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:33
+msgctxt "plugin interface"
+msgid "Authority unavailable"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:350 admin/views/settings-page.php:749
+msgctxt "plugin interface"
+msgid "Available from Basic."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:386
+msgctxt "plugin interface"
+msgid "Available in Basic"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:371
+msgctxt "plugin interface"
+msgid "Available in Pro"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:406 admin/views/tab-facturas.php:421
+msgctxt "plugin interface"
+msgid "Awaiting completion"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:661
+msgctxt "plugin interface"
+msgid "Background intensity"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:619 admin/views/settings-page.php:647
+msgctxt "plugin interface"
+msgid "Base background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:176
+msgctxt "plugin interface"
+msgid "Base series"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:109 admin/views/settings-page.php:115
+msgctxt "plugin interface"
+msgid "Basic"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:511
+msgctxt "plugin interface"
+msgid "Basic pack: 4 fixed fonts"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:509
+msgctxt "plugin interface"
+msgid "Basic unlocks more fonts."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:523
+msgctxt "plugin interface"
+msgid "Basic uses a fixed font pack. Pro lets you choose the global font."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:99
+msgctxt "plugin interface"
+msgid "Basic workflow"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:395
+msgctxt "plugin interface"
+msgid "Batch operations and ZIP"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2193
+msgctxt "plugin interface"
+msgid "Batch regeneration: %1$d OK, %2$d FAIL."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:78
+msgctxt "plugin interface"
+msgid "Before connecting Premium"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1140
+msgctxt "plugin interface"
+msgid "Black text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:37
+msgctxt "plugin interface"
+msgid "Bonitas"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:134
+msgctxt "plugin interface"
+msgid "Browse issued documents and use the A4 workspace without leaving this screen."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:122 admin/views/tab-general.php:111
+msgctxt "plugin interface"
+msgid "Business name"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:245 admin/views/tab-general.php:215
+msgctxt "plugin interface"
+msgid "Business name / Full name *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:85
+msgctxt "plugin interface"
+msgid ""
+"By clicking Activate license, you start this connection and accept the <a href=\"%1$s\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">terms of service</a>. See also the <a href=\"%2$s\""
+" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a>."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:450 admin/views/tab-general.php:415
+msgctxt "plugin interface"
+msgid "By differences"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:449 admin/views/tab-general.php:414
+msgctxt "plugin interface"
+msgid "By replacement"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:423
+msgctxt "plugin interface"
+msgid "Center"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:164
+msgctxt "plugin interface"
+msgid "Checking active design..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:125 admin/views/tab-general.php:114
+msgctxt "plugin interface"
+msgid "City"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:267 admin/views/tab-general.php:237
+msgctxt "plugin interface"
+msgid "City *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1251
+msgctxt "plugin interface"
+msgid "Close"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:569
+msgctxt "plugin interface"
+msgid "Colors"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:56
+msgctxt "plugin interface"
+msgid "Complete"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:32 admin/views/tab-facturas.php:379
+#: admin/views/tab-general.php:344
+msgctxt "plugin interface"
+msgid "Configurable"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:118
+msgctxt "plugin interface"
+msgid "Configure its own series. This document type is non-fiscal and separate from the legal series."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:381 admin/views/tab-general.php:346
+msgctxt "plugin interface"
+msgid ""
+"Configure numbering here to prepare standard invoices on explicit request. In this phase, the "
+"customer must select \"I want an invoice\" and provide their tax details."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:423 admin/views/tab-general.php:388
+msgctxt "plugin interface"
+msgid ""
+"Configure numbering, correction type and correction method here. In this phase, this document "
+"type is prepared for manual use."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:167
+msgctxt "plugin interface"
+msgid ""
+"Configure the document types Facturas Bonitas uses for simplified, standard and corrective "
+"invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:20
+msgctxt "plugin interface"
+msgid "Configure the plugin appearance and manage both the WooCommerce workflow and manual documents."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:342 admin/views/tab-general.php:307
+msgctxt "plugin interface"
+msgid ""
+"Configure the three document types planned for this phase here. Simplified invoices are enabled "
+"by default; standard invoices can be prepared for explicit requests, and corrective invoices are "
+"prepared for manual use."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:287 admin/views/tab-general.php:257
+msgctxt "plugin interface"
+msgid "Contact"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1071
+msgctxt "plugin interface"
+msgid "Corporate background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:769
+msgctxt "plugin interface"
+msgid "Corporate backgrounds and watermarks cannot be enabled together. Enabling one disables the other."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:447 admin/views/tab-general.php:412
+msgctxt "plugin interface"
+msgid "Correction method"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:439 admin/views/tab-general.php:404
+msgctxt "plugin interface"
+msgid "Correction type"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:422 admin/views/tab-facturas.php:491 admin/views/tab-general.php:387
+#: admin/views/tab-general.php:456
+msgctxt "plugin interface"
+msgid "Corrective invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:457 admin/views/tab-general.php:422
+msgctxt "plugin interface"
+msgid "Corrective invoice available in Basic"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:128 admin/views/tab-general.php:117
+msgctxt "plugin interface"
+msgid "Country"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:279 admin/views/tab-general.php:249
+msgctxt "plugin interface"
+msgid "Country *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:310
+msgctxt "plugin interface"
+msgid "Courtesy"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:35 admin/views/tab-documento-cortesia.php:43
+#: admin/views/tab-documento-cortesia.php:117
+msgctxt "plugin interface"
+msgid "Courtesy receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:82
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2509
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:65
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s loaded in DIN A4 at 2/3 scale."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:302
+msgctxt "plugin interface"
+msgid "Courtesy receipt from %1$s - Order #%2$s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:399
+msgctxt "plugin interface"
+msgid "Courtesy receipt resent successfully."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:77
+msgctxt "plugin interface"
+msgid "Courtesy receipt viewer at A4 scale"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:131
+#, python-format
+msgctxt "plugin interface"
+msgid "Current plan: %s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:162 admin/views/tab-facturas.php:368
+#: admin/views/tab-facturas.php:410 admin/views/tab-facturas.php:460 admin/views/tab-general.php:333
+#: admin/views/tab-general.php:375 admin/views/tab-general.php:425
+msgctxt "plugin interface"
+msgid "Current preview"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:143
+msgctxt "plugin interface"
+msgid "Custom"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:164 admin/views/pdfs-page.php:255
+msgctxt "plugin interface"
+msgid "Customer"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: facturas-bonitas.php:99 facturas-bonitas.php:112
+msgctxt "plugin interface"
+msgid ""
+"DACAR Digital Facturas Bonitas Premium requires a compatible version of DACAR Digital Facturas "
+"Bonitas Free installed and active."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:254
+msgctxt "plugin interface"
+msgid "Date"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1173
+msgctxt "plugin interface"
+msgid "Design"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1233
+msgctxt "plugin interface"
+msgid "Design preview"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:168
+msgctxt "plugin interface"
+msgid "Design saved, but the local copy still needs confirmation. Reload to recover without saving again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:145 admin/class-fb-admin.php:157
+msgctxt "plugin interface"
+msgid "Design saved."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:160
+msgctxt "plugin interface"
+msgid "Design saved; the local copy still needs confirmation."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:100
+msgctxt "plugin interface"
+msgid "Details"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:36
+msgctxt "plugin interface"
+msgid "Disabled"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1184
+msgctxt "plugin interface"
+msgid "Discard draft"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:170
+msgctxt "plugin interface"
+msgid "Discard the pending draft and load the active design?"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:112
+msgctxt "plugin interface"
+msgid "Disconnect from this website"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:101
+msgctxt "plugin interface"
+msgid ""
+"Disconnecting removes local credentials and permissions when the service confirms the operation. "
+"Your documents, numbering and local settings are kept."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:43
+msgctxt "plugin interface"
+msgid "Disconnection could not be confirmed. Credentials are kept so you can try again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:252
+msgctxt "plugin interface"
+msgid "Document"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:159 admin/views/tab-general.php:148
+msgctxt "plugin interface"
+msgid "Document setup in progress"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:171
+msgctxt "plugin interface"
+msgid "Document types"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:138
+msgctxt "plugin interface"
+msgid "Document views"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:78 admin/class-fb-admin.php:79 admin/views/pdfs-page.php:133
+msgctxt "plugin interface"
+msgid "Documents"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:160
+msgctxt "plugin interface"
+msgid "Documents in view"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:188 admin/views/partials/factura-cabina.php:190
+#: admin/views/pdfs-page.php:375 includes/pdf-output/class-fb-pdf-my-account.php:59
+msgctxt "plugin interface"
+msgid "Download"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-print.php:154 includes/pdf-output/class-fb-pdf-print.php:283
+msgctxt "plugin interface"
+msgid "Download PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:321
+msgctxt "plugin interface"
+msgid "Download document"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:117
+msgctxt "plugin interface"
+msgid "Download invoice PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:41
+msgctxt "plugin interface"
+msgid "Download receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:91
+msgctxt "plugin interface"
+msgid "Download receipt PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:158
+msgctxt "plugin interface"
+msgid "Draft pending; the active design has not changed."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:485
+msgctxt "plugin interface"
+msgid "EB Garamond"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:296 admin/views/tab-general.php:266
+msgctxt "plugin interface"
 msgid "Email"
 msgstr ""
 
-#. Document message key: item.description
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.description"
-msgid "Description"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:44
+msgctxt "plugin interface"
+msgid ""
+"Enable a visual receipt of the purchase for cases where this configuration should not issue an "
+"invoice."
 msgstr ""
 
-#. Document message key: item.quantity
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.quantity"
-msgid "Qty."
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1106
+msgctxt "plugin interface"
+msgid "Enable corporate background"
 msgstr ""
 
-#. Document message key: item.unit_price
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.unit_price"
-msgid "Price"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:91
+msgctxt "plugin interface"
+msgid "Enable courtesy receipt"
 msgstr ""
 
-#. Document message key: item.fallback_description
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.fallback_description"
-msgid "Product"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:35
+msgctxt "plugin interface"
+msgid "Enabled"
 msgstr ""
 
-#. Document message key: tax.rate
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.rate"
-msgid "VAT"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:346 admin/views/tab-general.php:311
+msgctxt "plugin interface"
+msgid "Enabled by default"
 msgstr ""
 
-#. Document message key: tax.taxable_base
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.taxable_base"
-msgid "Taxable base"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:61
+msgctxt "plugin interface"
+msgid ""
+"Enabling this option saves your preference. Saving these settings does not generate documents or "
+"change numbering."
 msgstr ""
 
-#. Document message key: tax.amount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.amount"
-msgid "VAT amount"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2454
+msgctxt "plugin interface"
+msgid "Enter an invoice number to load the PDF."
 msgstr ""
 
-#. Document message key: tax.generic
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.generic"
-msgid "Taxes"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2159
+msgctxt "plugin interface"
+msgid "Error regenerating PDF."
 msgstr ""
 
-#. Document message key: common.total
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.total"
-msgid "Total"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2179
+msgctxt "plugin interface"
+msgid "Error restoring the version."
 msgstr ""
 
-#. Document message key: document.grand_total.invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.grand_total.invoice"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:429 admin/views/pdfs-page.php:432
+msgctxt "plugin interface"
+msgid "Export diagnostics"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:160
+msgctxt "plugin interface"
+msgid "FN/000001/2026"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:223
+msgctxt "plugin interface"
+msgid "FN/000029/2026"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:790
+msgctxt "plugin interface"
+msgid "FREE only allows text watermarks."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:58 admin/class-fb-admin.php:59 includes/class-fb-privacy.php:35
+msgctxt "plugin interface"
+msgid "Facturas Bonitas"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:19
+msgctxt "plugin interface"
+msgid "Facturas Bonitas - Settings"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-orchestrator.php:1302
+msgctxt "plugin interface"
+msgid ""
+"Facturas Bonitas could not complete the document automatically. Check its status before trying "
+"again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:225
+msgctxt "plugin interface"
+msgid "Filter"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:473
+msgctxt "plugin interface"
+msgid "First"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:507
+msgctxt "plugin interface"
+msgid "Font: Inter (fixed in FREE)"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:451
+msgctxt "plugin interface"
+msgid "Fonts"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:722
+msgctxt "plugin interface"
+msgid "Footer"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:745 admin/views/settings-page.php:753
+msgctxt "plugin interface"
+msgid "Footer text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:488 admin/views/tab-general.php:453
+msgctxt "plugin interface"
+msgid ""
+"For customers who need a full invoice in their name or their business name. Summary invoices "
+"group several transactions for the same customer within the same month."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:484 admin/views/tab-general.php:449
+msgctxt "plugin interface"
+msgid ""
+"For regular sales where the customer does not request a full invoice or provide tax details. This"
+" is the default automatic option."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:21
+msgctxt "plugin interface"
+msgid "Free active"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2876
+msgctxt "plugin interface"
+msgid "Free settings saved locally."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:525
+msgctxt "plugin interface"
+msgid "Full PRO+ catalog"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:263 admin/views/tab-general.php:233
+msgctxt "plugin interface"
+msgid "Full address *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:33 admin/views/tab-general.php:154
+msgctxt "plugin interface"
+msgid "General"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:69 admin/class-fb-admin.php:70
+msgctxt "plugin interface"
+msgid "General settings"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2884
+msgctxt "plugin interface"
+msgid "General settings saved."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:33
+msgctxt "plugin interface"
+msgid "Generated"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:167
+msgctxt "plugin interface"
+msgid "Generated in this view"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:140
+msgctxt "plugin interface"
+msgid "Generating Premium preview..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:527
+msgctxt "plugin interface"
+msgid "Global font"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:470
+msgctxt "plugin interface"
+msgid "Go"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:467
+msgctxt "plugin interface"
+msgid "Go to page"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:638
+msgctxt "plugin interface"
+msgid "Green"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:99
+msgctxt "plugin interface"
+msgid "Header"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:309
+msgctxt "plugin interface"
+msgid ""
+"Hello,\n"
+"\n"
+"Please find attached the courtesy receipt for order #%1$s again.\n"
+"\n"
+"Thank you."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:273
+msgctxt "plugin interface"
+msgid ""
+"Hello,\n"
+"\n"
+"Please find attached the invoice PDF for order #%1$s again.\n"
+"\n"
+"Thank you."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:346 admin/views/settings-page.php:836
+#: admin/views/settings-page.php:918 admin/views/settings-page.php:1014
+msgctxt "plugin interface"
+msgid "Image"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:99
+msgctxt "plugin interface"
+msgid "Image optimized and ready."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:102
+msgctxt "plugin interface"
+msgid "Image prepared with a quality warning."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:103
+msgctxt "plugin interface"
+msgid "Image prepared. Check the preview to see whether the quality meets your needs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1127
+msgctxt "plugin interface"
+msgid "Impact mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:54 admin/views/tab-documento-cortesia.php:103
+#: admin/views/tab-documento-cortesia.php:107
+msgctxt "plugin interface"
+msgid "Inactive"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:30
+msgctxt "plugin interface"
+msgid "Included in Free"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1077
+msgctxt "plugin interface"
+msgid "Insufficient permissions"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:477 admin/views/settings-page.php:498
+msgctxt "plugin interface"
+msgid "Inter"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1069
+msgctxt "plugin interface"
+msgid "Invalid request"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1068
+msgctxt "plugin interface"
+msgid "Invalid request."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2212
+msgctxt "plugin interface"
+msgid "Invalid security token for batch regeneration."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2263
+msgctxt "plugin interface"
+msgid "Invalid security token for exporting logs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1424
+msgctxt "plugin interface"
+msgid "Invalid security token for regenerating invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2338
+msgctxt "plugin interface"
+msgid "Invalid security token for restoring versions."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2840
+msgctxt "plugin interface"
+msgid "Invalid security token for saving settings."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:217
+msgctxt "plugin interface"
+msgid "Invalid security token for the ZIP download."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2083
+msgctxt "plugin interface"
+msgid "Invalid security token for the invoice search."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:60 admin/views/partials/factura-cabina.php:159
+msgctxt "plugin interface"
+msgid "Invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:87
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2514
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:70
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s loaded in DIN A4 at 2/3 scale."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:179
+msgctxt "plugin interface"
+msgid "Invoice PDF resent successfully."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:90
+msgctxt "plugin interface"
+msgid "Invoice actions"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:266
+msgctxt "plugin interface"
+msgid "Invoice from %1$s - Order #%2$s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:58 admin/views/pdfs-page.php:222
+msgctxt "plugin interface"
+msgid "Invoice number"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:173
+msgctxt "plugin interface"
 msgid "Invoice total"
 msgstr ""
 
-#. Document message key: document.grand_total.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.grand_total.courtesy"
-msgid "Order total"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:78
+msgctxt "plugin interface"
+msgid "Invoice viewer at A4 scale"
 msgstr ""
 
-#. Document message key: footer.invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.invoice"
-msgid "Invoice created with Facturas Bonitas by Dacar Digital"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:54
+msgctxt "plugin interface"
+msgid "Invoice workspace"
 msgstr ""
 
-#. Document message key: footer.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.courtesy"
-msgid "Courtesy receipt created with Facturas Bonitas by Dacar Digital"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:34 admin/views/tab-facturas.php:165
+msgctxt "plugin interface"
+msgid "Invoices"
 msgstr ""
 
-#. Document message key: footer.non_fiscal_notice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.non_fiscal_notice"
-msgid "Document has no fiscal validity — this is not an invoice"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:166
+msgctxt "plugin interface"
+msgid "Invoices and numbering"
 msgstr ""
 
-#. Document message key: common.subtotal
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.subtotal"
-msgid "Subtotal"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:35
+msgctxt "plugin interface"
+msgid "Issue"
 msgstr ""
 
-#. Document message key: common.discount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.discount"
-msgid "Discount"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:155
+msgctxt "plugin interface"
+msgid "Issued document summary"
 msgstr ""
 
-#. Document message key: common.shipping
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.shipping"
-msgid "Shipping"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:144
+msgctxt "plugin interface"
+msgid "Issued documents"
 msgstr ""
 
-#. Document message key: tax.sales_tax.rate
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.rate"
-msgid "Sales tax"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:61
+msgctxt "plugin interface"
+msgid "Issued invoice"
 msgstr ""
 
-#. Document message key: tax.sales_tax.taxable_subtotal
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.taxable_subtotal"
-msgid "Taxable subtotal"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:455
+msgctxt "plugin interface"
+msgid "Issued invoice pagination"
 msgstr ""
 
-#. Document message key: tax.sales_tax.amount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.amount"
-msgid "Sales tax amount"
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:163 admin/views/tab-general.php:286
+msgctxt "plugin interface"
+msgid "Issuer"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:155
+msgctxt "plugin interface"
+msgid "Issuer details"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:210 admin/views/tab-general.php:180
+msgctxt "plugin interface"
+msgid "Issuer information"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:160
+msgctxt "plugin interface"
+msgid "Issuer profile"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:146 admin/views/settings-page.php:556
+#: admin/views/settings-page.php:1256
+msgctxt "plugin interface"
+msgid "LOCKED"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:366 admin/views/settings-page.php:410
+msgctxt "plugin interface"
+msgid "Large"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:482
+msgctxt "plugin interface"
+msgid "Last"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:484
+msgctxt "plugin interface"
+msgid "Lato"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:422
+msgctxt "plugin interface"
+msgid "Left"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:38 admin/views/tab-licencia.php:49 admin/views/tab-licencia.php:65
+msgctxt "plugin interface"
+msgid "License"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:26
+msgctxt "plugin interface"
+msgid "License canceled"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:36
+msgctxt "plugin interface"
+msgid "License connected successfully."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:42
+msgctxt "plugin interface"
+msgid "License disconnected from this website."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:27
+msgctxt "plugin interface"
+msgid "License expired"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:30
+msgctxt "plugin interface"
+msgid "License revoked"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:28
+msgctxt "plugin interface"
+msgid "License suspended"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:29
+msgctxt "plugin interface"
+msgid "License under review"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:239
+msgctxt "plugin interface"
+msgid "List"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:74
+msgctxt "plugin interface"
+msgid "Load a document to view it here without leaving this screen."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:75
+msgctxt "plugin interface"
+msgid "Load an invoice to view it here without leaving this screen."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:56
+msgctxt "plugin interface"
+msgid ""
+"Load an issued courtesy receipt in the A4 viewer. You can download or print it without leaving "
+"this screen."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:57
+msgctxt "plugin interface"
+msgid "Load an issued invoice in the A4 viewer. You can download or print it without leaving this screen."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:59
+msgctxt "plugin interface"
+msgid "Load invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:171 admin/views/partials/factura-cabina.php:115
+msgctxt "plugin interface"
+msgid "Loading..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:240
+msgctxt "plugin interface"
+msgid "Located documents"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:282
+msgctxt "plugin interface"
+msgid "Logo"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:374
+msgctxt "plugin interface"
+msgid "Logo font weight"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:387
+msgctxt "plugin interface"
+msgid "Logo image"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:405
+msgctxt "plugin interface"
+msgid "Logo image size"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:434
+msgctxt "plugin interface"
+msgid "Logo over corporate background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:355
+msgctxt "plugin interface"
+msgid "Logo text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:360
+msgctxt "plugin interface"
+msgid "Logo text size"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1155
+msgctxt "plugin interface"
+msgid "Low values (5-15) are recommended."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:454
+msgctxt "plugin interface"
+msgid "Main font for the document."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:757
+#, python-format
+msgctxt "plugin interface"
+msgid "Maximum %d characters and 2 lines."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:372 admin/views/tab-facturas.php:414 admin/views/tab-facturas.php:464
+#: admin/views/tab-general.php:337 admin/views/tab-general.php:379 admin/views/tab-general.php:429
+#, python-format
+msgctxt "plugin interface"
+msgid "Maximum %d characters in total."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:378 admin/views/settings-page.php:666
+msgctxt "plugin interface"
+msgid "Medium"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:481
+msgctxt "plugin interface"
+msgid "Merriweather"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:34 includes/class-fb-templates.php:35
+#: includes/class-fb-templates.php:109
+msgctxt "plugin interface"
+msgid "Minimal Free"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1027
+msgctxt "plugin interface"
+msgid "Mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:205
+msgctxt "plugin interface"
+msgid "Month"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:478
+msgctxt "plugin interface"
+msgid "Montserrat"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:172
+msgctxt "plugin interface"
+msgid "Newer remote settings are available."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:479
+msgctxt "plugin interface"
+msgid "Next"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2462
+#, python-format
+msgctxt "plugin interface"
+msgid "No document was found with the reference \"%s\"."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:149 includes/bonitas/assets/class-fb-bonitas-assets.php:98
+msgctxt "plugin interface"
+msgid "No image configured."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:41
+msgctxt "plugin interface"
+msgid "No license is connected."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:263
+msgctxt "plugin interface"
+msgid "No results for the current filters."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:187
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:407
+msgctxt "plugin interface"
+msgid "No secure PDF is available to resend for this order."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:145
+#, python-format
+msgctxt "plugin interface"
+msgid "No secure PDF was found for the ZIP. Failed: %d."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:341
+msgctxt "plugin interface"
+msgid "No versions available."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:42
+msgctxt "plugin interface"
+msgid "Non-fiscal document"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:364 admin/views/settings-page.php:377
+#: admin/views/settings-page.php:409
+msgctxt "plugin interface"
+msgid "Normal"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:147 admin/views/tab-facturas.php:363
+#: admin/views/tab-facturas.php:393 admin/views/tab-facturas.php:435 admin/views/tab-general.php:328
+#: admin/views/tab-general.php:358 admin/views/tab-general.php:400
+msgctxt "plugin interface"
+msgid "Number of digits"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:341 admin/views/tab-general.php:306
+msgctxt "plugin interface"
+msgid "Numbering and invoice types"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:862 admin/views/settings-page.php:958
+#: admin/views/settings-page.php:1053 admin/views/settings-page.php:1147
+msgctxt "plugin interface"
+msgid "Opacity"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:435
+msgctxt "plugin interface"
+msgid "Operations run in WordPress and respect user permissions."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:288 admin/views/tab-general.php:258
+msgctxt "plugin interface"
+msgid "Optional fields to complete the issuer's details."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:253
+msgctxt "plugin interface"
+msgid "Order"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:483
+msgctxt "plugin interface"
+msgid "Oswald"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2139
+msgctxt "plugin interface"
+msgid "PDF regenerated successfully."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:58
+msgctxt "plugin interface"
+msgid "Partial"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:34
+msgctxt "plugin interface"
+msgid "Pending"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:38
+msgctxt "plugin interface"
+msgid "Permissions synchronized."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:292 admin/views/tab-general.php:262
+msgctxt "plugin interface"
+msgid "Phone"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:479
+msgctxt "plugin interface"
+msgid "Playfair Display"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:127 admin/views/tab-general.php:116
+msgctxt "plugin interface"
+msgid "Postal code"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:275 admin/views/tab-general.php:245
+msgctxt "plugin interface"
+msgid "Postal code *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:948 admin/views/settings-page.php:1031
+msgctxt "plugin interface"
+msgid "Premium"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: facturas-bonitas.php:100
+msgctxt "plugin interface"
+msgid "Premium cannot be activated"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: facturas-bonitas.php:5
+msgid ""
+"Premium edition of Facturas Bonitas for WooCommerce; requires the compatible Free plugin to be "
+"active."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:142
+msgctxt "plugin interface"
+msgid "Premium preview generated."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: facturas-bonitas.php:127
+msgctxt "plugin interface"
+msgid "Premium will take control when the current WordPress loading process finishes."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:443
+msgctxt "plugin interface"
+msgid "Prepare the configured images again without changing the originals."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:92
+msgctxt "plugin interface"
+msgid "Prepare this installation to use courtesy mode when its document type is connected."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:143
+msgctxt "plugin interface"
+msgid "Preview generated:"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:476
+msgctxt "plugin interface"
+msgid "Previous"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:690
+msgctxt "plugin interface"
+msgid "Primary background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:706
+msgctxt "plugin interface"
+msgid "Primary text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:183 admin/views/partials/factura-cabina.php:185
+#: includes/pdf-output/class-fb-pdf-my-account.php:65 includes/pdf-output/class-fb-pdf-print.php:152
+#: includes/pdf-output/class-fb-pdf-print.php:281
+msgctxt "plugin interface"
+msgid "Print"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-print.php:231
+msgctxt "plugin interface"
+msgid "Print courtesy receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:124 includes/pdf-output/class-fb-pdf-print.php:102
+msgctxt "plugin interface"
+msgid "Print invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:46
+#: includes/pdf-output/class-fb-pdf-my-account.php:97
+msgctxt "plugin interface"
+msgid "Print receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:111 admin/views/settings-page.php:117
+msgctxt "plugin interface"
+msgid "Pro"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:113
+msgctxt "plugin interface"
+msgid "Pro+"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:79
+msgctxt "plugin interface"
+msgid "Professional Classic"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:81
+msgctxt "plugin interface"
+msgid "Professional Compact"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:83
+msgctxt "plugin interface"
+msgid "Professional Header"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:85
+msgctxt "plugin interface"
+msgid "Professional Totals"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:87
+msgctxt "plugin interface"
+msgid "Professional template"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:146 admin/views/tab-general.php:135
+msgctxt "plugin interface"
+msgid "Profile ready"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:479 admin/views/tab-general.php:444
+msgctxt "plugin interface"
+msgid "Quick guide to choosing the right document type for each case."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:60 admin/views/tab-general.php:49
+msgctxt "plugin interface"
+msgid "R1 - Invoice error / legal adjustment"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:61 admin/views/tab-general.php:50
+msgctxt "plugin interface"
+msgid "R2 - Insolvency proceedings"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:62 admin/views/tab-general.php:51
+msgctxt "plugin interface"
+msgid "R3 - Bad debt customer"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:63 admin/views/tab-general.php:52
+msgctxt "plugin interface"
+msgid "R4 - Other cases"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:64 admin/views/tab-general.php:53
+msgctxt "plugin interface"
+msgid "R5 - Simplified invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1119
+msgctxt "plugin interface"
+msgid "Reading mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:121 admin/views/tab-facturas.php:350
+#: admin/views/tab-facturas.php:383 admin/views/tab-facturas.php:425 admin/views/tab-general.php:315
+#: admin/views/tab-general.php:348 admin/views/tab-general.php:390
+msgctxt "plugin interface"
+msgid "Recommended series"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:870 admin/views/settings-page.php:966
+#: admin/views/settings-page.php:1061
+msgctxt "plugin interface"
+msgid "Recommended: 5-20. High values may affect readability."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:123 admin/views/partials/factura-cabina.php:125
+msgctxt "plugin interface"
+msgid "Regenerate PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:121 admin/views/settings-page.php:441
+msgctxt "plugin interface"
+msgid "Regenerate images"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:331
+msgctxt "plugin interface"
+msgid "Regenerate invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:402 admin/views/pdfs-page.php:405
+msgctxt "plugin interface"
+msgid "Regenerate selected"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:120 admin/views/partials/factura-cabina.php:123
+msgctxt "plugin interface"
+msgid "Regenerating..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:156
+msgctxt "plugin interface"
+msgid "Regeneration complete. Check the status of each image."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:213
+msgctxt "plugin interface"
+msgid "Regeneration is already in progress."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:880
+msgctxt "plugin interface"
+msgid "Reload the active design before saving again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:853 admin/views/settings-page.php:935
+#: admin/views/settings-page.php:1043 admin/views/settings-page.php:1114
+msgctxt "plugin interface"
+msgid "Remove image"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:398
+msgctxt "plugin interface"
+msgid "Remove logo"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:165
+msgctxt "plugin interface"
+msgid "Required details"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:325 admin/views/tab-general.php:290
+msgctxt "plugin interface"
+msgid "Required fields still missing:"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:175
+msgctxt "plugin interface"
+msgid "Required plan"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:174
+msgctxt "plugin interface"
+msgid "Required plan: %1$s"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:46
+msgctxt "plugin interface"
+msgid "Resend invoice PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:326
+msgctxt "plugin interface"
+msgid "Resend invoice by email"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:376
+msgctxt "plugin interface"
+msgid "Restore"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:425
+msgctxt "plugin interface"
+msgid "Right"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:482
+msgctxt "plugin interface"
+msgid "Roboto"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1255
+msgctxt "plugin interface"
+msgid "SELECTED"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1123
+msgctxt "plugin interface"
+msgid "Safe mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:637
+msgctxt "plugin interface"
+msgid "Salmon"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:192 admin/views/tab-facturas.php:303
+#: admin/views/tab-facturas.php:471 admin/views/tab-general.php:273 admin/views/tab-general.php:436
+msgctxt "plugin interface"
+msgid "Save changes"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1188
+msgctxt "plugin interface"
+msgid "Save design"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1183
+msgctxt "plugin interface"
+msgid "Save draft"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:141
+msgctxt "plugin interface"
+msgid "Saving design..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:146
+msgctxt "plugin interface"
+msgid "Saving draft..."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:698
+msgctxt "plugin interface"
+msgid "Secondary background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-privacy.php:30
+#, python-format
+msgctxt "plugin interface"
+msgid ""
+"See the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">DACAR Digital privacy "
+"policy</a> and adapt this text to your business obligations and retention periods."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:105
+msgctxt "plugin interface"
+msgid "Select a valid image or prepare it again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:878
+msgctxt "plugin interface"
+msgid "Select a valid sample document and try again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:104
+msgctxt "plugin interface"
+msgid "Select an image from the media library."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:139
+msgctxt "plugin interface"
+msgid "Select at least one PDF to download as a ZIP."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:154
+msgctxt "plugin interface"
+msgid "Select corporate background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:852 admin/views/settings-page.php:934
+#: admin/views/settings-page.php:1042 admin/views/settings-page.php:1113
+msgctxt "plugin interface"
+msgid "Select image"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:396
+msgctxt "plugin interface"
+msgid "Select invoices in the table to prepare back-office document actions."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:150 admin/views/settings-page.php:394
+msgctxt "plugin interface"
+msgid "Select logo"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:152
+msgctxt "plugin interface"
+msgid "Select watermark"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:193 admin/views/partials/factura-cabina.php:195
+msgctxt "plugin interface"
+msgid "Send by email"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:134 admin/views/tab-facturas.php:355
+#: admin/views/tab-facturas.php:388 admin/views/tab-facturas.php:430 admin/views/tab-general.php:320
+#: admin/views/tab-general.php:353 admin/views/tab-general.php:395
+msgctxt "plugin interface"
+msgid "Series"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:177
+msgctxt "plugin interface"
+msgid "Series %1$s with %2$d numeric digits."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-general.php:156
+msgctxt "plugin interface"
+msgid "Set the issuer's tax identity and contact details that will appear on your documents here."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:606
+msgctxt "plugin interface"
+msgid "Set the main colors of your invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2859
+msgctxt "plugin interface"
+msgid "Settings saved and synchronized with Cerebro."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2879
+msgctxt "plugin interface"
+msgid "Settings saved locally and awaiting synchronization with Cerebro."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:170
+msgctxt "plugin interface"
+msgid "Settings synchronized."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2871
+msgctxt "plugin interface"
+msgid "Settings were saved locally, but synchronization needs review."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:147 admin/views/tab-general.php:136
+msgctxt "plugin interface"
+msgid "Setup pending"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:311 admin/views/tab-general.php:281
+msgctxt "plugin interface"
+msgid "Setup status"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:458
+msgctxt "plugin interface"
+msgid "Showing %1$d-%2$d of %3$d invoices"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:178 admin/views/tab-facturas.php:347 admin/views/tab-facturas.php:483
+#: admin/views/tab-general.php:312 admin/views/tab-general.php:448
+msgctxt "plugin interface"
+msgid "Simplified invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:375 admin/views/tab-general.php:340
+msgctxt "plugin interface"
+msgid ""
+"Simplified invoices are the basic documents used by default when a standard invoice is not "
+"required."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:612 admin/views/settings-page.php:639
+msgctxt "plugin interface"
+msgid "Sky blue"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:363 admin/views/settings-page.php:408
+msgctxt "plugin interface"
+msgid "Small"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:665
+msgctxt "plugin interface"
+msgid "Soft (recommended)"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:480
+msgctxt "plugin interface"
+msgid "Source Sans 3"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:947 admin/views/settings-page.php:1030
+msgctxt "plugin interface"
+msgid "Standard"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:380 admin/views/tab-facturas.php:487 admin/views/tab-general.php:345
+#: admin/views/tab-general.php:452
+msgctxt "plugin interface"
+msgid "Standard invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:126 admin/views/tab-general.php:115
+msgctxt "plugin interface"
+msgid "State / province"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:271 admin/views/tab-general.php:241
+msgctxt "plugin interface"
+msgid "State / province *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:213 admin/views/pdfs-page.php:256
+#: admin/views/tab-documento-cortesia.php:48 admin/views/tab-licencia.php:60
+msgctxt "plugin interface"
+msgid "Status"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:33
+msgctxt "plugin interface"
+msgid "Status unavailable; check the connection"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:379 admin/views/settings-page.php:667
+msgctxt "plugin interface"
+msgid "Strong"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:405 admin/views/tab-general.php:370
+msgctxt "plugin interface"
+msgid "Summary standard invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:417 admin/views/tab-general.php:382
+msgctxt "plugin interface"
+msgid ""
+"Summary standard invoices currently have only a preparation switch. The request and issuing "
+"workflow will be defined separately."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:39
+msgctxt "plugin interface"
+msgid "Synchronization failed. The last valid state is kept."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:176
+msgctxt "plugin interface"
+msgid "Synchronization pending."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:107
+msgctxt "plugin interface"
+msgid "Synchronize"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:123 admin/views/tab-general.php:112
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF in Spain)"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:250 admin/views/tab-general.php:220
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF in Spain) *"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-integrations-wc.php:33 includes/class-fb-integrations-wc.php:60
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF/VAT)"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:258 admin/views/tab-general.php:228
+msgctxt "plugin interface"
+msgid "Tax address"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:240 admin/views/tab-general.php:167 admin/views/tab-general.php:210
+msgctxt "plugin interface"
+msgid "Tax identity"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:62
+msgctxt "plugin interface"
+msgid "Template"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:36
+msgctxt "plugin interface"
+msgid "Templates"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:342 admin/views/settings-page.php:832
+#: admin/views/settings-page.php:914 admin/views/settings-page.php:1010
+msgctxt "plugin interface"
+msgid "Text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1132
+msgctxt "plugin interface"
+msgid "Text color in Impact mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:263
+msgctxt "plugin interface"
+msgid ""
+"The Bonitas capabilities layer could not be loaded. Premium controls remain locked until the "
+"technical issue is resolved."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2944
+msgctxt "plugin interface"
+msgid "The Bonitas modular preview could not be loaded."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:125
+msgctxt "plugin interface"
+msgid "The Free DCFR/ series is reserved and cannot be edited."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:369
+msgctxt "plugin interface"
+msgid "The Free preview template could not be loaded."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:203
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:423
+msgctxt "plugin interface"
+msgid "The PDF output module could not be found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:159
+msgctxt "plugin interface"
+msgid "The PDF output module for creating the ZIP could not be found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:178 admin/class-fb-admin.php:886
+msgctxt "plugin interface"
+msgid "The Premium visual action could not be completed."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:277
+msgctxt "plugin interface"
+msgid ""
+"The WordPress image editor is unavailable on this server. New images cannot be optimized until GD"
+" or Imagick is enabled."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:155
+msgctxt "plugin interface"
+msgid "The ZIP file could not be created."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:163
+msgctxt "plugin interface"
+msgid "The active design could not be verified or loaded; your draft is kept."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:165
+msgctxt "plugin interface"
+msgid "The active design could not be verified. You can keep a local draft."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:879
+msgctxt "plugin interface"
+msgid "The active design has changed. Reload it before saving again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:166
+msgctxt "plugin interface"
+msgid "The active design has changed. Reload it or save this draft locally."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:159
+msgctxt "plugin interface"
+msgid "The active design no longer matches the draft baseline."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:883 admin/views/tab-licencia.php:40
+msgctxt "plugin interface"
+msgid "The connection to Facturas Bonitas is not configured."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:403
+msgctxt "plugin interface"
+msgid "The courtesy receipt could not be resent."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:92
+msgctxt "plugin interface"
+msgid "The courtesy receipt will be resent to the order billing email address. Continue?"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:881
+msgctxt "plugin interface"
+msgid "The design was saved, but its local copy has not been recovered. Reload the page."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:427
+msgctxt "plugin interface"
+msgid "The document reference could not be validated."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2470 admin/class-fb-admin.php:2478
+msgctxt "plugin interface"
+msgid "The document type could not be determined."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:107
+msgctxt "plugin interface"
+msgid "The image dimensions are too large. Choose a smaller image."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:238 admin/views/settings-page.php:251
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:101
+msgctxt "plugin interface"
+msgid "The image is awaiting preparation."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:148
+msgctxt "plugin interface"
+msgid "The image is waiting to be prepared."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:106
+msgctxt "plugin interface"
+msgid "The image or image set is too large. Choose a smaller file."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:206
+msgctxt "plugin interface"
+msgid "The image regenerator was not found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:183
+msgctxt "plugin interface"
+msgid "The invoice PDF could not be resent."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:93 admin/views/pdfs-page.php:326
+msgctxt "plugin interface"
+msgid "The invoice will be resent to the order billing email address. Continue?"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:37
+msgctxt "plugin interface"
+msgid "The license could not be activated."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:169
+msgctxt "plugin interface"
+msgid "The local draft could not be saved."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:171
+msgctxt "plugin interface"
+msgid "The local draft is awaiting synchronization."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:241 admin/views/tab-general.php:211
+msgctxt "plugin interface"
+msgid "The main details that will appear in the document header."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:114
+msgctxt "plugin interface"
+msgid "The optimized copy could not be validated. Select the image again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:113
+msgctxt "plugin interface"
+msgid "The optimized image is still too large. Choose a simpler or smaller image."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:191
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:411
+msgctxt "plugin interface"
+msgid "The order does not have a valid billing email address."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:415
+msgctxt "plugin interface"
+msgid "The order to resend the document was not found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:195
+msgctxt "plugin interface"
+msgid "The order to resend the invoice was not found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:180
+msgctxt "plugin interface"
+msgid "The plan could not be determined. Premium settings remain locked."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:122 admin/class-fb-admin.php:224
+msgctxt "plugin interface"
+msgid "The prepared images could not be regenerated."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:173
+msgctxt "plugin interface"
+msgid "The remote settings differ from the local draft."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2868
+msgctxt "plugin interface"
+msgid "The remote settings differ. Your local draft was kept without overwriting them."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:419
+msgctxt "plugin interface"
+msgid "The request to resend the document is invalid."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:199
+msgctxt "plugin interface"
+msgid "The request to resend the invoice is invalid."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2153
+msgctxt "plugin interface"
+msgid "The requested invoice was not found."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:100
+msgctxt "plugin interface"
+msgid "The selected image could not be prepared."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:110
+msgctxt "plugin interface"
+msgid "The selected image could not be read. Choose it again from the library."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:115
+msgctxt "plugin interface"
+msgid "The selected image could not be validated."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:58
+msgctxt "plugin interface"
+msgid "The selected template is kept as a draft until you save the design in Bonitas."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2851 includes/class-fb-settings.php:1344
+msgctxt "plugin interface"
+msgid "The series is invalid. Use one or two alphanumeric segments of up to 7 characters."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:111
+msgctxt "plugin interface"
+msgid "The server cannot prepare images right now. Try again or contact your hosting provider."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:174
+msgctxt "plugin interface"
+msgid "The settings could not be validated for synchronization."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:147
+msgctxt "plugin interface"
+msgid "The template could not be kept as a draft."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:715
+msgctxt "plugin interface"
+msgid "Text color adjusts automatically to the background."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:684
+msgctxt "plugin interface"
+msgid "The text is fixed to keep it readable."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:882
+msgctxt "plugin interface"
+msgid "The visual connection is temporarily unavailable. Try again."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:877 includes/class-fb-settings.php:1329
+msgctxt "plugin interface"
+msgid "The watermark and corporate background cannot be enabled together."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:161
+msgctxt "plugin interface"
+msgid "There is no active design yet."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:211 admin/views/tab-general.php:181
+msgctxt "plugin interface"
+msgid ""
+"These details identify the issuer on documents and PDFs. Complete them before checking the design"
+" or issuing real documents."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:259 admin/views/tab-general.php:229
+msgctxt "plugin interface"
+msgid "This address appears in the issuer's legal header. Complete it before issuing real documents."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:108
+msgctxt "plugin interface"
+msgid "This format is not allowed. Use a JPEG, PNG or WebP image."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:109
+msgctxt "plugin interface"
+msgid "This image cannot be read. Choose another JPEG, PNG or WebP file."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:112
+msgctxt "plugin interface"
+msgid "This image could not be optimized. Try again or choose another."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:348 admin/views/tab-general.php:313
+msgctxt "plugin interface"
+msgid ""
+"This is the basic document type and is enabled by default. WooCommerce uses it unless a standard "
+"invoice is explicitly requested."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:467 admin/views/tab-general.php:432
+msgctxt "plugin interface"
+msgid ""
+"This screen prepares numbering and the correction type for the currently available manual "
+"workflow."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2865
+msgctxt "plugin interface"
+msgid ""
+"This series is already used on another website. Choose another to continue. Your local draft was "
+"kept, but settings were not synchronized."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:304 admin/views/tab-general.php:274
+msgctxt "plugin interface"
+msgid ""
+"Tip: complete the issuer's required details first so design checks use complete document "
+"information."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:492 admin/views/tab-general.php:457
+msgctxt "plugin interface"
+msgid "To correct an issued invoice when fixing an error, adjusting amounts or reflecting a later change."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:394
+msgctxt "plugin interface"
+msgid "Tools"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/class-fb-templates.php:101
+msgctxt "plugin interface"
+msgid "Totals and footer"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1181
+msgctxt "plugin interface"
+msgid "Update preview"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1230
+msgctxt "plugin interface"
+msgid "Update the preview to see the selected design."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:144
+msgctxt "plugin interface"
+msgid "Update the preview to see this sample document."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:126
+msgctxt "plugin interface"
+msgid "Use A-Z and 0-9. You can add an optional second segment; the final slash is added automatically."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-documento-cortesia.php:60
+msgctxt "plugin interface"
+msgid "Use a courtesy receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:426 admin/views/tab-general.php:391
+msgctxt "plugin interface"
+msgid "Use a short, distinct series for corrective invoices. Recommended example: FR/000001/2026."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:384 admin/views/tab-general.php:349
+msgctxt "plugin interface"
+msgid ""
+"Use a short, distinct series. Letters only; the final slash is added automatically. Recommended "
+"example: FN/000001/2026."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:351 admin/views/tab-general.php:316
+msgctxt "plugin interface"
+msgid ""
+"Use a short, distinct series. Letters only; the final slash is added automatically. Recommended "
+"example: FS/000001/2026."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:155
+msgctxt "plugin interface"
+msgid "Use background"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:153
+msgctxt "plugin interface"
+msgid "Use image"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:151
+msgctxt "plugin interface"
+msgid "Use logo"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:172
+msgctxt "plugin interface"
+msgid "Use one or two alphanumeric segments of up to 7 characters."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:477
+msgctxt "plugin interface"
+msgid ""
+"Use the JavaScript editor to save a Premium design. Neither the active design nor the draft has "
+"been changed."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2176
+msgctxt "plugin interface"
+msgid "Version restored successfully."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:338
+msgctxt "plugin interface"
+msgid "Versions"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-print.php:153 includes/pdf-output/class-fb-pdf-print.php:282
+msgctxt "plugin interface"
+msgid "View PDF"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:318
+msgctxt "plugin interface"
+msgid "View document"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:54
+#: includes/pdf-output/class-fb-pdf-my-account.php:113
+msgctxt "plugin interface"
+msgid "View invoice"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-my-account.php:37
+#: includes/pdf-output/class-fb-pdf-my-account.php:88
+msgctxt "plugin interface"
+msgid "View receipt"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:714
+msgctxt "plugin interface"
+msgid ""
+"Warning: your chosen color may affect document readability. Always check the preview before "
+"saving."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:765
+msgctxt "plugin interface"
+msgid "Watermark"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:944
+msgctxt "plugin interface"
+msgid "Watermark mode"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:797 admin/views/settings-page.php:842
+#: admin/views/settings-page.php:924 admin/views/settings-page.php:1020
+msgctxt "plugin interface"
+msgid "Watermark text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-licencia.php:69
+msgctxt "plugin interface"
+msgid "Website"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/tab-facturas.php:478 admin/views/tab-general.php:443
+msgctxt "plugin interface"
+msgid "When to use each invoice type"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:611 admin/views/settings-page.php:636
+msgctxt "plugin interface"
+msgid "White"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/settings-page.php:1136
+msgctxt "plugin interface"
+msgid "White text"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: facturas-bonitas.php:334
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Facturas Bonitas remains loaded in its limited local mode."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2156
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Regenerating order-linked PDF documents is unavailable in limited mode."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2448
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Searching for order-linked PDF documents is unavailable in limited mode."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2832
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. You can still use Facturas Bonitas in WordPress."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/partials/factura-cabina.php:102
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. You can still use manual WordPress documents."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2040
+msgctxt "plugin interface"
+msgid "You do not have permission to access this section."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:212
+msgctxt "plugin interface"
+msgid "You do not have permission to download PDFs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:475
+msgctxt "plugin interface"
+msgid "You do not have permission to edit this design."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2258
+msgctxt "plugin interface"
+msgid "You do not have permission to export logs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1076
+msgctxt "plugin interface"
+msgid "You do not have permission to manage the license."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:198
+msgctxt "plugin interface"
+msgid "You do not have permission to regenerate images."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1414 admin/class-fb-admin.php:2207
+msgctxt "plugin interface"
+msgid "You do not have permission to regenerate invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2333
+msgctxt "plugin interface"
+msgid "You do not have permission to restore versions."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2837
+msgctxt "plugin interface"
+msgid "You do not have permission to save these settings."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2080
+msgctxt "plugin interface"
+msgid "You do not have permission to search for invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2216
+msgctxt "plugin interface"
+msgid "Your plan does not allow batch regeneration."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:224
+msgctxt "plugin interface"
+msgid "Your plan does not allow downloading PDFs as a ZIP."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2267
+msgctxt "plugin interface"
+msgid "Your plan does not allow exporting logs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:395
+msgctxt "plugin interface"
+msgid "Your plan does not allow manually resending PDF documents."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:175
+msgctxt "plugin interface"
+msgid "Your plan does not allow manually resending invoice PDFs."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:1428
+msgctxt "plugin interface"
+msgid "Your plan does not allow regenerating invoices."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/class-fb-admin.php:2342
+msgctxt "plugin interface"
+msgid "Your plan does not allow restoring versions."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:181
+msgctxt "plugin interface"
+msgid "ZIP and manifest"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:165
+msgctxt "plugin interface"
+msgid "ZIP created: %1$d PDFs included, %2$d skipped."
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:420 admin/views/pdfs-page.php:423
+msgctxt "plugin interface"
+msgid "ZIP for filtered results"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: admin/views/pdfs-page.php:411 admin/views/pdfs-page.php:414
+msgctxt "plugin interface"
+msgid "ZIP for selected items"
+msgstr ""
+
+#. UI only. Do not add uncontextualized document strings.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:151
+msgctxt "plugin interface"
+msgid "ZipArchive is unavailable on this server, so ZIP files cannot be created."
+msgstr ""
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:826 admin/views/settings-page.php:908
+#: admin/views/settings-page.php:1004
+msgctxt "plugin interface"
+msgid "Enable watermark"
+msgstr ""
+
+
+
+#: admin/class-fb-admin.php
+msgctxt "plugin interface"
+msgid "Update the preview to see the saved changes."
+msgstr ""
+
+#: includes/class-fb-orchestrator.php
+#, php-format
+msgctxt "plugin interface"
+msgid "This document supports a maximum of %1$d items. The order has %2$d; no PDF has been generated."
+msgstr ""
+
+#. Advisory below the Bonitas preview; not part of the invoice.
+#: admin/views/settings-page.php:1226
+msgctxt "plugin interface"
+msgid "Invoices must be legible. Check that colours, images and watermarks allow all information to be read clearly. Consult your tax adviser about the requirements applicable in your country."
+msgstr ""
+
+
+#: admin/views/settings-page.php:1227
+msgctxt "plugin interface"
+msgid "Check that the issuer and recipient details are fully visible. Use abbreviations if necessary to fit the available space."
+msgstr ""
+
+#: admin/views/settings-page.php
+msgctxt "plugin interface"
+msgid "Single weight"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Add-on permission"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Address line 2"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "An authorized operator connection is required."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Available"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Check again"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Check this operation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Configuration"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Configuration, fiscal records and document custody are managed separately."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Confirm the selected operation before continuing."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Country code"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Current status could not be checked. No operation or empty pending list is assumed."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Environment"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Fiscal configuration"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Fiscal profile revision"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "I confirm the selected operation for this installation."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Installation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Issued"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Last checked"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Legal name"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Oldest pending record"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Operation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Operation confirmed."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Producer tax ID"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Region"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Rejected"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Remission"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Resume configuration"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Retry checks the same intention; it does not create a new one."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Revision"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Saving or validating does not activate VERIFACTU. Activation requires separately verified prerequisites."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Software producer"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Submit operation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Suspend new issuance"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System identifier"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System name"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System version"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Tax ID"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The operation was rejected. Reload the current configuration before trying again."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The result is not confirmed. Keep this intention and check its result before starting another operation."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unavailable for new operations"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unconfirmed operation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unknown result"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Validate"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "You are not authorized to perform this operation."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "All records"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Accepted with errors"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Accepted"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The selected document could not be checked."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Document custody and remote acceptance are separate. This view does not verify PDF availability."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Reconciliation"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Stored document data"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Correct optional issuer contact details. The original document and fiscal record are preserved."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Optional contact field"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "New value"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "I confirm this contact correction for the selected document and revision."
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Create document revision"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Draft"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Validated"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Active"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "New issuance suspended"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF pending"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Custodied; availability not checked"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Not checked"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Verified at the indicated time"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF missing"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF integrity error"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Not required"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Resolved"
+msgstr ""
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Needs attention"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "A new cloud PDF uses one render when completed. Downloads and recovery of the same operation use no additional renders. The saved document design is preserved."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Billing and cloud renders"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Free visual access connected"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "See connection status"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Free renders available — this store"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Bonus renders available — shared account"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Free renders reserved — this store"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Monthly renewal"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Next bonus lot expires (not all credits)"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Observed balance; reservations are excluded. The service checks availability for each operation."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "No renders available in this observation. Wait for the monthly renewal or use a valid bonus balance. Previews do not use renders."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Current render balance unavailable. This does not mean that your balance is zero."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Previews are free and subject to temporary service limits. Billing and VERIFACTU have separate permissions."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "New cloud PDFs are currently unavailable; check the connection status. This is separate from your balance."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Before connecting to the cloud"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Registration is free and requires no purchase or payment details. Local Free features remain available without an account."
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Local invoice · Minimal Free"
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Bonitas cloud · optional service"
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "These four layouts and the corporate background are generated by our cloud service. Connect a free account to use them; no Billing purchase is required."
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Samples of the cloud service; they are not local Dompdf templates."
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Cloud font catalog"
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Your cloud design is preserved. Reconnect to use it; these controls apply only to the local template."
+msgstr ""
+
+#. FB-COM-AJUSTES-P01.
+msgctxt "plugin interface"
+msgid "Local settings were not saved because the previous cloud design could not be preserved. Please try again."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Welcome to Facturas Bonitas"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Start with your local invoice, or connect a free account to use Bonitas cloud. Choose the option that suits your store."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Generate your local invoices with Minimal Free, without an account or cloud render allowance."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Configure my invoice"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "View templates"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Four official templates, fonts, colors, logos and a corporate background, generated by our external PDF service."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connect a free account and get 10 final renders per month for this store, without a purchase or payment details."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "The free allowance renews on the first day of each calendar month (UTC). Unused free renders do not carry over."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connect Bonitas for free"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connecting is optional. Opening this page does not register your store or send orders or customer data. Review the consent in the connection screen."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "How cloud renders are counted"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Previews do not use final renders; technical limits apply."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Downloading a PDF that has already been generated does not use another render."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Each new final generation uses one render. Optional render packs provide additional capacity."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Independent add-ons"
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Billing is a separate paid invoicing add-on. A free Bonitas cloud account does not activate Billing."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "VERIFACTU is being prepared as a separate add-on for Spain. It is not available through this page."
+msgstr ""
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Welcome"
+msgstr ""
+
+#. FB-COM-AJUSTES-P03.
+msgctxt "plugin interface"
+msgid "Only final renders count when completing the invoice for delivery to the end user or customer."
+msgstr ""
+
+#: admin/views/tab-bienvenida.php:31
+msgctxt "plugin interface"
+msgid "Bonitas cloud connected"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Document number or order ID"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Load document"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Document actions"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Enter a document number or order ID."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Several documents match this number. Enter the order ID."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "This order has an invoice and a courtesy receipt. Choose the document to open."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "This order has no issued document of the requested type."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "The document was found. Its stored PDF is currently unavailable."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Current series"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Choose how Facturas Bonitas generates PDFs for your WooCommerce orders."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Configure numbering for the document types available to this store."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Configure courtesy receipts for this store"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "The store country determines the documents available for new orders."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "The local series is reserved to protect your numbering."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Minimal uses the numbering assigned to the document."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "This store uses DACAR Digital for numbering, including for new Minimal PDFs. Minimal PDFs do not use renders."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "This store uses DACAR Digital for numbering. Restore the connection before issuing new documents. You can still download PDFs already stored on this site."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "This store uses DACAR Digital for numbering. Restore the connection before retrying this document."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Bonitas cloud renders"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Your render balance is zero. You can choose Minimal in Invoices, wait for the monthly renewal or buy a render pack through your DACAR Digital account. Previews and downloads of existing PDFs do not use renders."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Manage render packs in your DACAR Digital account"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Service connected"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Connection temporarily unavailable. New cloud PDFs are paused."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Payment pending for the previous licence."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Minimal can create PDFs without a DACAR Digital account when numbering is local."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Activating a previous licence sends its code, your store domain and technical identifiers. Once connected, optional cloud actions send the design assets and document data they require."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "When the store uses Facturas Bonitas in local mode without a connection, WooCommerce order data is processed within this WordPress installation to generate PDFs."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "If you authorise the optional Bonitas cloud connection, DACAR Digital uses your account, store URL and technical installation identifiers to connect the store. Cloud design and PDF services use the relevant visual settings, uploaded assets, and the issuer, order and recipient data needed for the action you request or configure. Where numbering has been transferred to DACAR Digital, new Minimal PDFs also require the service to assign a number."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "PDFs and their references are kept with the order. The plugin retains local documents, settings, numbering and connection data when you uninstall it, so they are available if you reinstall. Use the disconnection action to remove the local credentials after the service confirms it. You can still download PDFs already stored on this site."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "After connecting, the cloud service processes the design assets and document data needed for the features you use. You can review the terms and privacy policy in your DACAR Digital account."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Review Bonitas connection"
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "We want to help you invoice correctly."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Complete your business details to avoid errors and have everything you need to issue documents and full invoices when needed."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Fields marked with * are required to finish setting up Facturas Bonitas."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Complete your business details in General before issuing invoices or courtesy documents."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Changes not saved. Complete the required fields listed below."
+msgstr ""
+
+msgctxt "plugin interface"
+msgid "Document not issued. Complete the business details in Facturas Bonitas > General and review this order."
 msgstr ""

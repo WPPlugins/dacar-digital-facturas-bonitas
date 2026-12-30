@@ -22,23 +22,17 @@ final class FB_Privacy
             return;
         }
 
-        $content = '<p>' . esc_html__('Facturas Bonitas uses WooCommerce order data locally to generate simplified invoices and courtesy receipts in PDF format. This Free plugin does not transmit that data to DACAR Digital.',
-            'dacar-digital-facturas-bonitas'
-        ) . '</p>';
-        $content .= '<p>' . esc_html__('PDFs and their references are stored locally and linked to the order so they can be viewed, downloaded, printed and sent as attachments when applicable.',
-            'dacar-digital-facturas-bonitas'
-        ) . '</p>';
-        $content .= '<p>' . esc_html__('Customer data belongs to the WooCommerce order and is subject to the privacy tools and retention periods configured in WooCommerce. Uninstalling preserves documents, numbering, references and settings to prevent accidental loss of document information.',
-            'dacar-digital-facturas-bonitas'
-        ) . '</p>';
+        $content = '<p>' . esc_html_x('When the store uses Facturas Bonitas in local mode without a connection, WooCommerce order data is processed within this WordPress installation to generate PDFs.', 'plugin interface', 'dacar-digital-facturas-bonitas') . '</p>';
+        $content .= '<p>' . esc_html_x('If you authorise the optional Bonitas cloud connection, DACAR Digital uses your account, store URL and technical installation identifiers to connect the store. Cloud design and PDF services use the relevant visual settings, uploaded assets, and the issuer, order and recipient data needed for the action you request or configure. Where numbering has been transferred to DACAR Digital, new Minimal PDFs also require the service to assign a number.', 'plugin interface', 'dacar-digital-facturas-bonitas') . '</p>';
+        $content .= '<p>' . esc_html_x('PDFs and their references are kept with the order. The plugin retains local documents, settings, numbering and connection data when you uninstall it, so they are available if you reinstall. Use the disconnection action to remove the local credentials after the service confirms it. You can still download PDFs already stored on this site.', 'plugin interface', 'dacar-digital-facturas-bonitas') . '</p>';
         $content .= '<p>' . sprintf(
-            /* translators: %s: WooCommerce privacy settings URL. */
-            wp_kses_post(__('Review the <a href="%s">WooCommerce privacy settings</a> and adapt this text to your store\'s obligations and retention periods.', 'dacar-digital-facturas-bonitas')),
-            esc_url(admin_url('admin.php?page=wc-settings&tab=account'))
+            /* translators: %s: DACAR Digital privacy policy URL. */
+            wp_kses_post(_x('See the <a href="%s" target="_blank" rel="noopener noreferrer">DACAR Digital privacy policy</a> and adapt this text to your business obligations and retention periods.', 'plugin interface', 'dacar-digital-facturas-bonitas')),
+            esc_url('https://dacardigital.com/politica-privacidad/')
         ) . '</p>';
 
         wp_add_privacy_policy_content(
-            __('Facturas Bonitas', 'dacar-digital-facturas-bonitas'),
+            _x('Facturas Bonitas', 'plugin interface', 'dacar-digital-facturas-bonitas'),
             wp_kses_post($content)
         );
     }

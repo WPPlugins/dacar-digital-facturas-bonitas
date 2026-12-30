@@ -37,6 +37,7 @@ class FB_Woo_Order_Context {
         $context['customer_user_id'] = self::absint_value(self::call($order, 'get_user_id', 0));
         $context['billing_email'] = self::email(self::call($order, 'get_billing_email', ''));
         $context['buyer'] = self::build_buyer_context($order);
+        $context['document_request'] = self::build_document_request_context($order);
         $context['generation_block'] = self::build_generation_block_context($order);
         $context['output'] = self::build_output_context($order);
         $context['external_invoicer'] = self::build_external_invoicer_context();
@@ -99,6 +100,13 @@ class FB_Woo_Order_Context {
                 'vat' => '',
                 'has_fiscal_data' => false,
             ],
+            'document_request' => [
+                'request_standard_invoice' => false,
+                'forced_numbering_line' => '',
+                'rectification_type' => '',
+                'rectification_mode' => '',
+                'normal_substitution_from_simplified' => false,
+            ],
             'generation_block' => [
                 'blocked' => false,
                 'code' => '',
@@ -145,6 +153,21 @@ class FB_Woo_Order_Context {
             'tax_id' => $tax_id,
             'vat' => $vat,
             'has_fiscal_data' => ($tax_id !== '' || $vat !== ''),
+        ];
+    }
+
+    /**
+     * @param object $order
+     * @return array<string,mixed>
+     */
+    private static function build_document_request_context($order): array
+    {
+        return [
+            'request_standard_invoice' => self::has_standard_invoice_request($order),
+            'forced_numbering_line' => self::normalize_numbering_line(self::get_meta($order, '_dacar_fb_numbering_line')),
+            'rectification_type' => self::normalize_rectification_type(self::get_meta($order, '_dacar_fb_rectification_type')),
+            'rectification_mode' => self::normalize_rectification_mode(self::get_meta($order, '_dacar_fb_rectification_mode')),
+            'normal_substitution_from_simplified' => self::bool_value(self::get_meta($order, '_dacar_fb_normal_substitution_from_simplified')),
         ];
     }
 
@@ -229,6 +252,25 @@ class FB_Woo_Order_Context {
     /**
      * @param object $order
      */
+    private static function has_standard_invoice_request($order): bool
+    {
+        foreach ([
+            '_dacar_fb_request_standard_invoice',
+            '_dacar_fb_wants_invoice',
+            '_dacar_fb_invoice_requested',
+            '_dacar_fb_request_invoice',
+        ] as $key) {
+            if (self::bool_value(self::get_meta($order, $key))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param object $order
+     */
     private static function get_meta($order, string $key)
     {
         if (!self::is_order_compatible($order) || $key === '' || !method_exists($order, 'get_meta')) {
@@ -240,6 +282,37 @@ class FB_Woo_Order_Context {
         }
 
         return $order->get_meta($key, true);
+    }
+
+    private static function normalize_numbering_line($value): string
+    {
+        $value = self::key($value);
+        return in_array($value, ['simplificada', 'normal', 'rectificativa'], true) ? $value : '';
+    }
+
+    private static function normalize_rectification_type($value): string
+    {
+        $value = self::text($value);
+        return in_array($value, ['R1', 'R2', 'R3', 'R4', 'R5'], true) ? $value : '';
+    }
+
+    private static function normalize_rectification_mode($value): string
+    {
+        $value = self::text($value);
+        return in_array($value, ['S', 'I'], true) ? $value : '';
+    }
+
+    private static function bool_value($value): bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+        if (is_numeric($value)) {
+            return ((int) $value) === 1;
+        }
+
+        $value = strtolower(trim((string) $value));
+        return in_array($value, ['1', 'yes', 'true', 'on', 'si', 'sí'], true);
     }
 
     private static function is_order_compatible($order): bool

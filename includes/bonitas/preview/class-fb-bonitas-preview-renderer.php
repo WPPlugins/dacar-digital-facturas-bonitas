@@ -8,94 +8,44 @@ if (!defined('ABSPATH')) {
 
 class FB_Bonitas_Preview_Renderer
 {
+    private const TEMPLATE = 'minimal-free-v3';
     private const FOOTER_TEXT = 'Factura creada con Facturas Bonitas by Dacar Digital';
-    private const PREVIEW_STYLESHEET = 'assets/css/bonitas-preview.css';
 
-    public static function render(array $settings = [], string $family_id = 'vat_gst'): string
+    public static function render(array $settings = []): string
     {
-        $context = FB_Bonitas_Preview_Context::build($settings, $family_id);
-        if ($context === []) return self::render_i18n_failure('unknown_document_family');
-        $registered = FB_Document_Family_Registry::get($family_id);
-        if (empty($registered['ok'])) return self::render_i18n_failure((string) $registered['error_code']);
-        $descriptor = $registered['descriptor'];
-        $template = $descriptor['template_slug'];
-        $template_path = FB_Templates::resolve_exact_template_path($template);
-
-        if ($template_path === '' || !self::register_preview_stylesheet()) {
-            return self::render_missing_template();
-        }
-
+        $birth_locale = FB_Local_Document_I18n::site_locale();
+        $context = FB_Bonitas_Preview_Context::build($settings);
         $payload = self::build_preview_payload($context);
-        $payload['_fb_store_country'] = (string) (FB_Store_Territory::resolve()['country'] ?? '');
-        $preview_document_type = self::preview_document_type($context);
-        if (class_exists(FB_Payload::class)) {
-            $payload = FB_Payload::normalize_document_payload($payload, [
-                'source' => 'admin_preview',
-                'document_type' => $preview_document_type,
-                'operation_description' => __('Venta de bienes o servicios', 'dacar-digital-facturas-bonitas'),
-            ]);
+        $type = self::preview_document_type($context);
+        $payload['currency'] = function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : 'EUR';
+        $payload['totals']['shipping_tax'] = 0;
+        $payload['totals']['discount_tax'] = 0;
+        $payload['seller']['country'] = FB_Store_Territory::resolve()['country'];
+        if ($type === 'simplified_invoice') {
+            foreach ($payload['items'] as &$item) { $item['unit_price'] = 10; $item['total'] = 10; $item['pricing_basis'] = 'tax_included'; }
+            unset($item);
         }
+        $decision = ['document_type' => $type];
+        $payload = FB_Payload::normalize_document_payload($payload, ['source' => 'admin_preview', 'document_type' => $type]);
+        // Use the same projection and checked template, without persisting or numbering.
+        $record = FB_Local_Document_Contract::capture($payload, $decision, $context['settings'], $birth_locale);
+        return FB_Builder::build($payload, 'preview', ['local_contract' => $record]);
+    }
 
-        $decision = [
-            'numbering_line' => $preview_document_type === 'courtesy_document'
-                ? 'free_cortesia'
-                : 'free_simplificada',
-            'document_type' => $preview_document_type,
-        ];
-        if (!class_exists(FB_Document_Runtime::class)) {
-            return self::render_i18n_failure('document_i18n_runtime_unavailable');
-        }
-        $i18n = FB_Document_Runtime::prepare_preview($decision, $payload, $family_id);
-        if (empty($i18n['ok']) || empty($i18n['snapshot']) || !is_array($i18n['snapshot'])) {
-            return self::render_i18n_failure((string) ($i18n['error_code'] ?? 'preview_i18n_failed'));
-        }
-        $payload['_fb_document_i18n_snapshot'] = $i18n['snapshot'];
-        $payload['_fb_preview_disable_template_watermark'] = $family_id === 'vat_gst';
-
-        if (!class_exists(FB_Payload_View::class)) {
-            return self::render_i18n_failure('document_i18n_view_unavailable');
-        }
-        $payload = FB_Payload_View::from_payload($payload);
-        if (empty($payload)) {
-            return self::render_i18n_failure('document_i18n_view_rejected');
-        }
-
-        $payload['_fb_template_meta'] = [
-            'template_slug' => $template,
-            'origin' => 'plantillas',
-            'render_mode' => 'local_dompdf',
-            'pagination_mode' => 'none',
-            'orientation' => 'portrait',
-            'source' => 'free_preview_template',
-        ];
-        $payload['_fb_template_slug'] = $template;
-        $payload['_fb_template_origin'] = 'plantillas';
-        $payload['_fb_render_mode'] = 'local_dompdf';
-
-        $render_context = 'preview';
-        $dacar_fb_is_bonitas_preview = true;
-
-        $physical_hash = hash_file('sha256', $template_path);
-        if (!is_string($physical_hash) || !hash_equals($descriptor['template_sha256'], $physical_hash)) {
-            return self::render_i18n_failure('document_visual_identity_unavailable');
-        }
-        ob_start();
-        include $template_path;
-        $html = (string) ob_get_clean();
-
-        return $family_id === 'sales_tax' ? $html : self::inject_preview_watermark_layer($html, $payload);
+    private static function resolve_template_path(): string
+    {
+        $path = defined('DACAR_FACTURAS_BONITAS_PATH') ? DACAR_FACTURAS_BONITAS_PATH . 'templates/plantillas/' . self::TEMPLATE . '.php' : '';
+        return is_string($path) && is_readable($path) ? $path : '';
     }
 
     private static function build_preview_payload(array $context): array
     {
-        if (($context['preview']['family_id'] ?? '') === 'sales_tax') {
-            return self::build_sales_tax_preview_payload($context);
-        }
         $branding = self::build_branding($context);
         $colors = self::build_colors($context);
         $watermark = self::build_watermark($context);
         $footer = [
             'mode' => 'default',
+            'editable' => false,
             'text' => self::FOOTER_TEXT,
         ];
 
@@ -105,27 +55,27 @@ class FB_Bonitas_Preview_Renderer
         $document_number = $is_courtesy ? 'DCFR/000001/2026' : 'FSFR/000001/2026';
         $document_label = $is_courtesy
             ? __('Documento de cortesía', 'dacar-digital-facturas-bonitas')
-            : ($document_type === 'generic_invoice' ? __('Invoice', 'dacar-digital-facturas-bonitas') : __('Factura simplificada', 'dacar-digital-facturas-bonitas'));
+            : __('Factura simplificada', 'dacar-digital-facturas-bonitas');
 
         return [
             'currency' => 'EUR',
             'seller' => [
-                'name' => 'Comercio de demostración',
+                'name' => 'Placebo',
                 'vat' => 'B00000000',
-                'address' => 'Calle de Muestra 1',
+                'address' => 'Calle Placebo 1',
                 'postcode' => '28000',
                 'city' => 'Madrid',
                 'country' => 'ES',
-                'email' => 'emisor@example.test',
+                'email' => 'placebo@example.test',
             ],
             'buyer' => [
-                'name' => 'Cliente de demostración',
+                'name' => 'Cliente Factura Normal Real',
                 'tax_id' => 'B12345678',
-                'address' => 'Avenida de Muestra 40',
+                'address' => 'Calle Factura Normal 40',
                 'postcode' => '28006',
                 'city' => 'Madrid',
                 'country' => 'ES',
-                'email' => 'cliente@example.test',
+                'email' => 'normal.final@example.test',
             ],
             'date' => $issue_date,
             'number' => $document_number,
@@ -157,6 +107,7 @@ class FB_Bonitas_Preview_Renderer
                 'branding' => $branding,
                 'footer' => $footer,
                 'watermark' => $watermark,
+                'corporate_bg' => self::disabled_corporate_background(),
             ],
             'items' => [
                 [
@@ -215,43 +166,6 @@ class FB_Bonitas_Preview_Renderer
         ];
     }
 
-    private static function build_sales_tax_preview_payload(array $context): array
-    {
-        $names = [
-            str_repeat('i', 80), str_repeat('W', 80),
-            'Handcrafted laboratory product with an exceptionally long primary description',
-            str_repeat('á', 80), 'Professional service with a personalised configuration and accessories',
-            'International premium article with reinforced packaging and instructions',
-            'Reference 1234567890 1234567890 1234567890 1234567890 1234567890',
-            str_repeat('m', 80), str_repeat('i', 60), 'Short control product',
-        ];
-        $items = [];
-        foreach ($names as $name) {
-            $items[] = ['name' => $name, 'description' => $name, 'qty' => 1, 'unit_price' => 19, 'total' => 19, 'subtotal' => 20];
-        }
-        return [
-            'currency' => 'USD',
-            'date' => '2026-10-05T12:00:00Z',
-            'number' => 'DCFR/000001/2026',
-            'document' => [
-                'document_type' => 'courtesy_document', 'type' => 'courtesy_document',
-                'numbering_line' => 'free_cortesia', 'document_scope' => 'non_fiscal',
-                'full_number' => 'DCFR/000001/2026', 'issue_date' => '2026-10-05T12:00:00Z',
-            ],
-            'seller' => ['name' => 'Demonstration Store', 'address' => '100 Market Street', 'city' => 'San Francisco', 'state' => 'CA', 'postcode' => '94103', 'country' => 'US', 'email' => 'seller@example.test'],
-            'buyer' => ['name' => 'Demonstration Customer', 'address' => '200 Main Street', 'city' => 'Austin', 'state' => 'TX', 'postcode' => '78701', 'country' => 'US', 'email' => 'buyer@example.test'],
-            'items' => $items,
-            'tax_breakdown' => [
-                ['label' => 'State rate fixture', 'rate' => 6.25, 'base' => 200, 'amount' => 12.50],
-                ['label' => 'Local rate fixture', 'rate' => 2, 'base' => 200, 'amount' => 4],
-            ],
-            'totals' => ['subtotal' => 200, 'discount' => 10, 'shipping' => 10, 'tax' => 16.50, 'total' => 216.50],
-            'branding' => self::build_branding($context),
-            'colors' => self::build_colors($context),
-            'watermark' => self::build_watermark($context),
-        ];
-    }
-
     private static function preview_document_type(array $context): string
     {
         $preview = isset($context['preview']) && is_array($context['preview'])
@@ -259,7 +173,7 @@ class FB_Bonitas_Preview_Renderer
             : [];
         $type = self::string_value($preview, 'document_type', 'simplified_invoice');
 
-        return in_array($type, ['generic_invoice', 'courtesy_document'], true) ? $type : 'simplified_invoice';
+        return in_array($type, ['courtesy_document', 'generic_invoice'], true) ? $type : 'simplified_invoice';
     }
 
     private static function build_branding(array $context): array
@@ -282,6 +196,13 @@ class FB_Bonitas_Preview_Renderer
             'logo_mode' => 'text',
             'text' => $text,
             'align' => $align,
+            'logo' => [
+                'id' => 0,
+                'url' => '',
+                'url_pdf' => '',
+                'has_url' => false,
+                'prepared' => false,
+            ],
             'logo_text_size' => 'm',
         ];
     }
@@ -293,15 +214,14 @@ class FB_Bonitas_Preview_Renderer
             ? $features['colors']
             : (isset($context['colors']) && is_array($context['colors']) ? $context['colors'] : []);
 
-        $background_preset = class_exists(FB_Settings::class)
-            ? FB_Settings::normalize_background_preset($colors['background_preset'] ?? '')
-            : 'paper_white';
-        $text = class_exists(FB_Settings::class)
-            ? FB_Settings::COLOR_TEXT_CARBON
-            : '#222222';
+        $bg = self::hex($colors['background'] ?? ($colors['bg_main'] ?? '#FFFFFF'), '#FFFFFF');
+        $text = self::hex($colors['text'] ?? ($colors['text_main'] ?? '#000000'), '#000000');
 
         return [
-            'background_preset' => $background_preset,
+            'mode' => 'palette_free',
+            'bg_main' => $bg,
+            'bg_main_raw' => $bg,
+            'bg_secondary' => self::hex($colors['secondary_background'] ?? ($colors['bg_secondary'] ?? $bg), $bg),
             'text_main' => $text,
         ];
     }
@@ -315,7 +235,7 @@ class FB_Bonitas_Preview_Renderer
 
         return [
             'mode' => 'fixed',
-            'font_family' => self::string_value($typography, 'font_family', 'dejavu_sans'),
+            'font_family' => self::string_value($typography, 'font_family', 'inter'),
         ];
     }
 
@@ -334,8 +254,27 @@ class FB_Bonitas_Preview_Renderer
             'type' => 'text',
             'mode' => 'standard',
             'text' => $text,
+            'opacity' => 0.08,
             'size' => 48,
             'angle' => -18,
+            'image' => [
+                'id' => 0,
+                'url' => '',
+                'has_url' => false,
+                'prepared' => false,
+            ],
+        ];
+    }
+
+    private static function disabled_corporate_background(): array
+    {
+        return [
+            'enabled' => false,
+            'type' => 'image',
+            'image' => [],
+            'opacity' => 0.10,
+            'readability_mode' => 'safe',
+            'text_color' => 'white',
         ];
     }
 
@@ -344,28 +283,30 @@ class FB_Bonitas_Preview_Renderer
         return isset($context['features']) && is_array($context['features']) ? $context['features'] : [];
     }
 
-    private static function register_preview_stylesheet(): bool
+    private static function inject_free_dompdf_preview_geometry(string $html): string
     {
-        if (!defined('DACAR_FACTURAS_BONITAS_PATH') || !defined('DACAR_FACTURAS_BONITAS_URL')) {
-            return false;
+        if (
+            stripos($html, 'data-fb-template="minimal-free-v3"') === false
+            && stripos($html, "data-fb-template='minimal-free-v3'") === false
+            && stripos($html, 'fbv3-invoice') === false
+        ) {
+            return $html;
         }
 
-        $path = DACAR_FACTURAS_BONITAS_PATH . self::PREVIEW_STYLESHEET;
-        if (!is_readable($path)) {
-            return false;
+        $css = '<style id="fb-bonitas-free-dompdf-preview-geometry">
+@media screen{
+html,body{width:210mm;min-height:297mm;margin:0;overflow:hidden;}
+body{padding:10mm 12mm 12mm 12mm;box-sizing:border-box;}
+.fbv3-invoice{width:100%;max-width:none;margin:0;}
+.fb-bonitas-preview-free-watermark{position:fixed;left:50%;top:54%;z-index:1;pointer-events:none;text-align:center;transform:translate(-50%,-50%) rotate(-18deg);max-width:none;width:max-content;color:#F2FAFE;font-size:44px;line-height:1;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+}
+</style>';
+
+        if (stripos($html, '</head>') !== false) {
+            return str_ireplace('</head>', $css . "\n</head>", $html);
         }
 
-        if (!wp_style_is('dacar-fb-bonitas-preview', 'registered')) {
-            $version = filemtime($path);
-            wp_register_style(
-                'dacar-fb-bonitas-preview',
-                DACAR_FACTURAS_BONITAS_URL . self::PREVIEW_STYLESHEET,
-                [],
-                $version !== false ? (string) $version : (defined('DACAR_FACTURAS_BONITAS_VERSION') ? DACAR_FACTURAS_BONITAS_VERSION : '')
-            );
-        }
-
-        return wp_style_is('dacar-fb-bonitas-preview', 'registered');
+        return $css . $html;
     }
 
     private static function inject_preview_watermark_layer(string $html, array $payload): string
@@ -400,15 +341,8 @@ class FB_Bonitas_Preview_Renderer
     private static function render_missing_template(): string
     {
         return '<section class="notice notice-error"><p>'
-            . esc_html__('The Free preview template could not be loaded.', 'dacar-digital-facturas-bonitas')
+            . esc_html_x('The Free preview template could not be loaded.', 'plugin interface', 'dacar-digital-facturas-bonitas')
             . '</p></section>';
-    }
-
-    private static function render_i18n_failure(string $error_code): string
-    {
-        return '<section class="notice notice-error"><p>'
-            . esc_html__('The document language for the preview could not be prepared.', 'dacar-digital-facturas-bonitas')
-            . ' (' . esc_html(sanitize_key($error_code)) . ')</p></section>';
     }
 
     private static function string_value(array $source, string $key, string $default): string
@@ -422,4 +356,9 @@ class FB_Bonitas_Preview_Renderer
         return in_array($value, $allowed, true) ? $value : $default;
     }
 
+    private static function hex($value, string $fallback): string
+    {
+        $value = is_string($value) ? strtoupper(trim($value)) : '';
+        return preg_match('/^#[0-9A-F]{6}$/', $value) ? $value : $fallback;
+    }
 }

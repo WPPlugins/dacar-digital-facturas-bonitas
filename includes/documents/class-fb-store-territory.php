@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 /**
  * Resolves the WooCommerce store territory used by the Free document policy.
  *
- * The country is the only authority in Free. State is returned as diagnostic
- * evidence and never expands or restricts the Spain allowlist.
+ * The country is the only authority in Free. State is diagnostic only. This resolves document presentation,
+ * not fiscal compliance for a jurisdiction.
  */
 final class FB_Store_Territory
 {

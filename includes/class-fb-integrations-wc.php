@@ -8,7 +8,11 @@ if (!defined('ABSPATH')) {
 
 class FB_Integrations_WC {
 
+    private static $initialized = false;
+
     public static function init() {
+        if (self::$initialized) { return; }
+        self::$initialized = true;
         add_filter('woocommerce_checkout_fields', [__CLASS__, 'add_tax_id_checkout_field']);
         add_action('woocommerce_checkout_update_order_meta', [__CLASS__, 'save_tax_id_order_meta']);
         add_filter('woocommerce_checkout_get_value', [__CLASS__, 'prefill_tax_id'], 10, 2);
@@ -16,6 +20,7 @@ class FB_Integrations_WC {
         add_action('woocommerce_process_shop_order_meta', [__CLASS__, 'save_admin_tax_id'], 10, 2);
         add_action('woocommerce_order_status_completed', [FB_Orchestrator::class, 'generate_invoice'], 10, 1);
         add_action('dacar_fb_retry_invoice_generation', [FB_Orchestrator::class, 'retry_invoice_generation'], 10, 1);
+        add_action('dacar_fb_finalize_remote_document', [FB_Orchestrator::class, 'finalize_remote_document'], 10, 1);
     }
 
     public static function add_tax_id_checkout_field($fields) {
@@ -29,7 +34,7 @@ class FB_Integrations_WC {
 
         $fields['billing']['billing_tax_id'] = [
             'type' => 'text',
-            'label' => __('Tax ID (NIF/CIF/VAT)', 'dacar-digital-facturas-bonitas'),
+            'label' => _x('Tax ID (NIF/CIF/VAT)', 'plugin interface', 'dacar-digital-facturas-bonitas'),
             'required' => false,
             'priority' => 120,
         ];
@@ -56,15 +61,27 @@ class FB_Integrations_WC {
         }
 
         $value = self::normalize_tax_id($order->get_meta('_billing_tax_id', true));
-        echo '<p><strong>' . esc_html__('Tax ID (NIF/CIF/VAT)', 'dacar-digital-facturas-bonitas') . ':</strong> ' . esc_html($value) . '</p>';
+        echo '<p><strong>' . esc_html_x('Tax ID (NIF/CIF/VAT)', 'plugin interface', 'dacar-digital-facturas-bonitas') . ':</strong> ' . esc_html($value) . '</p>';
+        if ((string) $order->get_meta('_dacar_fb_generation_blocked_code', true) === 'premium_max_items_exceeded') {
+            $count = (int) $order->get_meta('_dacar_fb_generation_blocked_items_count', true);
+            echo '<div class="notice notice-warning inline dacar-fb-item-limit"><p>'
+                . esc_html(FB_Orchestrator::item_limit_message($count)) . '</p></div>';
+        }
     }
 
     public static function save_admin_tax_id($post_id) {
-        if (!isset($_POST['_billing_tax_id']) || !class_exists(__NAMESPACE__ . '\\FB_Order_Meta')) {
+        $input = wp_unslash($_POST['_billing_tax_id'] ?? null);
+        if (!is_string($input) || !class_exists(__NAMESPACE__ . '\\FB_Order_Meta')) {
             return;
         }
 
-        FB_Order_Meta::set($post_id, '_billing_tax_id', self::normalize_tax_id(wp_unslash($_POST['_billing_tax_id'])));
+        $input = trim($input);
+        $value = self::normalize_tax_id($input);
+        if ($value === '' && $input !== '') {
+            return;
+        }
+
+        FB_Order_Meta::set($post_id, '_billing_tax_id', $value);
     }
 
     public static function validate_invoice_request_checkout($data, $errors) {

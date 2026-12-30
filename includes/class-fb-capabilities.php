@@ -18,12 +18,14 @@ class FB_Capabilities {
     public static function for_tier($tier)
     {
         return class_exists(FB_Capability_Contract::class)
-            ? FB_Capability_Contract::capabilities_for_tier('free')
+            ? FB_Capability_Contract::capabilities_for_tier($tier)
             : [];
     }
 
     public static function allowed_tiers()
     {
-        return ['free'];
+        return class_exists(FB_Capability_Contract::class)
+            ? FB_Capability_Contract::allowed_tiers()
+            : ['free'];
     }
 }

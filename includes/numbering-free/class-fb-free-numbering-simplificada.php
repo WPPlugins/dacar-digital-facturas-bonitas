@@ -256,7 +256,7 @@ class FB_Free_Numbering_Simplificada
     /**
      * @param array<string,mixed> $config
      */
-    private static function format_number(int $sequence_value, int $year, array $config): string
+    public static function format_number(int $sequence_value, int $year, array $config): string
     {
         $padding = max(1, absint($config['padding'] ?? self::DEFAULT_PADDING));
         $plain = str_pad((string) $sequence_value, $padding, '0', STR_PAD_LEFT);
@@ -271,7 +271,7 @@ class FB_Free_Numbering_Simplificada
     /**
      * @return array<string,mixed>
      */
-    private static function get_format_config(): array
+    public static function get_format_config(): array
     {
         $config = get_option(self::CONFIG_OPTION, []);
         if (!is_array($config)) {

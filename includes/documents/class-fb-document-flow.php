@@ -6,8 +6,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Coordinates the local documentary pipeline:
- * origin -> data -> document -> numbering -> composition -> output.
+ * Minimal documentary pipeline coordinator for the V1 transition.
+ *
+ * It does not replace the whole plugin architecture yet.
+ * It only makes the current flow readable as:
+ * origin -> data -> document -> numbering -> composition -> output
  */
 class FB_Document_Flow
 {

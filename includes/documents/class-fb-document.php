@@ -6,22 +6,29 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Minimal documentary contract for the current local flow.
+ * Minimal documentary contract for the current V1 transition.
+ *
+ * This object gives the plugin a common documentary layer before full
+ * snapshot/cycle/storage work lands in later phases.
  */
 class FB_Document
 {
     public const FAMILY_INVOICE = 'invoice';
     public const FAMILY_COMMERCIAL = 'commercial_document';
 
-    public const TYPE_GENERIC = 'generic_invoice';
     public const TYPE_SIMPLIFIED = 'simplified_invoice';
+    public const TYPE_STANDARD = 'standard_invoice';
+    public const TYPE_RECTIFIED = 'rectified_invoice';
+    public const TYPE_MANUAL = 'manual_document';
     public const TYPE_COURTESY = 'courtesy_document';
 
     public const ORIGIN_WC_ORDER = 'woocommerce_order';
+    public const ORIGIN_WP_MANUAL = 'wordpress_manual';
 
     public const CONTEXT_LIVE = 'live';
     public const CONTEXT_PREVIEW = 'preview';
     public const CONTEXT_REGENERATION = 'regeneration';
+    public const CONTEXT_DRAFT = 'draft';
 
     public const SCOPE_FISCAL_CANDIDATE = 'fiscal_candidate';
     public const SCOPE_COMMERCIAL = 'commercial';
@@ -31,6 +38,7 @@ class FB_Document
     public const STATUS_ISSUED = 'issued';
     public const STATUS_FINALIZED = 'finalized';
     public const STATUS_CANCELLED = 'cancelled';
+    public const STATUS_RECTIFIED = 'rectified';
 
     /** @var array<string,mixed> */
     private $data = [];
@@ -52,25 +60,40 @@ class FB_Document
         $context = self::normalize_context($args['document_context'] ?? self::CONTEXT_LIVE);
         $status = self::normalize_status($args['document_status'] ?? self::STATUS_DRAFT);
 
-        $line = isset($payload['document']['numbering_line'])
-            ? sanitize_key((string) $payload['document']['numbering_line'])
-            : '';
-        if (!in_array($line, ['free_simplificada', 'simplificada', 'free_cortesia', 'documento_cortesia', 'courtesy'], true)) {
-            $line = 'free_simplificada';
+        if ($origin->key() === FB_Document_Origin::WOOCOMMERCE) {
+            $line = isset($payload['document']['numbering_line'])
+                ? sanitize_key((string) $payload['document']['numbering_line'])
+                : '';
+
+            if ($line === '') {
+                $line = 'simplificada';
+            }
+            $is_courtesy = self::is_courtesy_line($line);
+            $document_type = self::map_line_to_type($line);
+
+            return new self([
+                'document_family' => $is_courtesy ? self::FAMILY_COMMERCIAL : self::FAMILY_INVOICE,
+                'document_type' => $document_type,
+                'type' => $document_type,
+                'document_origin' => self::ORIGIN_WC_ORDER,
+                'document_context' => $context,
+                'document_scope' => $is_courtesy ? self::SCOPE_NON_FISCAL : self::SCOPE_FISCAL_CANDIDATE,
+                'document_status' => $status,
+                'document_label' => self::map_type_to_label($document_type),
+                'numbering_line' => $line,
+            ]);
         }
-        $is_courtesy = self::is_courtesy_line($line);
-        $document_type = ($payload['document']['document_type'] ?? '') === self::TYPE_GENERIC && !$is_courtesy
-            ? self::TYPE_GENERIC : self::map_line_to_type($line);
+
         return new self([
-            'document_family' => $is_courtesy ? self::FAMILY_COMMERCIAL : self::FAMILY_INVOICE,
-            'document_type' => $document_type,
-            'type' => $document_type,
-            'document_origin' => self::ORIGIN_WC_ORDER,
+            'document_family' => self::FAMILY_COMMERCIAL,
+            'document_type' => self::TYPE_MANUAL,
+            'type' => self::TYPE_MANUAL,
+            'document_origin' => self::ORIGIN_WP_MANUAL,
             'document_context' => $context,
-            'document_scope' => $is_courtesy ? self::SCOPE_NON_FISCAL : self::SCOPE_FISCAL_CANDIDATE,
+            'document_scope' => self::SCOPE_COMMERCIAL,
             'document_status' => $status,
-            'document_label' => self::map_type_to_label($document_type),
-            'numbering_line' => $line,
+            'document_label' => self::resolve_manual_label($payload),
+            'numbering_line' => '',
         ]);
     }
 
@@ -97,14 +120,13 @@ class FB_Document
         $line = isset($numbering['numbering_line']) ? sanitize_key((string) $numbering['numbering_line']) : '';
         if ($line !== '') {
             $this->data['numbering_line'] = $line;
-            $this->data['document_type'] = $this->data['document_type'] === self::TYPE_GENERIC && !self::is_courtesy_line($line)
-                ? self::TYPE_GENERIC : self::map_line_to_type($line);
+            $this->data['document_type'] = self::map_line_to_type($line);
             $this->data['type'] = $this->data['document_type'];
             $this->data['document_label'] = self::map_type_to_label($this->data['document_type']);
             if (self::is_courtesy_line($line)) {
                 $this->data['document_family'] = self::FAMILY_COMMERCIAL;
                 $this->data['document_scope'] = self::SCOPE_NON_FISCAL;
-            } elseif (in_array($line, ['simplificada', 'free_simplificada'], true)) {
+            } elseif (in_array($line, ['simplificada', 'free_simplificada', 'normal', 'rectificativa'], true)) {
                 $this->data['document_family'] = self::FAMILY_INVOICE;
                 $this->data['document_scope'] = self::SCOPE_FISCAL_CANDIDATE;
             }
@@ -201,8 +223,10 @@ class FB_Document
     {
         $value = sanitize_key((string) $value);
         $allowed = [
-            self::TYPE_GENERIC,
             self::TYPE_SIMPLIFIED,
+            self::TYPE_STANDARD,
+            self::TYPE_RECTIFIED,
+            self::TYPE_MANUAL,
             self::TYPE_COURTESY,
         ];
 
@@ -214,6 +238,7 @@ class FB_Document
         $value = sanitize_key((string) $value);
         $allowed = [
             self::ORIGIN_WC_ORDER,
+            self::ORIGIN_WP_MANUAL,
         ];
 
         return in_array($value, $allowed, true) ? $value : '';
@@ -226,6 +251,7 @@ class FB_Document
             self::CONTEXT_LIVE,
             self::CONTEXT_PREVIEW,
             self::CONTEXT_REGENERATION,
+            self::CONTEXT_DRAFT,
         ];
 
         return in_array($value, $allowed, true) ? $value : self::CONTEXT_LIVE;
@@ -251,6 +277,7 @@ class FB_Document
             self::STATUS_ISSUED,
             self::STATUS_FINALIZED,
             self::STATUS_CANCELLED,
+            self::STATUS_RECTIFIED,
         ];
 
         return in_array($value, $allowed, true) ? $value : self::STATUS_DRAFT;
@@ -291,6 +318,10 @@ class FB_Document
             case 'documento_cortesia':
             case 'courtesy':
                 return self::TYPE_COURTESY;
+            case 'normal':
+                return self::TYPE_STANDARD;
+            case 'rectificativa':
+                return self::TYPE_RECTIFIED;
             case 'free_simplificada':
             case 'simplificada':
             default:
@@ -306,8 +337,12 @@ class FB_Document
     private static function map_type_to_label(string $type): string
     {
         switch ($type) {
-            case self::TYPE_GENERIC:
-                return 'Invoice';
+            case self::TYPE_STANDARD:
+                return 'Factura normal';
+            case self::TYPE_RECTIFIED:
+                return 'Factura rectificativa';
+            case self::TYPE_MANUAL:
+                return 'Documento manual';
             case self::TYPE_COURTESY:
                 return 'Documento de cortesía';
             case self::TYPE_SIMPLIFIED:
@@ -330,4 +365,16 @@ class FB_Document
         return '';
     }
 
+    /**
+     * @param array<string,mixed> $payload
+     */
+    private static function resolve_manual_label(array $payload): string
+    {
+        $label = '';
+        if (isset($payload['doc']) && is_array($payload['doc']) && isset($payload['doc']['label'])) {
+            $label = trim((string) $payload['doc']['label']);
+        }
+
+        return $label !== '' ? $label : 'Documento manual';
+    }
 }

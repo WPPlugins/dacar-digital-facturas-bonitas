@@ -15,14 +15,32 @@ class FB_Local_Storage_Migration
     public const MARKER_OPTION = 'dacar_fb_local_storage_migration_version';
 
     private const OPTIONS = [
+        'fb_billing_settings_sync_v1' => 'dacar_fb_billing_settings_sync_v1',
+        'fb_bonitas_visual_sync_state' => 'dacar_fb_bonitas_visual_sync_state',
+        'fb_cerebro_base_url' => 'dacar_fb_cerebro_base_url',
+        'fb_cerebro_credentials_v2' => 'dacar_fb_cerebro_credentials_v2',
+        'fb_cerebro_deactivation_pending_v1' => 'dacar_fb_cerebro_deactivation_pending_v1',
+        'fb_cerebro_installation_id' => 'dacar_fb_cerebro_installation_id',
+        'fb_cerebro_license_id' => 'dacar_fb_cerebro_license_id',
+        'fb_cerebro_local_identity_v1' => 'dacar_fb_cerebro_local_identity_v1',
+        'fb_cerebro_shared_secret' => 'dacar_fb_cerebro_shared_secret',
+        'fb_cerebro_site_id' => 'dacar_fb_cerebro_site_id',
         'fb_document_mode_state_v1' => 'dacar_fb_document_mode_state_v1',
+        'fb_entitlement_cache_v2' => 'dacar_fb_entitlement_cache_v2',
+        'fb_entitlement_refresh_lock_v2' => 'dacar_fb_entitlement_refresh_lock_v2',
+        'fb_entitlement_sync_state_v2' => 'dacar_fb_entitlement_sync_state_v2',
         'fb_free_numbering_config_v1' => 'dacar_fb_free_numbering_config_v1',
         'fb_settings' => 'dacar_fb_settings',
     ];
 
     private const CRON_HOOKS = [
+        'fb_entitlement_refresh_event' => 'dacar_fb_entitlement_refresh_event',
         'fb_retry_invoice_generation' => 'dacar_fb_retry_invoice_generation',
     ];
+
+    private const LEGACY_ASSET_LOCK = 'fb_bonitas_assets_regenerating';
+    private const ASSET_LOCK = 'dacar_fb_bonitas_assets_regenerating';
+    private const ASSET_LOCK_TTL = 30;
 
     public static function run(): bool
     {
@@ -35,6 +53,10 @@ class FB_Local_Storage_Migration
         }
 
         if (!self::migrate_options()) {
+            return false;
+        }
+
+        if (!self::migrate_asset_lock()) {
             return false;
         }
 
@@ -51,16 +73,8 @@ class FB_Local_Storage_Migration
             $old = self::read_option($legacy);
             $new = self::read_option($current);
 
-            if ($old['exists'] && $new['exists']) {
-                if (self::is_settings_pair($legacy, $current)) {
-                    $legacy_canonical = self::canonicalize_settings($old['value']);
-                    $current_canonical = self::canonicalize_settings($new['value']);
-                    if ($legacy_canonical === null || $legacy_canonical !== $current_canonical) {
-                        return false;
-                    }
-                } elseif ($old['value'] !== $new['value']) {
-                    return false;
-                }
+            if ($old['exists'] && $new['exists'] && $old['value'] !== $new['value']) {
+                return false;
             }
 
             if (
@@ -88,10 +102,6 @@ class FB_Local_Storage_Migration
 
     private static function migrate_option(string $legacy, string $current): bool
     {
-        if (self::is_settings_pair($legacy, $current)) {
-            return self::migrate_settings_option($legacy, $current);
-        }
-
         $old = self::read_option($legacy);
         $new = self::read_option($current);
 
@@ -130,87 +140,21 @@ class FB_Local_Storage_Migration
         return $after['exists'] && $after['value'] === $old['value'];
     }
 
-    private static function migrate_settings_option(string $legacy, string $current): bool
+    private static function migrate_asset_lock(): bool
     {
-        $old = self::read_option($legacy);
-        $new = self::read_option($current);
+        $legacy_active = get_transient(self::LEGACY_ASSET_LOCK);
 
-        if (!$old['exists']) {
-            return true;
-        }
-
-        $legacy_canonical = self::canonicalize_settings($old['value']);
-        if ($legacy_canonical === null) {
-            return false;
-        }
-
-        $target = $legacy_canonical;
-        if ($new['exists']) {
-            $current_canonical = self::canonicalize_settings($new['value']);
-            if ($current_canonical === null || $legacy_canonical !== $current_canonical) {
+        if ($legacy_active !== false) {
+            if (!set_transient(self::ASSET_LOCK, 1, self::ASSET_LOCK_TTL)) {
                 return false;
             }
-            $target = $current_canonical;
-        }
-
-        $legacy_autoload = self::is_autoloaded($legacy);
-
-        if (!$new['exists']) {
-            $added = add_option($current, $target, '', $legacy_autoload);
-            $new = self::read_option($current);
-
-            // A concurrent request may have created a canonically equivalent value.
-            if (!$added) {
-                if (!$new['exists']) {
-                    return false;
-                }
-                $concurrent_canonical = self::canonicalize_settings($new['value']);
-                if ($concurrent_canonical === null || $concurrent_canonical !== $target) {
-                    return false;
-                }
-            }
-        }
-
-        $new = self::read_option($current);
-        if (!$new['exists']) {
-            return false;
-        }
-
-        if ($new['value'] !== $target) {
-            update_option($current, $target, $legacy_autoload);
-            $new = self::read_option($current);
-            if (!$new['exists'] || $new['value'] !== $target) {
+            if (get_transient(self::ASSET_LOCK) === false) {
                 return false;
             }
         }
 
-        if (!self::ensure_autoload($current, $legacy_autoload)) {
-            return false;
-        }
-
-        $verified = self::read_option($current);
-        if (!$verified['exists'] || $verified['value'] !== $target) {
-            return false;
-        }
-
-        delete_option($legacy);
-
-        $after = self::read_option($current);
-        return $after['exists'] && $after['value'] === $target;
-    }
-
-    private static function is_settings_pair(string $legacy, string $current): bool
-    {
-        return $legacy === 'fb_settings' && $current === FB_Settings::OPTION_KEY;
-    }
-
-    private static function canonicalize_settings($value): ?array
-    {
-        if (!class_exists(FB_Settings::class)) {
-            return null;
-        }
-
-        return FB_Settings::sanitize($value, FB_Settings::get_defaults());
+        delete_transient(self::LEGACY_ASSET_LOCK);
+        return true;
     }
 
     private static function preflight_cron(): bool

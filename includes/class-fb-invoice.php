@@ -8,13 +8,12 @@ if (!defined('ABSPATH')) {
 
 class FB_Invoice {
 
-    private const FREE_MAX_PRODUCT_LINES = 10;
     private const GENERATION_STATUS_META = '_dacar_fb_invoice_generation_status';
     private const GENERATION_ERROR_META = '_dacar_fb_invoice_generation_error';
     private const GENERATION_ATTEMPTS_META = '_dacar_fb_invoice_generation_attempts';
     private const GENERATION_UPDATED_META = '_dacar_fb_invoice_generation_updated_at';
 
-    public static function generate_invoice_for_order($order_id, $force = false)
+    public static function generate_invoice_for_order($order_id, $force = false, bool $central_number = false)
     {
         $order_id = absint($order_id);
         if ($order_id <= 0) {
@@ -22,49 +21,214 @@ class FB_Invoice {
             return false;
         }
 
+        if ($force) {
+            return FB_Module_Access::billing('pdf.regenerate_single')
+                ? FB_Billing_Regeneration::regenerate_local_invoice($order_id) : false;
+        }
+
+        try {
+            return FB_Local_Emission_Store::locked($order_id, static function () use ($order_id, $central_number) {
+                return self::emit_durable($order_id, $central_number);
+            });
+        } catch (\Throwable $error) {
+            if (in_array($error->getMessage(), ['fb_minimal_wait_review_required', 'fb_minimal_waiting_for_bis'], true)) {
+                return false;
+            }
+            return self::abort_generation($order_id, $error instanceof \RuntimeException ? $error->getMessage() : 'local_emission_execution_failed');
+        }
+    }
+
+    /** Internal retry is not the commercial force/regenerate action. */
+    public static function recover_local_invoice(int $order_id)
+    {
+        return self::generate_invoice_for_order($order_id, false);
+    }
+
+    private static function emit_durable(int $order_id, bool $central_number)
+    {
+        $entry = FB_Local_Emission_Store::read($order_id);
+        $lane = FB_Entitlement_Provider::document_lane();
+        if ($entry === null && !$central_number && ($lane['lane'] ?? '') !== 'local_free') { throw new \RuntimeException('local_contract_remote_obligation'); }
+        if ($entry === null || $entry['state'] === 'committed') {
+            $existing = FB_PDF_Output_Locator::get_current_invoice_path($order_id);
+            if ($existing === '') { $existing = FB_Courtesy_Output_Locator::get_current_courtesy_document_path($order_id); }
+            if ($existing !== '') {
+                if ($entry !== null) {
+                    FB_Minimal_Recovery::clear(FB_Local_Emission_Store::order($order_id));
+                    self::set_generation_state($order_id, 'generated', '');
+                }
+                return $existing;
+            }
+            if ($entry !== null) { throw new \RuntimeException('local_output_committed_invalid'); }
+        }
+        if ($entry === null && !FB_Settings::issuer_ready()) {
+            self::set_generation_state($order_id, 'blocked', 'fb_issuer_incomplete');
+            return false;
+        }
         self::begin_generation_attempt($order_id);
+        if ($entry === null) {
+            if (FB_Local_Document_Contract::existing($order_id)['kind'] !== 'absent'
+                || FB_Local_Emission_Store::assignment($order_id, false) || FB_Local_Emission_Store::assignment($order_id, true)) {
+                throw new \RuntimeException('local_emission_historical_source_missing');
+            }
+            $order = FB_Local_Emission_Store::order($order_id);
+            if (count($order->get_items('line_item')) > 10) { throw new \RuntimeException('local_product_limit_exceeded'); }
+            $context = self::build_free_context($order_id);
+            $decision = $context['document_decision'];
+            if (($decision['decision_status'] ?? '') === 'blocked') {
+                FB_Minimal_Recovery::authorize_capture($order, $central_number, $decision, '');
+                throw new \RuntimeException('local_contract_policy_blocked');
+            }
+            $courtesy = self::is_courtesy_decision($decision);
+            if (!FB_Storage::private_pdf_ready($courtesy)) { throw new \RuntimeException('local_output_storage_unavailable'); }
+            $line = $courtesy ? 'free_cortesia' : 'simplificada';
+            $transfer = FB_Numbering_Series_Store::transfer_intent($line);
+            $expected_series = '';
+            if ($central_number) {
+                $kind = $courtesy ? 'courtesy' : 'simplified';
+                $billing = FB_Billing_Settings_Payload::build(FB_Settings::get());
+                $expected_series = (string) ($billing['payload']['numbering'][$kind]['series'] ?? '');
+            }
+            FB_Minimal_Recovery::authorize_capture($order, $central_number, $decision, $expected_series);
+            if ($central_number) {
+                if ($expected_series === '' || !in_array($decision['document_type'] ?? '', ['courtesy_document', 'simplified_invoice'], true)
+                    || (in_array($expected_series, ['FSFR', 'DCFR'], true) && empty($transfer['receipt']))) {
+                    throw new \RuntimeException('fb_numbering_transfer_reconciliation_required');
+                }
+            }
+            if (!$central_number && FB_Numbering_Series_Store::has_transfer_intent()) {
+                throw new \RuntimeException('local_numbering_transferred_to_cerebro');
+            }
+            $context['local_contract_version'] = 2;
+            $payload = FB_Payload_WC::build($order_id, $context);
+            if (empty($payload)) { throw new \RuntimeException('payload_empty'); }
+            $record = FB_Local_Document_Contract::capture($payload, $context['document_decision'], FB_Settings::get(), FB_Local_Document_I18n::site_locale());
+            FB_Builder::build($payload, 'pdf', ['local_contract' => $record]);
+            $remote = null;
+            if ($central_number) {
+                $wire = FB_Document_Submit_Payload::from_woo_order($order_id, $courtesy ? 'courtesy' : 'simplified');
+                if (empty($wire['ok'])) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The payload builder returns a machine code consumed by abort_generation().
+                    throw new \RuntimeException((string) ($wire['error_code'] ?? 'fb_document_payload_invalid'));
+                }
+                self::check_totals_match($wire['payload']['order']['totals'], $payload['totals']);
+                $remote = ['request_id' => $wire['request_id'], 'payload' => $wire['payload'], 'series' => $expected_series];
+            }
+            $entry = FB_Local_Emission_Store::capture($order_id, $payload, $record, $remote);
+        }
+        $record = $entry['source']['contract'];
+        FB_Local_Document_Contract::persist($order_id, $record);
+        $courtesy = FB_Local_Emission_Store::courtesy($entry);
+        $payload = $entry['source']['payload'];
+        if ($entry['assignment'] === null) {
+            if (!FB_Storage::private_pdf_ready($courtesy)) { throw new \RuntimeException('local_output_storage_unavailable'); }
+            $remote = $entry['source']['remote'] ?? null;
+            $assignment = $remote !== null ? self::commit_remote_assignment($remote, $payload, $courtesy)
+                : FB_Local_Emission_Store::assignment($order_id, $courtesy);
+            if (!$assignment && $remote === null) {
+                if ($record['document_type'] === 'generic_invoice') {
+                    throw new \RuntimeException('local_generic_pending_review');
+                }
+                $result = self::apply_free_numbering($order_id, $payload, ['document_decision' => [
+                    'numbering_line' => $record['document_identity'], 'document_type' => $record['document_type']]]);
+                if (empty($result['ok'])) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The local numbering result carries a machine code consumed by abort_generation().
+                    throw new \RuntimeException($result['error_code'] ?? 'free_numbering_failed');
+                }
+                $assignment = FB_Local_Emission_Store::assignment($order_id, $courtesy);
+            }
+            $entry['assignment'] = $assignment; $entry['state'] = 'numbered';
+            $entry = FB_Local_Emission_Store::save($order_id, $entry);
+        }
+        $path = self::complete_numbered_output($order_id, $entry);
+        FB_Minimal_Recovery::clear(FB_Local_Emission_Store::order($order_id));
+        return $path;
+    }
 
-        $context = self::build_free_context($order_id);
-        $payload = class_exists(__NAMESPACE__ . '\\FB_WC_Document_Adapter')
-            ? (new FB_WC_Document_Adapter())->resolve_payload($order_id, $context)
-            : [];
-        if (empty($payload)) {
-            return self::abort_generation($order_id, 'payload_empty');
+    /** Complete or recover a PDF from its frozen source and existing number. */
+    protected static function complete_numbered_output(int $order_id, array $entry): string
+    {
+        $record = $entry['source']['contract'];
+        $courtesy = FB_Local_Emission_Store::courtesy($entry);
+        if (!FB_Storage::private_pdf_ready($courtesy)) { throw new \RuntimeException('local_output_storage_unavailable'); }
+        $payload = $entry['source']['payload'];
+        FB_Local_Output_Commit::verify_identity($entry);
+        $path = FB_Local_Output_Commit::resume($order_id, $entry);
+        if ($path === '') {
+            $payload = self::apply_existing_assignment($payload, $entry['assignment'], $courtesy)['payload'];
+            $html = FB_Builder::build($payload, 'pdf', ['local_contract' => $record]);
+            if (trim($html) === '') { throw new \RuntimeException('local_builder_html_invalid'); }
+            $html = FB_Renderer::render($html, 'pdf');
+            $pdf = FB_PDF::generate($html, $order_id);
+            if (!is_string($pdf) || $pdf === '') { throw new \RuntimeException('pdf_empty'); }
+            $path = FB_Local_Output_Commit::publish($order_id, $entry, $pdf);
         }
-        $items = isset($payload['items']) && is_array($payload['items']) ? $payload['items'] : [];
-        if (count($items) > self::FREE_MAX_PRODUCT_LINES) {
-            return self::abort_generation($order_id, 'free_document_line_limit_exceeded');
-        }
+        self::set_generation_state($order_id, 'generated', '');
+        self::log('INFO', 'invoice_generated_free', ['order_id' => $order_id]);
+        return $path;
+    }
 
-        $decision = isset($context['document_decision']) && is_array($context['document_decision'])
-            ? $context['document_decision']
-            : [];
-        if (!class_exists(__NAMESPACE__ . '\\FB_Document_Runtime')) {
-            return self::abort_generation($order_id, 'document_i18n_runtime_unavailable');
+    private static function commit_remote_assignment(array $remote, array $payload, bool $courtesy): array
+    {
+        $response = FB_Cerebro_Client::document_commit_local($remote['payload'], $remote['request_id']);
+        if (empty($response['ok'])) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The Cerebro client normalizes this machine code and abort_generation() records it.
+            throw new \RuntimeException((string) ($response['error_code'] ?? 'fb_document_finalization_unavailable'));
         }
-        $i18n = FB_Document_Runtime::prepare_for_order($order_id, $decision, $payload, (bool) $force);
-        if (empty($i18n['ok']) || empty($i18n['snapshot']) || !is_array($i18n['snapshot'])) {
-            return self::abort_generation(
-                $order_id,
-                (string) ($i18n['error_code'] ?? 'document_i18n_snapshot_failed')
-            );
+        $data = $response['data'] ?? [];
+        $final = $data['document_payload'] ?? [];
+        $document = $final['document'] ?? [];
+        $series = $remote['series'];
+        $number = trim((string) ($document['number'] ?? ''));
+        if (($response['request_id'] ?? '') !== $remote['request_id']
+            || ($data['document_id'] ?? '') !== $remote['payload']['document_id']
+            || ($document['id'] ?? '') !== $data['document_id']
+            || ($data['payload_hash'] ?? '') !== $remote['payload']['payload_hash']
+            || ($document['type'] ?? '') !== ($courtesy ? 'courtesy' : 'simplified')
+            || ($document['scope'] ?? '') !== ($courtesy ? 'non_fiscal' : 'fiscal')
+            || ($data['series'] ?? '') !== $series || strpos($number, $series . '/') !== 0
+            || (int) ($data['sequence'] ?? 0) < 1 || (int) ($data['exercise'] ?? 0) < 1900
+            || empty($data['assignment_id']) || ($final['currency'] ?? '') !== $payload['currency']
+            || ($document['date'] ?? '') !== $payload['date']) {
+            throw new \RuntimeException('fb_local_document_receipt_invalid');
         }
-        $payload['_fb_document_i18n_snapshot'] = $i18n['snapshot'];
-        if (!empty($i18n['decision']) && is_array($i18n['decision'])) {
-            $context['document_decision'] = $i18n['decision'];
+        self::check_totals_match($final['totals'] ?? [], $payload['totals']);
+        foreach (['name', 'vat', 'address', 'city', 'postcode', 'state', 'country', 'email', 'phone'] as $key) {
+            if (trim((string) ($final['issuer'][$key] ?? '')) !== trim((string) ($payload['seller'][$key] ?? ''))) {
+                throw new \RuntimeException('fb_local_document_issuer_mismatch');
+            }
         }
+        $sequence = (int) $data['sequence'];
+        $year = (int) $data['exercise'];
+        return [
+            'formatted_number' => $number, 'sequence_value' => $sequence,
+            'logical_key' => $series . '|' . $year . '|' . $sequence, 'sequence_year' => $year,
+            'remote_document_id' => $data['document_id'], 'remote_payload_hash' => $data['payload_hash'],
+            'remote_assignment_id' => $data['assignment_id'],
+        ];
+    }
 
-        $numbering_result = self::apply_free_numbering($order_id, $payload, $context);
-        if (empty($numbering_result['ok']) || empty($numbering_result['payload']) || !is_array($numbering_result['payload'])) {
-            return self::abort_generation(
-                $order_id,
-                (string) ($numbering_result['error_code'] ?? 'free_numbering_failed')
-            );
+    private static function check_totals_match(array $canonical, array $local): void
+    {
+        foreach (['subtotal', 'discount', 'shipping', 'tax', 'total', 'subtotal_tax', 'shipping_tax', 'discount_tax'] as $key) {
+            if (!isset($canonical[$key], $local[$key]) || !is_numeric($canonical[$key])
+                || (float) $canonical[$key] !== (float) $local[$key]) {
+                throw new \RuntimeException('fb_local_document_amount_mismatch');
+            }
         }
-        $payload = $numbering_result['payload'];
-        $html = class_exists(__NAMESPACE__ . '\\FB_Builder')
-            ? FB_Builder::build($payload, 'pdf')
-            : '';
+    }
+
+    protected static function render_local_output(int $order_id, array $payload, ?array $local_i18n, array $options = [])
+    {
+        $options['local_i18n'] = $local_i18n;
+        try {
+            $html = class_exists(__NAMESPACE__ . '\\FB_Builder')
+                ? FB_Builder::build($payload, 'pdf', $options)
+                : '';
+        } catch (\RuntimeException $error) {
+            return self::abort_generation($order_id, $error->getMessage());
+        }
+        if (trim($html) === '') { return self::abort_generation($order_id, 'local_builder_html_invalid'); }
         $html = class_exists(__NAMESPACE__ . '\\FB_Renderer')
             ? FB_Renderer::render($html, 'pdf')
             : $html;
@@ -140,6 +304,15 @@ class FB_Invoice {
             ];
         }
 
+        $decision_line = sanitize_key((string) ($decision['numbering_line'] ?? ''));
+        if ($decision_line === 'courtesy') {
+            return [
+                'ok' => false,
+                'error_code' => 'premium_courtesy_requires_cloud',
+                'payload' => [],
+            ];
+        }
+
         if (!class_exists(__NAMESPACE__ . '\\FB_Free_Numbering_Simplificada')) {
             return [
                 'ok' => false,
@@ -162,10 +335,15 @@ class FB_Invoice {
             ];
         }
 
+        return self::apply_existing_assignment($payload, $assignment, $is_courtesy);
+    }
+
+    protected static function apply_existing_assignment(array $payload, array $assignment, bool $is_courtesy): array
+    {
         $formatted_number = (string) $assignment['formatted_number'];
         $sequence_value = absint($assignment['sequence_value'] ?? 0);
         $numbering_line = $is_courtesy ? 'free_cortesia' : 'simplificada';
-        $document_type = $is_courtesy ? 'courtesy_document' : (($decision['document_type'] ?? '') === 'generic_invoice' ? 'generic_invoice' : 'simplified_invoice');
+        $document_type = $is_courtesy ? 'courtesy_document' : (($payload['document']['document_type'] ?? '') === 'generic_invoice' ? 'generic_invoice' : 'simplified_invoice');
         $document_label = $is_courtesy
             ? __('Documento de cortesia', 'dacar-digital-facturas-bonitas')
             : ($document_type === 'generic_invoice' ? __('Invoice', 'dacar-digital-facturas-bonitas') : __('Factura simplificada', 'dacar-digital-facturas-bonitas'));
@@ -227,12 +405,6 @@ class FB_Invoice {
             'storage_path' => $path,
             'generated_at' => function_exists('current_time') ? current_time('mysql') : gmdate('Y-m-d H:i:s'),
         ];
-        if (class_exists(__NAMESPACE__ . '\\FB_Free_Document_Output_Reference')) {
-            $reference = array_merge(
-                $reference,
-                FB_Free_Document_Output_Reference::diagnostic_fields($payload)
-            );
-        }
 
         FB_Order_Meta::set($order_id, '_dacar_fb_courtesy_document_number', $number);
         FB_Order_Meta::set($order_id, '_dacar_fb_courtesy_document_logical_key', $logical_key);
@@ -257,7 +429,7 @@ class FB_Invoice {
         }
     }
 
-    private static function begin_generation_attempt(int $order_id): void
+    protected static function begin_generation_attempt(int $order_id): void
     {
         if (!class_exists(__NAMESPACE__ . '\\FB_Order_Meta')) {
             return;
@@ -267,7 +439,7 @@ class FB_Invoice {
         self::set_generation_state($order_id, 'pending', '', $attempts);
     }
 
-    private static function abort_generation(int $order_id, string $error_code)
+    protected static function abort_generation(int $order_id, string $error_code)
     {
         $error_code = sanitize_key($error_code);
         if ($error_code === '') {

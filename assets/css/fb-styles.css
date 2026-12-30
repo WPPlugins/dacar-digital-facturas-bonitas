@@ -1,0 +1,30 @@
+:root {
+    --fb-bg-main: #FFFFFF;
+    --fb-bg-secondary: #F5F7FA;
+    --fb-text-main: #222222;
+    --fb-border-color: #e5e7eb;
+    --fb-font-family-base: 'Inter', sans-serif;
+}
+
+.fb-invoice {
+    width: 100%;
+    display: block;
+}
+
+.fb-page {
+    background: var(--fb-bg-main);
+    color: var(--fb-text-main);
+    padding: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 794px;
+    margin: 0 auto;
+    font-family: var(--fb-font-family-base, sans-serif);
+    font-size: 14px;
+}
+
+.fb-logo-box {
+    width: var(--fb-logo-box-w, 50mm);
+    height: var(--fb-logo-box-h, 20mm);
+    display: inline-block;
+}

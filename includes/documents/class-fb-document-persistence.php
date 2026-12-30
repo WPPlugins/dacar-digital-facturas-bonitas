@@ -6,7 +6,12 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Stores the minimal persisted snapshot and operational footprint of issued documents.
+ * Minimal documentary persistence for the V1 transition.
+ *
+ * This class does not implement full documentary custody yet.
+ * It only gives issued documents:
+ * - a minimal persisted snapshot
+ * - and a lightweight operational footprint
  */
 class FB_Document_Persistence
 {
@@ -373,7 +378,19 @@ class FB_Document_Persistence
     private static function read_output_reference(FB_Document_Origin $origin, int $resource_id): array
     {
         $reference = self::read_meta($origin, $resource_id, self::META_OUTPUT_REFERENCE, []);
-        return is_array($reference) ? $reference : [];
+        $reference = is_array($reference) ? $reference : [];
+        if ($reference !== [] && $origin->key() === FB_Document_Origin::WOOCOMMERCE) {
+            $order = FB_Order_Meta::get_order($resource_id);
+            $cloud = $order ? FB_Storage::selected_cloud_invoice_output($order) : null;
+            if ($cloud !== null) {
+                if ($cloud === []) {
+                    return [];
+                }
+                $reference['storage_path'] = $cloud['path'];
+                $reference['output_id'] = 'remote-pdf-' . $cloud['job_id'];
+            }
+        }
+        return $reference;
     }
 
     /**

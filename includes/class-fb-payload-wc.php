@@ -15,7 +15,17 @@ class FB_Payload_WC {
      */
     public static function build($order_id, array $context = [])
     {
-        $payload = self::build_source($order_id, $context);
+        try {
+            $payload = self::build_source($order_id, $context, false);
+        } catch (\RuntimeException $error) {
+            if (strpos($error->getMessage(), 'woocommerce_') !== 0) {
+                throw $error;
+            }
+            if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
+                FB_Logger::log('ERROR', 'payload_abort', ['error_code' => $error->getMessage()]);
+            }
+            return [];
+        }
         if ($payload === []) {
             return [];
         }
@@ -27,9 +37,41 @@ class FB_Payload_WC {
     }
 
     /**
+     * Obtiene solo hechos observados de Woo, sin decision documental local.
+     *
      * @return array<string,mixed>
      */
-    private static function build_source($order_id, array $context): array
+    public static function build_observed($order_id, bool $legacy_tax_breakdown = false, bool $pricing_totals = false, ?array $pricing_context = null): array
+    {
+        $frozen_rounding = null; $frozen_decimals = null;
+        if (($pricing_context['schema_version'] ?? 1) === 2) {
+            $frozen_rounding = static fn() => $pricing_context['round_at_subtotal'] ? 'yes' : 'no';
+            $frozen_decimals = static fn() => $pricing_context['decimals'];
+            add_filter('pre_option_woocommerce_tax_round_at_subtotal', $frozen_rounding, PHP_INT_MAX);
+            add_filter('wc_get_price_decimals', $frozen_decimals, PHP_INT_MAX);
+        }
+        try {
+            return self::build_source($order_id, [], true, $legacy_tax_breakdown, $pricing_totals);
+        } catch (\RuntimeException $error) {
+            if (strpos($error->getMessage(), 'woocommerce_') !== 0) {
+                throw $error;
+            }
+            if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
+                FB_Logger::log('ERROR', 'payload_abort', ['error_code' => $error->getMessage()]);
+            }
+            return [];
+        } finally {
+            if ($frozen_rounding !== null) {
+                remove_filter('pre_option_woocommerce_tax_round_at_subtotal', $frozen_rounding, PHP_INT_MAX);
+                remove_filter('wc_get_price_decimals', $frozen_decimals, PHP_INT_MAX);
+            }
+        }
+    }
+
+    /**
+     * @return array<string,mixed>
+     */
+    private static function build_source($order_id, array $context, bool $observed_only, bool $legacy_tax_breakdown = false, bool $pricing_totals = false): array
     {
         if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
             FB_Logger::log('INFO', 'payload_start', ['order_id' => $order_id]);
@@ -79,12 +121,7 @@ class FB_Payload_WC {
         }
         $seller = self::get_seller();
 
-        $missing_seller_fields = [];
-        foreach (['name', 'address', 'postcode', 'city', 'country', 'email'] as $field) {
-            if (empty($seller[$field])) {
-                $missing_seller_fields[] = $field;
-            }
-        }
+        $missing_seller_fields = FB_Settings::missing_issuer_fields($seller);
 
         if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
             FB_Logger::log('info', 'seller_loaded', [
@@ -92,6 +129,22 @@ class FB_Payload_WC {
                 'missing_fields' => implode(',', $missing_seller_fields),
                 'source' => 'fb_settings',
             ]);
+        }
+
+        if ($observed_only) {
+            return [
+                'id' => $order_id,
+                'number' => $order->get_order_number(),
+                'completed_at' => $completed_at,
+                'currency' => $order->get_currency(),
+                'buyer' => self::get_buyer($order),
+                'seller' => $seller,
+                'items' => self::get_observed_items($order),
+                'totals' => $pricing_totals ? self::get_pricing_totals($order) : self::get_totals($order),
+                'notes' => $order->get_customer_note(),
+                'tax_breakdown' => $legacy_tax_breakdown
+                    ? self::get_legacy_tax_breakdown($order) : self::get_tax_breakdown($order),
+            ];
         }
 
         $document = self::get_document_from_context($context);
@@ -110,14 +163,30 @@ class FB_Payload_WC {
             'totals'       => self::get_totals($order, $context),
             'notes'        => $order->get_customer_note(),
             'meta'         => self::get_meta($order),
-            'tax_breakdown'=> self::resolve_tax_breakdown($context),
-            '_fb_store_country' => (string) ($context['document_decision']['store_country'] ?? ''),
+            'tax_breakdown'=> self::resolve_tax_breakdown($order, $context),
             'document'     => $document,
             'doc'          => [
                 'label'  => $doc_label,
                 'number' => $order->get_order_number(),
             ],
         ];
+
+        if (($context['local_contract_version'] ?? 0) === 2) {
+            $payload['buyer']['company'] = $order->get_billing_company();
+            $payload['buyer']['address_2'] = $order->get_billing_address_2();
+            $payload['buyer']['state'] = $order->get_billing_state();
+            $payload['totals'] = self::get_pricing_totals($order);
+            $payload['tax_breakdown'] = [];
+            foreach ((new FB_WC_Document_Adapter())->get_tax_breakdown_for_order($order, true) as $row) {
+                // Local presentation only: no inferred fiscal declarations, and stable source IDs.
+                $payload['tax_breakdown'][] = ['rate_id' => $row['rate_id'], 'label' => $row['label'],
+                    'base' => $row['base'], 'rate' => $row['rate'], 'amount' => $row['amount']];
+            }
+            $payload['fees'] = [];
+            foreach ($order->get_items('fee') as $fee) {
+                $payload['fees'][] = ['name' => $fee->get_name(), 'total' => $fee->get_total(), 'tax' => $fee->get_total_tax()];
+            }
+        }
 
         return $payload;
     }
@@ -164,7 +233,7 @@ class FB_Payload_WC {
         return isset($decision['document_type']) ? (string) $decision['document_type'] : '';
     }
 
-    private static function resolve_tax_breakdown(array $context): array
+    private static function resolve_tax_breakdown($order, array $context): array
     {
         if (isset($context['tax_breakdown']) && is_array($context['tax_breakdown'])) {
             return $context['tax_breakdown'];
@@ -179,7 +248,7 @@ class FB_Payload_WC {
             return $context['fiscal_data']['tax_breakdown'];
         }
 
-        return [];
+        return self::get_tax_breakdown($order);
     }
 
     /**
@@ -190,11 +259,8 @@ class FB_Payload_WC {
         $tax_id = self::get_tax_id($order);
         return [
             'name'      => $order->get_formatted_billing_full_name(),
-            'company'   => $order->get_billing_company(),
             'address'   => $order->get_billing_address_1(),
-            'address_2' => $order->get_billing_address_2(),
             'city'      => $order->get_billing_city(),
-            'state'     => method_exists($order, 'get_billing_state') ? $order->get_billing_state() : '',
             'postcode'  => $order->get_billing_postcode(),
             'country'   => $order->get_billing_country(),
             'email'     => $order->get_billing_email(),
@@ -281,6 +347,10 @@ class FB_Payload_WC {
             return true;
         }
 
+        if (!self::is_courtesy_document($context)) {
+            return false;
+        }
+
         return is_object($order)
             && method_exists($order, 'get_prices_include_tax')
             && (bool) $order->get_prices_include_tax();
@@ -329,6 +399,23 @@ class FB_Payload_WC {
         return $items;
     }
 
+    /** Freeze only native monetary observations; never overwrite the raw tax breakdown. */
+    public static function capture_document_pricing($order_id, array $context): array
+    {
+        $order = FB_Woo_Order_Context::get_order($order_id);
+        if (!$order instanceof \WC_Order) { throw new \RuntimeException('woocommerce_pricing_order_invalid'); }
+        $bases = [];
+        foreach ((new FB_WC_Document_Adapter())->get_tax_breakdown_for_order($order, true) as $row) {
+            $bases[] = wc_format_decimal($row['base'], false);
+        }
+        $context['schema'] = 'fb_document_pricing_v2';
+        $context['schema_version'] = 2;
+        $context['round_at_subtotal'] = get_option('woocommerce_tax_round_at_subtotal', 'no') === 'yes';
+        $context['decimals'] = wc_get_price_decimals();
+        $context['tax_bases'] = $bases;
+        $context['fees_net'] = wc_format_decimal((float) $order->get_total_fees(), false);
+        return $context;
+    }
 
     private static function is_simplified_document(array $context): bool
     {
@@ -338,7 +425,7 @@ class FB_Payload_WC {
         $line = isset($decision['numbering_line']) ? sanitize_key((string) $decision['numbering_line']) : '';
         $type = isset($decision['document_type']) ? sanitize_key((string) $decision['document_type']) : '';
 
-        if ($type === 'generic_invoice') return false;
+        if ($type === 'generic_invoice') { return false; }
         if ($line !== '') {
             return in_array($line, ['free_simplificada', 'simplificada'], true);
         }
@@ -397,11 +484,89 @@ class FB_Payload_WC {
             'subtotal' => $order->get_subtotal(),
             'discount' => $order->get_discount_total(),
             'shipping' => $order->get_shipping_total(),
-            'discount_tax' => $order->get_discount_tax(),
-            'shipping_tax' => $order->get_shipping_tax(),
             'tax'      => $order->get_total_tax(),
             'total'    => $order->get_total(),
         ];
+    }
+
+    private static function get_pricing_totals($order): array
+    {
+        $totals = self::get_totals($order);
+        $subtotal_tax = 0.0;
+        foreach ($order->get_items('line_item') as $item) {
+            $value = $item->get_subtotal_tax();
+            if (!is_numeric($value)) { throw new \RuntimeException('woocommerce_subtotal_tax_invalid'); }
+            $subtotal_tax += wc_add_number_precision((float) $value, false);
+        }
+        $totals['subtotal_tax'] = (float) wc_format_decimal(wc_remove_number_precision($subtotal_tax), false);
+        $totals['shipping_tax'] = $order->get_shipping_tax();
+        $totals['discount_tax'] = $order->get_discount_tax();
+        foreach (['subtotal_tax', 'shipping_tax', 'discount_tax'] as $key) {
+            if (!is_numeric($totals[$key]) || !is_finite((float) $totals[$key])) {
+                throw new \RuntimeException('woocommerce_pricing_totals_invalid');
+            }
+        }
+        return $totals;
+    }
+
+    /**
+     * Desglose de impuestos por tasa (si WooCommerce lo provee).
+     */
+    private static function get_tax_breakdown($order)
+    {
+        $rows = (new FB_WC_Document_Adapter())->get_tax_breakdown_for_order($order);
+        $breakdown = [];
+        foreach ($rows as $row) {
+            // Preserve the observed remote shape and fiscal metadata. Local
+            // adapter defaults must not turn into new fiscal declarations.
+            $breakdown[] = [
+                'label' => $row['label'],
+                'tax_code' => '',
+                'regime' => '',
+                'operation_qualification' => '',
+                'base' => $row['base'],
+                'rate' => $row['rate'],
+                'amount' => $row['amount'],
+                'tax_amount_text' => '',
+            ];
+        }
+        return $breakdown;
+    }
+
+    // Exact pre-3.29-22 reader, used only to replay an existing full payload hash.
+    private static function get_legacy_tax_breakdown($order)
+    {
+        $breakdown = [];
+
+        $tax_totals = $order->get_tax_totals();
+        if (empty($tax_totals) || !is_array($tax_totals)) {
+            return $breakdown;
+        }
+
+        foreach ($tax_totals as $tax_total) {
+            $label = isset($tax_total->label) ? (string) $tax_total->label : '';
+            $amount = isset($tax_total->amount) ? (float) $tax_total->amount : 0.0;
+            $rate_id = isset($tax_total->rate_id) ? absint($tax_total->rate_id) : 0;
+            $rate = $rate_id > 0 ? self::get_tax_rate_percent($rate_id) : null;
+            $base = ($rate !== null && $rate > 0.0) ? round($amount / ($rate / 100), 2) : null;
+
+            if ($label === '' && $amount === 0.0) {
+                continue;
+            }
+
+            $breakdown[] = [
+                'label' => $label,
+                'tax_code' => '',
+                'regime' => '',
+                'operation_qualification' => '',
+                'base' => $base,
+                'rate' => $rate,
+                'amount' => $amount,
+                'tax_amount_text' => '',
+            ];
+        }
+
+        return $breakdown;
     }
 
     private static function get_tax_rate_percent($rate_id)

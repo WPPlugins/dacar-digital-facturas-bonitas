@@ -37,7 +37,17 @@ class FB_WC_Document_Adapter
             if (empty($context['document_decision']) || !is_array($context['document_decision'])) {
                 $context['document_decision'] = $this->resolve_document_decision($resource_id);
             }
-            $context['fiscal_data'] = $this->resolve_woocommerce_fiscal_data($order);
+            try {
+                $context['fiscal_data'] = $this->resolve_woocommerce_fiscal_data($order);
+            } catch (\RuntimeException $error) {
+                if (strpos($error->getMessage(), 'woocommerce_') !== 0) {
+                    throw $error;
+                }
+                if (class_exists(__NAMESPACE__ . '\\FB_Logger')) {
+                    FB_Logger::log('ERROR', 'payload_abort', ['error_code' => $error->getMessage()]);
+                }
+                return [];
+            }
         }
 
         return FB_Payload::get_payload($resource_id, $context);
@@ -92,50 +102,74 @@ class FB_WC_Document_Adapter
     /**
      * @return array<int,array<string,mixed>>
      */
-    private function resolve_woocommerce_tax_breakdown(\WC_Order $order): array
+    /** Numeric facts shared by local and observed Woo readers. */
+    public function get_tax_breakdown_for_order(\WC_Order $order, bool $native_amounts = false): array
+    {
+        return $this->resolve_woocommerce_tax_breakdown($order, $native_amounts);
+    }
+
+    private function resolve_woocommerce_tax_breakdown(\WC_Order $order, bool $native_amounts = false): array
     {
         $rows = [];
-
-        foreach ($order->get_items('line_item') as $item) {
-            $this->collect_item_taxes($rows, $item, (float) $item->get_total());
+        // Stored order tax items retain rate IDs, labels and Woo's precision.
+        // get_tax_totals() can merge different IDs sharing a rate code.
+        foreach ($order->get_items('tax') as $tax) {
+            $rate_id = absint($tax->get_rate_id());
+            if ($rate_id <= 0) {
+                continue;
+            }
+            if (isset($rows[$rate_id])) {
+                throw new \RuntimeException('woocommerce_duplicate_tax_rate_item');
+            }
+            $rows[$rate_id] = [
+                'label' => (string) $tax->get_label(),
+                'base' => 0.0,
+                'rate' => method_exists($tax, 'get_rate_percent')
+                    ? (float) $tax->get_rate_percent() : $this->get_wc_tax_rate_percent($rate_id),
+                'amount' => (float) $tax->get_tax_total() + (float) $tax->get_shipping_tax_total(),
+                'compound' => (bool) $tax->is_compound(),
+            ];
         }
 
-        foreach ($order->get_items('fee') as $item) {
-            $this->collect_item_taxes($rows, $item, (float) $item->get_total());
-        }
-
-        foreach ($order->get_items('shipping') as $item) {
-            $this->collect_item_taxes($rows, $item, (float) $item->get_total());
-        }
-
-        if (empty($rows)) {
-            return [];
+        foreach (['line_item', 'fee', 'shipping'] as $type) {
+            foreach ($order->get_items($type) as $item) {
+                $base = (float) $item->get_total();
+                if ($native_amounts && $type === 'line_item') {
+                    // Same native operation used by WC_Order::calculate_totals().
+                    $base = wc_remove_number_precision(\WC_Order::round_item_subtotal(
+                        wc_add_number_precision($base, false)
+                    ));
+                } elseif ($native_amounts && $type === 'shipping') {
+                    // Woo rounds each shipping item independently of the cart policy.
+                    $base = $order->get_line_total($item, false, true);
+                }
+                $this->collect_item_taxes($rows, $item, $base);
+            }
         }
 
         ksort($rows, SORT_NUMERIC);
-
         $breakdown = [];
         foreach ($rows as $rate_id => $row) {
-            $base = (float) $row['base'];
-            $amount = (float) $row['amount'];
-            if (abs($base) < 0.00001 && abs($amount) < 0.00001) {
+            // Numeric zero is an applied tax; an empty entry is not.
+            if (empty($row['applied']) && (float) $row['amount'] === 0.0) {
                 continue;
             }
-
+            if (empty($row['applied'])) {
+                throw new \RuntimeException('woocommerce_tax_base_unavailable');
+            }
             $breakdown[] = [
                 'label' => trim((string) $row['label']),
                 'tax_code' => '01',
                 'regime' => '01',
                 'operation_qualification' => 'S1',
-                'base' => $base,
+                'base' => (float) wc_format_decimal(wc_remove_number_precision($row['base']), false),
                 'rate' => $row['rate'],
-                'amount' => $amount,
+                'amount' => (float) $row['amount'],
                 'tax_amount_text' => '',
                 'source' => 'woocommerce',
                 'rate_id' => (int) $rate_id,
             ];
         }
-
         return $breakdown;
     }
 
@@ -144,31 +178,35 @@ class FB_WC_Document_Adapter
         if (!method_exists($item, 'get_taxes')) {
             return;
         }
-
         $taxes = $item->get_taxes();
         $line_taxes = isset($taxes['total']) && is_array($taxes['total']) ? $taxes['total'] : [];
-        if (empty($line_taxes)) {
-            return;
-        }
-
+        $applied = [];
+        $regular_tax = 0.0;
         foreach ($line_taxes as $rate_id => $amount) {
             $rate_id = absint($rate_id);
-            if ($rate_id <= 0) {
+            if ($rate_id <= 0 || !is_numeric($amount)) {
                 continue;
             }
-
             if (!isset($rows[$rate_id])) {
-                $rate = $this->get_wc_tax_rate_percent($rate_id);
-                $rows[$rate_id] = [
-                    'label' => $this->get_wc_tax_label($rate_id, $rate),
-                    'base' => 0.0,
-                    'rate' => $rate,
-                    'amount' => 0.0,
-                ];
+                throw new \RuntimeException('woocommerce_tax_item_missing');
             }
-
-            $rows[$rate_id]['base'] += $base;
-            $rows[$rate_id]['amount'] += (float) $amount;
+            $applied[$rate_id] = (float) $amount;
+            if (!$rows[$rate_id]['compound']) {
+                $regular_tax += (float) $amount;
+            }
+        }
+        // Woo keeps applied compounds in calculation order in the tax map.
+        // A compound's base includes observed preceding taxes, never quota/rate.
+        $preceding_compound_tax = 0.0;
+        foreach ($applied as $rate_id => $amount) {
+            $item_base = $base;
+            if ($rows[$rate_id]['compound']) {
+                $item_base += $regular_tax + $preceding_compound_tax;
+                $preceding_compound_tax += $amount;
+            }
+            // Match Woo's amount accumulation precision, without rounding to cents.
+            $rows[$rate_id]['base'] += wc_add_number_precision($item_base, false);
+            $rows[$rate_id]['applied'] = true;
         }
     }
 
@@ -196,7 +234,7 @@ class FB_WC_Document_Adapter
         }
 
         if ($rate !== null) {
-            return $this->format_rate((float) $rate) . '%';
+            return 'IVA ' . $this->format_rate((float) $rate) . '%';
         }
 
         return __('Impuestos', 'dacar-digital-facturas-bonitas');

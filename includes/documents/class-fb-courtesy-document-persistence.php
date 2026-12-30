@@ -349,6 +349,20 @@ class FB_Courtesy_Document_Persistence
         $meta_numbering = isset($snapshot['meta']['numbering']) && is_array($snapshot['meta']['numbering']) ? $snapshot['meta']['numbering'] : [];
         $document_id = self::resolve_document_id($document, $doc, $numbering, $meta_numbering);
         $logical_key = self::resolve_logical_key($document, $doc, $numbering, $meta_numbering, $document_id);
+        // Remote Premium outputs have no local courtesy snapshot. Project the
+        // number already validated by the adoption caller, retaining an existing
+        // identity when later output-status updates supply no number.
+        if (empty($snapshot) && $document_id === '' && class_exists(__NAMESPACE__ . '\\FB_Document_Number_Normalizer')) {
+            $number = trim((string) ($current['document_id'] ?? ''));
+            if ($number === '') {
+                $number = trim((string) ($args['document_number'] ?? ''));
+            }
+            $normalized = FB_Document_Number_Normalizer::normalize($number);
+            if (!empty($normalized['is_valid'])) {
+                $document_id = sanitize_text_field($number);
+                $logical_key = self::resolve_logical_key(['logical_key' => $current['logical_key'] ?? ''], [], [], [], $document_id);
+            }
+        }
         $storage_path = isset($args['storage_path']) ? self::sanitize_reference((string) $args['storage_path']) : (string) ($current['storage_path'] ?? '');
         $generated_at = isset($args['generated_at']) && (string) $args['generated_at'] !== ''
             ? (string) $args['generated_at']

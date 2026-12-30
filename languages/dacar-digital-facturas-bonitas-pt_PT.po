@@ -1,207 +1,3813 @@
+# Portuguese (Portugal) translations for Facturas Bonitas Premium UI.
+# Copyright (C) 2026 Dacar Digital
+# This file is distributed under the same license as the Facturas Bonitas Premium UI project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: DACAR Digital Facturas Bonitas 0.3.9\n"
+"Project-Id-Version: Facturas Bonitas Premium UI 0.4.0\n"
+"Report-Msgid-Bugs-To: https://dacardigital.com/\n"
+"POT-Creation-Date: 2026-10-11 00:00+0000\n"
+"PO-Revision-Date: 2026-10-11 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_PT\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: pt_PT <LL@li.org>\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: dacar-digital-facturas-bonitas\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
 
-#. Document message key: document.title.generic_invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.generic_invoice"
-msgid "Invoice"
-msgstr "Fatura"
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/tab-facturas.php:216 admin/views/tab-general.php:186
+msgctxt "plugin interface"
+msgid "%1$d of %2$d required fields"
+msgstr "%1$d de %2$d campos obrigatórios"
 
-#. Document message key: document.title.simplified_invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.simplified_invoice"
-msgid "Simplified invoice"
-msgstr "Fatura simplificada"
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/tab-facturas.php:319
+#, python-format
+msgctxt "plugin interface"
+msgid "%d active document types"
+msgstr "%d tipos de documento ativos"
 
-#. Document message key: document.title.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.title.courtesy"
-msgid "Courtesy receipt"
-msgstr "Comprovativo de cortesia"
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/pdfs-page.php:244
+#, python-format
+msgctxt "plugin interface"
+msgid "%d on screen"
+msgstr "%d no ecrã"
 
-#. Document message key: document.reference.number
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.reference.number"
-msgid "Number"
-msgstr "Número"
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:167
+msgctxt "plugin interface"
+msgid "A confirmed reference is required to save."
+msgstr "É necessária uma referência confirmada para guardar."
 
-#. Document message key: document.reference.reference
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.reference.reference"
-msgid "Reference"
-msgstr "Referência"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:184
+msgctxt "plugin interface"
+msgid ""
+"A courtesy receipt has no fiscal validity and does not replace an invoice. It is a receipt of the"
+" purchase."
+msgstr ""
+"Um comprovativo de cortesia não tem validade fiscal e não substitui uma fatura. É um comprovativo"
+" da compra."
 
-#. Document message key: document.date
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.date"
-msgid "Date"
-msgstr "Data"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:63
+msgctxt "plugin interface"
+msgid "A draft is pending; the selection does not change documents until you save the design."
+msgstr "Existe um rascunho pendente; a seleção não altera os documentos até guardar o design."
 
-#. Document message key: party.issuer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.issuer"
-msgid "Issuer"
-msgstr "Emitente"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:390 admin/views/tab-facturas.php:432 admin/views/tab-general.php:355
+#: admin/views/tab-general.php:397
+msgctxt "plugin interface"
+msgid "A-Z, 0-9; the second segment is optional."
+msgstr "A-Z, 0-9; o segundo segmento é opcional."
 
-#. Document message key: party.customer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.customer"
-msgid "Customer"
-msgstr "Cliente"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:357 admin/views/tab-general.php:322
+msgctxt "plugin interface"
+msgid "A-Z, 0-9; you can add an optional second segment, for example FS/BYP/."
+msgstr "A-Z, 0-9; pode acrescentar um segundo segmento opcional, por exemplo FS/BYP/."
 
-#. Document message key: party.tax_id.seller
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.tax_id.seller"
-msgid "Tax ID"
-msgstr "NIF"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:140
+msgctxt "plugin interface"
+msgid "A4 workspace"
+msgstr "Área A4"
 
-#. Document message key: party.tax_id.customer
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.tax_id.customer"
-msgid "Tax ID"
-msgstr "NIF"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1255
+msgctxt "plugin interface"
+msgid "ACTIVE"
+msgstr "ATIVO"
 
-#. Document message key: party.address
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.address"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:257
+msgctxt "plugin interface"
+msgid "Actions"
+msgstr "Ações"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1265
+msgctxt "plugin interface"
+msgid "Activate"
+msgstr "Ativar"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:97
+msgctxt "plugin interface"
+msgid "Activate license"
+msgstr "Ativar a licença"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:80
+msgctxt "plugin interface"
+msgid ""
+"Activating Premium sends the code, domain, environment, required versions and technical site "
+"identifiers. Premium features may send visual settings, assets and the document data needed to "
+"provide the service."
+msgstr ""
+"A ativação de Premium envia o código, o domínio, o ambiente, as versões necessárias e os "
+"identificadores técnicos do site. As funcionalidades Premium podem enviar definições visuais, "
+"recursos e dados documentais necessários para prestar o serviço."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:139
+msgctxt "plugin interface"
+msgid "Activating template..."
+msgstr "A ativar o modelo..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:59
+msgctxt "plugin interface"
+msgid "Activation"
+msgstr "Ativação"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:95
+msgctxt "plugin interface"
+msgid "Activation code"
+msgstr "Código de ativação"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:162
+msgctxt "plugin interface"
+msgid "Active design not verified; your draft is kept."
+msgstr "Design ativo não verificado; o rascunho é conservado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:174
+msgctxt "plugin interface"
+msgid "Active period"
+msgstr "Período ativo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1101
+msgctxt "plugin interface"
+msgid "Add a full-page corporate background to your invoice."
+msgstr "Acrescente um fundo empresarial de página inteira à fatura."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:124 admin/views/tab-general.php:113
+msgctxt "plugin interface"
 msgid "Address"
 msgstr "Morada"
 
-#. Document message key: party.location
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.location"
-msgid "Location"
-msgstr "Localidade"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:158 admin/views/tab-general.php:147
+msgctxt "plugin interface"
+msgid "Advanced document settings"
+msgstr "Definições avançadas dos documentos"
 
-#. Document message key: party.email
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: party.email"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:419
+msgctxt "plugin interface"
+msgid "Alignment"
+msgstr "Alinhamento"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:38 admin/views/pdfs-page.php:215
+msgctxt "plugin interface"
+msgid "All"
+msgstr "Todas"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:332 admin/views/tab-general.php:297
+msgctxt "plugin interface"
+msgid ""
+"All required issuer details are complete. You can now check the design with complete document "
+"information."
+msgstr ""
+"Todos os dados obrigatórios do emitente estão preenchidos. Já pode verificar o design com "
+"informação documental completa."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:400 admin/views/tab-general.php:365
+msgctxt "plugin interface"
+msgid "Allow standard invoices on customer request"
+msgstr "Permitir faturas normais a pedido do cliente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:33
+msgctxt "plugin interface"
+msgid "Authority unavailable"
+msgstr "Autoridade indisponível"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:350 admin/views/settings-page.php:749
+msgctxt "plugin interface"
+msgid "Available from Basic."
+msgstr "Disponível a partir de Basic."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:386
+msgctxt "plugin interface"
+msgid "Available in Basic"
+msgstr "Disponível em Basic"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:371
+msgctxt "plugin interface"
+msgid "Available in Pro"
+msgstr "Disponível em Pro"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:406 admin/views/tab-facturas.php:421
+msgctxt "plugin interface"
+msgid "Awaiting completion"
+msgstr "A aguardar conclusão"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:661
+msgctxt "plugin interface"
+msgid "Background intensity"
+msgstr "Intensidade do fundo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:619 admin/views/settings-page.php:647
+msgctxt "plugin interface"
+msgid "Base background"
+msgstr "Fundo base"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:176
+msgctxt "plugin interface"
+msgid "Base series"
+msgstr "Série base"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:109 admin/views/settings-page.php:115
+msgctxt "plugin interface"
+msgid "Basic"
+msgstr "Basic"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:511
+msgctxt "plugin interface"
+msgid "Basic pack: 4 fixed fonts"
+msgstr "Conjunto Basic: 4 tipos de letra fixos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:509
+msgctxt "plugin interface"
+msgid "Basic unlocks more fonts."
+msgstr "Basic disponibiliza mais tipos de letra."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:523
+msgctxt "plugin interface"
+msgid "Basic uses a fixed font pack. Pro lets you choose the global font."
+msgstr "Basic utiliza um conjunto fixo de tipos de letra. Pro permite escolher o tipo de letra global."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:99
+msgctxt "plugin interface"
+msgid "Basic workflow"
+msgstr "Funcionamento básico"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:395
+msgctxt "plugin interface"
+msgid "Batch operations and ZIP"
+msgstr "Operações em lote e ZIP"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:2193
+msgctxt "plugin interface"
+msgid "Batch regeneration: %1$d OK, %2$d FAIL."
+msgstr "Regeneração em lote: %1$d sucessos, %2$d falhas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:78
+msgctxt "plugin interface"
+msgid "Before connecting Premium"
+msgstr "Antes de ligar Premium"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1140
+msgctxt "plugin interface"
+msgid "Black text"
+msgstr "Texto preto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:37
+msgctxt "plugin interface"
+msgid "Bonitas"
+msgstr "Bonitas"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:134
+msgctxt "plugin interface"
+msgid "Browse issued documents and use the A4 workspace without leaving this screen."
+msgstr "Consulte os documentos emitidos e utilize a área de trabalho A4 sem sair deste ecrã."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:122 admin/views/tab-general.php:111
+msgctxt "plugin interface"
+msgid "Business name"
+msgstr "Nome da empresa"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:245 admin/views/tab-general.php:215
+msgctxt "plugin interface"
+msgid "Business name / Full name *"
+msgstr "Nome da empresa / Nome completo *"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/tab-licencia.php:85
+msgctxt "plugin interface"
+msgid ""
+"By clicking Activate license, you start this connection and accept the <a href=\"%1$s\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">terms of service</a>. See also the <a href=\"%2$s\""
+" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a>."
+msgstr ""
+"Ao clicar em Ativar a licença, inicia esta ligação e aceita os <a href=\"%1$s\" target=\"_blank\""
+" rel=\"noopener noreferrer\">termos do serviço</a>. Consulte também a <a href=\"%2$s\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">política de privacidade</a>."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:450 admin/views/tab-general.php:415
+msgctxt "plugin interface"
+msgid "By differences"
+msgstr "Por diferenças"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:449 admin/views/tab-general.php:414
+msgctxt "plugin interface"
+msgid "By replacement"
+msgstr "Por substituição"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:423
+msgctxt "plugin interface"
+msgid "Center"
+msgstr "Centro"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:164
+msgctxt "plugin interface"
+msgid "Checking active design..."
+msgstr "A verificar o design ativo..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:125 admin/views/tab-general.php:114
+msgctxt "plugin interface"
+msgid "City"
+msgstr "Cidade"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:267 admin/views/tab-general.php:237
+msgctxt "plugin interface"
+msgid "City *"
+msgstr "Cidade *"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1251
+msgctxt "plugin interface"
+msgid "Close"
+msgstr "Fechar"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:569
+msgctxt "plugin interface"
+msgid "Colors"
+msgstr "Cores"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:56
+msgctxt "plugin interface"
+msgid "Complete"
+msgstr "Completo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:32 admin/views/tab-facturas.php:379
+#: admin/views/tab-general.php:344
+msgctxt "plugin interface"
+msgid "Configurable"
+msgstr "Configurável"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:118
+msgctxt "plugin interface"
+msgid "Configure its own series. This document type is non-fiscal and separate from the legal series."
+msgstr ""
+"Configure uma série própria. Este tipo de documento não tem validade fiscal e é separado das "
+"séries legais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:381 admin/views/tab-general.php:346
+msgctxt "plugin interface"
+msgid ""
+"Configure numbering here to prepare standard invoices on explicit request. In this phase, the "
+"customer must select \"I want an invoice\" and provide their tax details."
+msgstr ""
+"Configure a numeração para preparar faturas normais mediante pedido explícito. Nesta fase, o "
+"cliente tem de selecionar «Quero uma fatura» e fornecer os dados fiscais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:423 admin/views/tab-general.php:388
+msgctxt "plugin interface"
+msgid ""
+"Configure numbering, correction type and correction method here. In this phase, this document "
+"type is prepared for manual use."
+msgstr ""
+"Configure a numeração, o tipo e o método de correção. Nesta fase, este tipo de documento está "
+"preparado para utilização manual."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:167
+msgctxt "plugin interface"
+msgid ""
+"Configure the document types Facturas Bonitas uses for simplified, standard and corrective "
+"invoices."
+msgstr ""
+"Configure os tipos de documento de Facturas Bonitas para faturas simplificadas, normais e "
+"retificativas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:20
+msgctxt "plugin interface"
+msgid "Configure the plugin appearance and manage both the WooCommerce workflow and manual documents."
+msgstr "Configure a aparência do plugin e gira o fluxo WooCommerce e os documentos manuais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:342 admin/views/tab-general.php:307
+msgctxt "plugin interface"
+msgid ""
+"Configure the three document types planned for this phase here. Simplified invoices are enabled "
+"by default; standard invoices can be prepared for explicit requests, and corrective invoices are "
+"prepared for manual use."
+msgstr ""
+"Configure aqui os três tipos de documento previstos para esta fase. As faturas simplificadas "
+"estão ativas por predefinição; as faturas normais podem ser preparadas para pedidos explícitos e "
+"as retificativas para utilização manual."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:287 admin/views/tab-general.php:257
+msgctxt "plugin interface"
+msgid "Contact"
+msgstr "Contacto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1071
+msgctxt "plugin interface"
+msgid "Corporate background"
+msgstr "Fundo empresarial"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:769
+msgctxt "plugin interface"
+msgid "Corporate backgrounds and watermarks cannot be enabled together. Enabling one disables the other."
+msgstr ""
+"O fundo empresarial e a marca de água não podem estar ativos em simultâneo. Ativar um desativa o "
+"outro."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:447 admin/views/tab-general.php:412
+msgctxt "plugin interface"
+msgid "Correction method"
+msgstr "Método de correção"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:439 admin/views/tab-general.php:404
+msgctxt "plugin interface"
+msgid "Correction type"
+msgstr "Tipo de correção"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:422 admin/views/tab-facturas.php:491 admin/views/tab-general.php:387
+#: admin/views/tab-general.php:456
+msgctxt "plugin interface"
+msgid "Corrective invoice"
+msgstr "Fatura retificativa"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:457 admin/views/tab-general.php:422
+msgctxt "plugin interface"
+msgid "Corrective invoice available in Basic"
+msgstr "Fatura retificativa disponível em Basic"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:128 admin/views/tab-general.php:117
+msgctxt "plugin interface"
+msgid "Country"
+msgstr "País"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:279 admin/views/tab-general.php:249
+msgctxt "plugin interface"
+msgid "Country *"
+msgstr "País *"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:310
+msgctxt "plugin interface"
+msgid "Courtesy"
+msgstr "Cortesia"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:35 admin/views/tab-documento-cortesia.php:43
+#: admin/views/tab-documento-cortesia.php:117
+msgctxt "plugin interface"
+msgid "Courtesy receipt"
+msgstr "Comprovativo de cortesia"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/partials/factura-cabina.php:82
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s"
+msgstr "Comprovativo de cortesia %s"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:2509
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s found."
+msgstr "Comprovativo de cortesia %s encontrado."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/partials/factura-cabina.php:65
+#, python-format
+msgctxt "plugin interface"
+msgid "Courtesy receipt %s loaded in DIN A4 at 2/3 scale."
+msgstr "Comprovativo de cortesia %s carregado em DIN A4 à escala 2/3."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:302
+msgctxt "plugin interface"
+msgid "Courtesy receipt from %1$s - Order #%2$s"
+msgstr "Comprovativo de cortesia de %1$s - Encomenda n.º %2$s"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:399
+msgctxt "plugin interface"
+msgid "Courtesy receipt resent successfully."
+msgstr "Comprovativo de cortesia reenviado com sucesso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:77
+msgctxt "plugin interface"
+msgid "Courtesy receipt viewer at A4 scale"
+msgstr "Visualizador de comprovativos de cortesia à escala A4"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/pdfs-page.php:131
+#, python-format
+msgctxt "plugin interface"
+msgid "Current plan: %s"
+msgstr "Plano atual: %s"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:162 admin/views/tab-facturas.php:368
+#: admin/views/tab-facturas.php:410 admin/views/tab-facturas.php:460 admin/views/tab-general.php:333
+#: admin/views/tab-general.php:375 admin/views/tab-general.php:425
+msgctxt "plugin interface"
+msgid "Current preview"
+msgstr "Pré-visualização atual"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:143
+msgctxt "plugin interface"
+msgid "Custom"
+msgstr "Personalizado"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:164 admin/views/pdfs-page.php:255
+msgctxt "plugin interface"
+msgid "Customer"
+msgstr "Cliente"
+
+#. Interface text only; context separates UI from document translations.
+#: facturas-bonitas.php:99 facturas-bonitas.php:112
+msgctxt "plugin interface"
+msgid ""
+"DACAR Digital Facturas Bonitas Premium requires a compatible version of DACAR Digital Facturas "
+"Bonitas Free installed and active."
+msgstr ""
+"DACAR Digital Facturas Bonitas Premium requer uma versão compatível de DACAR Digital Facturas "
+"Bonitas Free instalada e ativa."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:254
+msgctxt "plugin interface"
+msgid "Date"
+msgstr "Data"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1173
+msgctxt "plugin interface"
+msgid "Design"
+msgstr "Design"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1233
+msgctxt "plugin interface"
+msgid "Design preview"
+msgstr "Pré-visualização do design"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:168
+msgctxt "plugin interface"
+msgid "Design saved, but the local copy still needs confirmation. Reload to recover without saving again."
+msgstr ""
+"Design guardado, mas falta confirmar a cópia local. Volte a carregar para recuperar sem guardar "
+"novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:145 admin/class-fb-admin.php:157
+msgctxt "plugin interface"
+msgid "Design saved."
+msgstr "Design guardado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:160
+msgctxt "plugin interface"
+msgid "Design saved; the local copy still needs confirmation."
+msgstr "Design guardado; falta confirmar a cópia local."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:100
+msgctxt "plugin interface"
+msgid "Details"
+msgstr "Detalhes"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:36
+msgctxt "plugin interface"
+msgid "Disabled"
+msgstr "Desativado"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1184
+msgctxt "plugin interface"
+msgid "Discard draft"
+msgstr "Descartar o rascunho"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:170
+msgctxt "plugin interface"
+msgid "Discard the pending draft and load the active design?"
+msgstr "Descartar o rascunho pendente e carregar o design ativo?"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:112
+msgctxt "plugin interface"
+msgid "Disconnect from this website"
+msgstr "Desligar deste site"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:101
+msgctxt "plugin interface"
+msgid ""
+"Disconnecting removes local credentials and permissions when the service confirms the operation. "
+"Your documents, numbering and local settings are kept."
+msgstr ""
+"A desconexão remove as credenciais e permissões locais quando o serviço confirma a operação. Os "
+"documentos, a numeração e as definições locais são conservados."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:43
+msgctxt "plugin interface"
+msgid "Disconnection could not be confirmed. Credentials are kept so you can try again."
+msgstr ""
+"Não foi possível confirmar a desconexão. As credenciais são conservadas para poder tentar "
+"novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:252
+msgctxt "plugin interface"
+msgid "Document"
+msgstr "Documento"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:159 admin/views/tab-general.php:148
+msgctxt "plugin interface"
+msgid "Document setup in progress"
+msgstr "Configuração dos documentos em curso"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:171
+msgctxt "plugin interface"
+msgid "Document types"
+msgstr "Tipos de documento"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:138
+msgctxt "plugin interface"
+msgid "Document views"
+msgstr "Vistas de documentos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:78 admin/class-fb-admin.php:79 admin/views/pdfs-page.php:133
+msgctxt "plugin interface"
+msgid "Documents"
+msgstr "Documentos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:160
+msgctxt "plugin interface"
+msgid "Documents in view"
+msgstr "Documentos apresentados"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:188 admin/views/partials/factura-cabina.php:190
+#: admin/views/pdfs-page.php:375 includes/pdf-output/class-fb-pdf-my-account.php:59
+msgctxt "plugin interface"
+msgid "Download"
+msgstr "Descarregar"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-print.php:154 includes/pdf-output/class-fb-pdf-print.php:283
+msgctxt "plugin interface"
+msgid "Download PDF"
+msgstr "Descarregar PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:321
+msgctxt "plugin interface"
+msgid "Download document"
+msgstr "Descarregar o documento"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:117
+msgctxt "plugin interface"
+msgid "Download invoice PDF"
+msgstr "Descarregar fatura PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:41
+msgctxt "plugin interface"
+msgid "Download receipt"
+msgstr "Descarregar o comprovativo"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:91
+msgctxt "plugin interface"
+msgid "Download receipt PDF"
+msgstr "Descarregar o comprovativo PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:158
+msgctxt "plugin interface"
+msgid "Draft pending; the active design has not changed."
+msgstr "Rascunho pendente; o design ativo não foi alterado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:485
+msgctxt "plugin interface"
+msgid "EB Garamond"
+msgstr "EB Garamond"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:296 admin/views/tab-general.php:266
+msgctxt "plugin interface"
 msgid "Email"
-msgstr "Email"
+msgstr "E-mail"
 
-#. Document message key: item.description
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.description"
-msgid "Description"
-msgstr "Descrição"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:44
+msgctxt "plugin interface"
+msgid ""
+"Enable a visual receipt of the purchase for cases where this configuration should not issue an "
+"invoice."
+msgstr ""
+"Ative um comprovativo visual da compra para os casos em que esta configuração não deve emitir uma"
+" fatura."
 
-#. Document message key: item.quantity
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.quantity"
-msgid "Qty."
-msgstr "Qtd."
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1106
+msgctxt "plugin interface"
+msgid "Enable corporate background"
+msgstr "Ativar o fundo empresarial"
 
-#. Document message key: item.unit_price
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.unit_price"
-msgid "Price"
-msgstr "Preço"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:91
+msgctxt "plugin interface"
+msgid "Enable courtesy receipt"
+msgstr "Ativar comprovativo de cortesia"
 
-#. Document message key: item.fallback_description
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: item.fallback_description"
-msgid "Product"
-msgstr "Produto"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:35
+msgctxt "plugin interface"
+msgid "Enabled"
+msgstr "Ativo"
 
-#. Document message key: tax.rate
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.rate"
-msgid "VAT"
-msgstr "IVA"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:346 admin/views/tab-general.php:311
+msgctxt "plugin interface"
+msgid "Enabled by default"
+msgstr "Ativa por predefinição"
 
-#. Document message key: tax.taxable_base
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.taxable_base"
-msgid "Taxable base"
-msgstr "Base tributável"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:61
+msgctxt "plugin interface"
+msgid ""
+"Enabling this option saves your preference. Saving these settings does not generate documents or "
+"change numbering."
+msgstr ""
+"A ativação desta opção guarda a sua preferência. Guardar estas definições não gera documentos nem"
+" altera a numeração."
 
-#. Document message key: tax.amount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.amount"
-msgid "VAT amount"
-msgstr "Valor do IVA"
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2454
+msgctxt "plugin interface"
+msgid "Enter an invoice number to load the PDF."
+msgstr "Introduza um número de fatura para carregar o PDF."
 
-#. Document message key: tax.generic
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.generic"
-msgid "Taxes"
-msgstr "Impostos"
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2159
+msgctxt "plugin interface"
+msgid "Error regenerating PDF."
+msgstr "Erro ao regenerar o PDF."
 
-#. Document message key: common.total
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.total"
-msgid "Total"
-msgstr "Total"
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2179
+msgctxt "plugin interface"
+msgid "Error restoring the version."
+msgstr "Erro ao restaurar a versão."
 
-#. Document message key: document.grand_total.invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.grand_total.invoice"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:429 admin/views/pdfs-page.php:432
+msgctxt "plugin interface"
+msgid "Export diagnostics"
+msgstr "Exportar diagnóstico"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:160
+msgctxt "plugin interface"
+msgid "FN/000001/2026"
+msgstr "FN/000001/2026"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:223
+msgctxt "plugin interface"
+msgid "FN/000029/2026"
+msgstr "FN/000029/2026"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:790
+msgctxt "plugin interface"
+msgid "FREE only allows text watermarks."
+msgstr "FREE permite apenas marcas de água de texto."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:58 admin/class-fb-admin.php:59 includes/class-fb-privacy.php:35
+msgctxt "plugin interface"
+msgid "Facturas Bonitas"
+msgstr "Facturas Bonitas"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:19
+msgctxt "plugin interface"
+msgid "Facturas Bonitas - Settings"
+msgstr "Facturas Bonitas - Definições"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-orchestrator.php:1302
+msgctxt "plugin interface"
+msgid ""
+"Facturas Bonitas could not complete the document automatically. Check its status before trying "
+"again."
+msgstr ""
+"O Facturas Bonitas não conseguiu concluir o documento automaticamente. Verifique o estado antes "
+"de tentar novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:225
+msgctxt "plugin interface"
+msgid "Filter"
+msgstr "Filtrar"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:473
+msgctxt "plugin interface"
+msgid "First"
+msgstr "Primeira"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:507
+msgctxt "plugin interface"
+msgid "Font: Inter (fixed in FREE)"
+msgstr "Tipo de letra: Inter (fixo em FREE)"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:451
+msgctxt "plugin interface"
+msgid "Fonts"
+msgstr "Tipos de letra"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:722
+msgctxt "plugin interface"
+msgid "Footer"
+msgstr "Rodapé"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:745 admin/views/settings-page.php:753
+msgctxt "plugin interface"
+msgid "Footer text"
+msgstr "Texto do rodapé"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:488 admin/views/tab-general.php:453
+msgctxt "plugin interface"
+msgid ""
+"For customers who need a full invoice in their name or their business name. Summary invoices "
+"group several transactions for the same customer within the same month."
+msgstr ""
+"Para clientes que precisam de uma fatura completa em seu nome ou no da empresa. As faturas de "
+"resumo agrupam várias operações do mesmo cliente no mesmo mês."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:484 admin/views/tab-general.php:449
+msgctxt "plugin interface"
+msgid ""
+"For regular sales where the customer does not request a full invoice or provide tax details. This"
+" is the default automatic option."
+msgstr ""
+"Para vendas habituais em que o cliente não pede uma fatura completa nem fornece dados fiscais. É "
+"a opção automática predefinida."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:21
+msgctxt "plugin interface"
+msgid "Free active"
+msgstr "Free ativo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2876
+msgctxt "plugin interface"
+msgid "Free settings saved locally."
+msgstr "Definições Free guardadas localmente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:525
+msgctxt "plugin interface"
+msgid "Full PRO+ catalog"
+msgstr "Catálogo PRO+ completo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:263 admin/views/tab-general.php:233
+msgctxt "plugin interface"
+msgid "Full address *"
+msgstr "Morada completa *"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:33 admin/views/tab-general.php:154
+msgctxt "plugin interface"
+msgid "General"
+msgstr "Geral"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:69 admin/class-fb-admin.php:70
+msgctxt "plugin interface"
+msgid "General settings"
+msgstr "Definições gerais"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2884
+msgctxt "plugin interface"
+msgid "General settings saved."
+msgstr "Definições gerais guardadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:33
+msgctxt "plugin interface"
+msgid "Generated"
+msgstr "Gerado"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:167
+msgctxt "plugin interface"
+msgid "Generated in this view"
+msgstr "Gerado nesta vista"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:140
+msgctxt "plugin interface"
+msgid "Generating Premium preview..."
+msgstr "A gerar a pré-visualização Premium..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:527
+msgctxt "plugin interface"
+msgid "Global font"
+msgstr "Tipo de letra global"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:470
+msgctxt "plugin interface"
+msgid "Go"
+msgstr "Ir"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:467
+msgctxt "plugin interface"
+msgid "Go to page"
+msgstr "Ir para a página"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:638
+msgctxt "plugin interface"
+msgid "Green"
+msgstr "Verde"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:99
+msgctxt "plugin interface"
+msgid "Header"
+msgstr "Cabeçalho"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:309
+msgctxt "plugin interface"
+msgid ""
+"Hello,\n"
+"\n"
+"Please find attached the courtesy receipt for order #%1$s again.\n"
+"\n"
+"Thank you."
+msgstr ""
+"Olá,\n"
+"\n"
+"Segue novamente em anexo o comprovativo de cortesia da encomenda n.º %1$s.\n"
+"\n"
+"Obrigado."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:273
+msgctxt "plugin interface"
+msgid ""
+"Hello,\n"
+"\n"
+"Please find attached the invoice PDF for order #%1$s again.\n"
+"\n"
+"Thank you."
+msgstr ""
+"Olá,\n"
+"\n"
+"Segue novamente em anexo a fatura PDF da encomenda n.º %1$s.\n"
+"\n"
+"Obrigado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:346 admin/views/settings-page.php:836
+#: admin/views/settings-page.php:918 admin/views/settings-page.php:1014
+msgctxt "plugin interface"
+msgid "Image"
+msgstr "Imagem"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:99
+msgctxt "plugin interface"
+msgid "Image optimized and ready."
+msgstr "Imagem otimizada e pronta."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:102
+msgctxt "plugin interface"
+msgid "Image prepared with a quality warning."
+msgstr "Imagem preparada com aviso de qualidade."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:103
+msgctxt "plugin interface"
+msgid "Image prepared. Check the preview to see whether the quality meets your needs."
+msgstr "Imagem preparada. Verifique a pré-visualização para avaliar se a qualidade é adequada."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1127
+msgctxt "plugin interface"
+msgid "Impact mode"
+msgstr "Modo Impacto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:54 admin/views/tab-documento-cortesia.php:103
+#: admin/views/tab-documento-cortesia.php:107
+msgctxt "plugin interface"
+msgid "Inactive"
+msgstr "Inativa"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:30
+msgctxt "plugin interface"
+msgid "Included in Free"
+msgstr "Incluído no Free"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1077
+msgctxt "plugin interface"
+msgid "Insufficient permissions"
+msgstr "Permissões insuficientes"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:477 admin/views/settings-page.php:498
+msgctxt "plugin interface"
+msgid "Inter"
+msgstr "Inter"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1069
+msgctxt "plugin interface"
+msgid "Invalid request"
+msgstr "Pedido inválido"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1068
+msgctxt "plugin interface"
+msgid "Invalid request."
+msgstr "Pedido inválido."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2212
+msgctxt "plugin interface"
+msgid "Invalid security token for batch regeneration."
+msgstr "Token de segurança inválido para regeneração em lote."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2263
+msgctxt "plugin interface"
+msgid "Invalid security token for exporting logs."
+msgstr "Token de segurança inválido para exportar registos."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1424
+msgctxt "plugin interface"
+msgid "Invalid security token for regenerating invoices."
+msgstr "Token de segurança inválido para regenerar faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2338
+msgctxt "plugin interface"
+msgid "Invalid security token for restoring versions."
+msgstr "Token de segurança inválido para restaurar versões."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2840
+msgctxt "plugin interface"
+msgid "Invalid security token for saving settings."
+msgstr "Token de segurança inválido para guardar as definições."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:217
+msgctxt "plugin interface"
+msgid "Invalid security token for the ZIP download."
+msgstr "Token de segurança inválido para descarregar o ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2083
+msgctxt "plugin interface"
+msgid "Invalid security token for the invoice search."
+msgstr "Token de segurança inválido para a pesquisa de faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:60 admin/views/partials/factura-cabina.php:159
+msgctxt "plugin interface"
+msgid "Invoice"
+msgstr "Fatura"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/partials/factura-cabina.php:87
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s"
+msgstr "Fatura %s"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:2514
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s found."
+msgstr "Fatura %s encontrada."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/partials/factura-cabina.php:70
+#, python-format
+msgctxt "plugin interface"
+msgid "Invoice %s loaded in DIN A4 at 2/3 scale."
+msgstr "Fatura %s carregada em DIN A4 à escala 2/3."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:179
+msgctxt "plugin interface"
+msgid "Invoice PDF resent successfully."
+msgstr "Fatura PDF reenviada com sucesso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:90
+msgctxt "plugin interface"
+msgid "Invoice actions"
+msgstr "Ações da fatura"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:266
+msgctxt "plugin interface"
+msgid "Invoice from %1$s - Order #%2$s"
+msgstr "Fatura de %1$s - Encomenda n.º %2$s"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:58 admin/views/pdfs-page.php:222
+msgctxt "plugin interface"
+msgid "Invoice number"
+msgstr "Número da fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:173
+msgctxt "plugin interface"
 msgid "Invoice total"
 msgstr "Total da fatura"
 
-#. Document message key: document.grand_total.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: document.grand_total.courtesy"
-msgid "Order total"
-msgstr "Total da encomenda"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:78
+msgctxt "plugin interface"
+msgid "Invoice viewer at A4 scale"
+msgstr "Visualizador de faturas à escala A4"
 
-#. Document message key: footer.invoice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.invoice"
-msgid "Invoice created with Facturas Bonitas by Dacar Digital"
-msgstr "Fatura criada com Facturas Bonitas por Dacar Digital"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:54
+msgctxt "plugin interface"
+msgid "Invoice workspace"
+msgstr "Área de faturas"
 
-#. Document message key: footer.courtesy
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.courtesy"
-msgid "Courtesy receipt created with Facturas Bonitas by Dacar Digital"
-msgstr "Comprovativo criado com Facturas Bonitas por Dacar Digital"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:34 admin/views/tab-facturas.php:165
+msgctxt "plugin interface"
+msgid "Invoices"
+msgstr "Faturas"
 
-#. Document message key: footer.non_fiscal_notice
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: footer.non_fiscal_notice"
-msgid "Document has no fiscal validity — this is not an invoice"
-msgstr "Documento sem validade fiscal — não é uma fatura"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:166
+msgctxt "plugin interface"
+msgid "Invoices and numbering"
+msgstr "Faturas e numeração"
 
-#. Document message key: common.subtotal
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.subtotal"
-msgid "Subtotal"
-msgstr "Subtotal"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:35
+msgctxt "plugin interface"
+msgid "Issue"
+msgstr "Emissão"
 
-#. Document message key: common.discount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.discount"
-msgid "Discount"
-msgstr "Desconto"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:155
+msgctxt "plugin interface"
+msgid "Issued document summary"
+msgstr "Resumo dos documentos emitidos"
 
-#. Document message key: common.shipping
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: common.shipping"
-msgid "Shipping"
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:144
+msgctxt "plugin interface"
+msgid "Issued documents"
+msgstr "Documentos emitidos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:61
+msgctxt "plugin interface"
+msgid "Issued invoice"
+msgstr "Fatura emitida"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:455
+msgctxt "plugin interface"
+msgid "Issued invoice pagination"
+msgstr "Paginação das faturas emitidas"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:163 admin/views/tab-general.php:286
+msgctxt "plugin interface"
+msgid "Issuer"
+msgstr "Emitente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:155
+msgctxt "plugin interface"
+msgid "Issuer details"
+msgstr "Dados do emitente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:210 admin/views/tab-general.php:180
+msgctxt "plugin interface"
+msgid "Issuer information"
+msgstr "Informações do emitente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:160
+msgctxt "plugin interface"
+msgid "Issuer profile"
+msgstr "Perfil do emitente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:146 admin/views/settings-page.php:556
+#: admin/views/settings-page.php:1256
+msgctxt "plugin interface"
+msgid "LOCKED"
+msgstr "BLOQUEADO"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:366 admin/views/settings-page.php:410
+msgctxt "plugin interface"
+msgid "Large"
+msgstr "Grande"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:482
+msgctxt "plugin interface"
+msgid "Last"
+msgstr "Última"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:484
+msgctxt "plugin interface"
+msgid "Lato"
+msgstr "Lato"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:422
+msgctxt "plugin interface"
+msgid "Left"
+msgstr "Esquerda"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:38 admin/views/tab-licencia.php:49 admin/views/tab-licencia.php:65
+msgctxt "plugin interface"
+msgid "License"
+msgstr "Licença"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:26
+msgctxt "plugin interface"
+msgid "License canceled"
+msgstr "Licença cancelada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:36
+msgctxt "plugin interface"
+msgid "License connected successfully."
+msgstr "Licença ligada com sucesso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:42
+msgctxt "plugin interface"
+msgid "License disconnected from this website."
+msgstr "Licença desligada deste site."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:27
+msgctxt "plugin interface"
+msgid "License expired"
+msgstr "Licença expirada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:30
+msgctxt "plugin interface"
+msgid "License revoked"
+msgstr "Licença revogada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:28
+msgctxt "plugin interface"
+msgid "License suspended"
+msgstr "Licença suspensa"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:29
+msgctxt "plugin interface"
+msgid "License under review"
+msgstr "Licença em análise"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:239
+msgctxt "plugin interface"
+msgid "List"
+msgstr "Lista"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:74
+msgctxt "plugin interface"
+msgid "Load a document to view it here without leaving this screen."
+msgstr "Carregue um documento para o consultar aqui sem sair deste ecrã."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:75
+msgctxt "plugin interface"
+msgid "Load an invoice to view it here without leaving this screen."
+msgstr "Carregue uma fatura para a consultar aqui sem sair deste ecrã."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:56
+msgctxt "plugin interface"
+msgid ""
+"Load an issued courtesy receipt in the A4 viewer. You can download or print it without leaving "
+"this screen."
+msgstr ""
+"Carregue um comprovativo de cortesia emitido no visualizador A4. Pode descarregá-lo ou imprimi-lo"
+" sem sair deste ecrã."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:57
+msgctxt "plugin interface"
+msgid "Load an issued invoice in the A4 viewer. You can download or print it without leaving this screen."
+msgstr ""
+"Carregue uma fatura emitida no visualizador A4. Pode descarregá-la ou imprimi-la sem sair deste "
+"ecrã."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:59
+msgctxt "plugin interface"
+msgid "Load invoice"
+msgstr "Carregar fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:171 admin/views/partials/factura-cabina.php:115
+msgctxt "plugin interface"
+msgid "Loading..."
+msgstr "A carregar..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:240
+msgctxt "plugin interface"
+msgid "Located documents"
+msgstr "Documentos encontrados"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:282
+msgctxt "plugin interface"
+msgid "Logo"
+msgstr "Logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:374
+msgctxt "plugin interface"
+msgid "Logo font weight"
+msgstr "Espessura do tipo de letra do logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:387
+msgctxt "plugin interface"
+msgid "Logo image"
+msgstr "Imagem do logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:405
+msgctxt "plugin interface"
+msgid "Logo image size"
+msgstr "Tamanho da imagem do logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:434
+msgctxt "plugin interface"
+msgid "Logo over corporate background"
+msgstr "Logótipo sobre o fundo empresarial"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:355
+msgctxt "plugin interface"
+msgid "Logo text"
+msgstr "Texto do logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:360
+msgctxt "plugin interface"
+msgid "Logo text size"
+msgstr "Tamanho do texto do logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1155
+msgctxt "plugin interface"
+msgid "Low values (5-15) are recommended."
+msgstr "Recomendam-se valores baixos (5-15)."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:454
+msgctxt "plugin interface"
+msgid "Main font for the document."
+msgstr "Tipo de letra principal do documento."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/settings-page.php:757
+#, python-format
+msgctxt "plugin interface"
+msgid "Maximum %d characters and 2 lines."
+msgstr "Máximo de %d caracteres e 2 linhas."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/tab-facturas.php:372 admin/views/tab-facturas.php:414 admin/views/tab-facturas.php:464
+#: admin/views/tab-general.php:337 admin/views/tab-general.php:379 admin/views/tab-general.php:429
+#, python-format
+msgctxt "plugin interface"
+msgid "Maximum %d characters in total."
+msgstr "Máximo de %d caracteres no total."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:378 admin/views/settings-page.php:666
+msgctxt "plugin interface"
+msgid "Medium"
+msgstr "Médio"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:481
+msgctxt "plugin interface"
+msgid "Merriweather"
+msgstr "Merriweather"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:34 includes/class-fb-templates.php:35
+#: includes/class-fb-templates.php:109
+msgctxt "plugin interface"
+msgid "Minimal Free"
+msgstr "Minimal Free"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1027
+msgctxt "plugin interface"
+msgid "Mode"
+msgstr "Modo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:205
+msgctxt "plugin interface"
+msgid "Month"
+msgstr "Mês"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:478
+msgctxt "plugin interface"
+msgid "Montserrat"
+msgstr "Montserrat"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:172
+msgctxt "plugin interface"
+msgid "Newer remote settings are available."
+msgstr "Existem definições remotas mais recentes."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:479
+msgctxt "plugin interface"
+msgid "Next"
+msgstr "Seguinte"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:2462
+#, python-format
+msgctxt "plugin interface"
+msgid "No document was found with the reference \"%s\"."
+msgstr "Não foi encontrado nenhum documento com a referência \"%s\"."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:149 includes/bonitas/assets/class-fb-bonitas-assets.php:98
+msgctxt "plugin interface"
+msgid "No image configured."
+msgstr "Nenhuma imagem configurada."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:41
+msgctxt "plugin interface"
+msgid "No license is connected."
+msgstr "Nenhuma licença ligada."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:263
+msgctxt "plugin interface"
+msgid "No results for the current filters."
+msgstr "Sem resultados para os filtros atuais."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:187
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:407
+msgctxt "plugin interface"
+msgid "No secure PDF is available to resend for this order."
+msgstr "Não existe um PDF seguro para reenviar nesta encomenda."
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:145
+#, python-format
+msgctxt "plugin interface"
+msgid "No secure PDF was found for the ZIP. Failed: %d."
+msgstr "Não foi encontrado um PDF seguro para o ZIP. Falhas: %d."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:341
+msgctxt "plugin interface"
+msgid "No versions available."
+msgstr "Sem versões disponíveis."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:42
+msgctxt "plugin interface"
+msgid "Non-fiscal document"
+msgstr "Documento não fiscal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:364 admin/views/settings-page.php:377
+#: admin/views/settings-page.php:409
+msgctxt "plugin interface"
+msgid "Normal"
+msgstr "Normal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:147 admin/views/tab-facturas.php:363
+#: admin/views/tab-facturas.php:393 admin/views/tab-facturas.php:435 admin/views/tab-general.php:328
+#: admin/views/tab-general.php:358 admin/views/tab-general.php:400
+msgctxt "plugin interface"
+msgid "Number of digits"
+msgstr "Número de dígitos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:341 admin/views/tab-general.php:306
+msgctxt "plugin interface"
+msgid "Numbering and invoice types"
+msgstr "Numeração e tipos de fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:862 admin/views/settings-page.php:958
+#: admin/views/settings-page.php:1053 admin/views/settings-page.php:1147
+msgctxt "plugin interface"
+msgid "Opacity"
+msgstr "Opacidade"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:435
+msgctxt "plugin interface"
+msgid "Operations run in WordPress and respect user permissions."
+msgstr "As operações são executadas em WordPress e respeitam as permissões dos utilizadores."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:288 admin/views/tab-general.php:258
+msgctxt "plugin interface"
+msgid "Optional fields to complete the issuer's details."
+msgstr "Campos opcionais para completar os dados do emitente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:253
+msgctxt "plugin interface"
+msgid "Order"
+msgstr "Encomenda"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:483
+msgctxt "plugin interface"
+msgid "Oswald"
+msgstr "Oswald"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2139
+msgctxt "plugin interface"
+msgid "PDF regenerated successfully."
+msgstr "PDF regenerado com sucesso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:58
+msgctxt "plugin interface"
+msgid "Partial"
+msgstr "Parcial"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:34
+msgctxt "plugin interface"
+msgid "Pending"
+msgstr "Pendente"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:38
+msgctxt "plugin interface"
+msgid "Permissions synchronized."
+msgstr "Permissões sincronizadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:292 admin/views/tab-general.php:262
+msgctxt "plugin interface"
+msgid "Phone"
+msgstr "Telefone"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:479
+msgctxt "plugin interface"
+msgid "Playfair Display"
+msgstr "Playfair Display"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:127 admin/views/tab-general.php:116
+msgctxt "plugin interface"
+msgid "Postal code"
+msgstr "Código postal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:275 admin/views/tab-general.php:245
+msgctxt "plugin interface"
+msgid "Postal code *"
+msgstr "Código postal *"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:948 admin/views/settings-page.php:1031
+msgctxt "plugin interface"
+msgid "Premium"
+msgstr "Premium"
+
+#. Interface text only; context separates UI from document translations.
+#: facturas-bonitas.php:100
+msgctxt "plugin interface"
+msgid "Premium cannot be activated"
+msgstr "Não é possível ativar Premium"
+
+#. Interface text only; context separates UI from document translations.
+#: facturas-bonitas.php:5
+msgid ""
+"Premium edition of Facturas Bonitas for WooCommerce; requires the compatible Free plugin to be "
+"active."
+msgstr "Edição Premium de Facturas Bonitas para WooCommerce; requer o plugin Free compatível ativo."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:142
+msgctxt "plugin interface"
+msgid "Premium preview generated."
+msgstr "Pré-visualização Premium gerada."
+
+#. Interface text only; context separates UI from document translations.
+#: facturas-bonitas.php:127
+msgctxt "plugin interface"
+msgid "Premium will take control when the current WordPress loading process finishes."
+msgstr "Premium assumirá o controlo quando terminar o carregamento atual de WordPress."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:443
+msgctxt "plugin interface"
+msgid "Prepare the configured images again without changing the originals."
+msgstr "Prepare novamente as imagens configuradas sem alterar os originais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:92
+msgctxt "plugin interface"
+msgid "Prepare this installation to use courtesy mode when its document type is connected."
+msgstr "Prepare esta instalação para o modo cortesia quando o respetivo tipo de documento estiver ligado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:143
+msgctxt "plugin interface"
+msgid "Preview generated:"
+msgstr "Pré-visualização gerada:"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:476
+msgctxt "plugin interface"
+msgid "Previous"
+msgstr "Anterior"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:690
+msgctxt "plugin interface"
+msgid "Primary background"
+msgstr "Fundo principal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:706
+msgctxt "plugin interface"
+msgid "Primary text"
+msgstr "Texto principal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:183 admin/views/partials/factura-cabina.php:185
+#: includes/pdf-output/class-fb-pdf-my-account.php:65 includes/pdf-output/class-fb-pdf-print.php:152
+#: includes/pdf-output/class-fb-pdf-print.php:281
+msgctxt "plugin interface"
+msgid "Print"
+msgstr "Imprimir"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-print.php:231
+msgctxt "plugin interface"
+msgid "Print courtesy receipt"
+msgstr "Imprimir comprovativo de cortesia"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:124 includes/pdf-output/class-fb-pdf-print.php:102
+msgctxt "plugin interface"
+msgid "Print invoice"
+msgstr "Imprimir fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:46
+#: includes/pdf-output/class-fb-pdf-my-account.php:97
+msgctxt "plugin interface"
+msgid "Print receipt"
+msgstr "Imprimir o comprovativo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:111 admin/views/settings-page.php:117
+msgctxt "plugin interface"
+msgid "Pro"
+msgstr "Pro"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:113
+msgctxt "plugin interface"
+msgid "Pro+"
+msgstr "Pro+"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:79
+msgctxt "plugin interface"
+msgid "Professional Classic"
+msgstr "Clássico profissional"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:81
+msgctxt "plugin interface"
+msgid "Professional Compact"
+msgstr "Compacto profissional"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:83
+msgctxt "plugin interface"
+msgid "Professional Header"
+msgstr "Cabeçalho profissional"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:85
+msgctxt "plugin interface"
+msgid "Professional Totals"
+msgstr "Totais profissionais"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:87
+msgctxt "plugin interface"
+msgid "Professional template"
+msgstr "Modelo profissional"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:146 admin/views/tab-general.php:135
+msgctxt "plugin interface"
+msgid "Profile ready"
+msgstr "Perfil completo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:479 admin/views/tab-general.php:444
+msgctxt "plugin interface"
+msgid "Quick guide to choosing the right document type for each case."
+msgstr "Guia rápido para escolher o tipo de documento adequado a cada caso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:60 admin/views/tab-general.php:49
+msgctxt "plugin interface"
+msgid "R1 - Invoice error / legal adjustment"
+msgstr "R1 - Erro na fatura / ajuste legal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:61 admin/views/tab-general.php:50
+msgctxt "plugin interface"
+msgid "R2 - Insolvency proceedings"
+msgstr "R2 - Processo de insolvência"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:62 admin/views/tab-general.php:51
+msgctxt "plugin interface"
+msgid "R3 - Bad debt customer"
+msgstr "R3 - Cliente de cobrança duvidosa"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:63 admin/views/tab-general.php:52
+msgctxt "plugin interface"
+msgid "R4 - Other cases"
+msgstr "R4 - Outros casos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:64 admin/views/tab-general.php:53
+msgctxt "plugin interface"
+msgid "R5 - Simplified invoice"
+msgstr "R5 - Fatura simplificada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1119
+msgctxt "plugin interface"
+msgid "Reading mode"
+msgstr "Modo de leitura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:121 admin/views/tab-facturas.php:350
+#: admin/views/tab-facturas.php:383 admin/views/tab-facturas.php:425 admin/views/tab-general.php:315
+#: admin/views/tab-general.php:348 admin/views/tab-general.php:390
+msgctxt "plugin interface"
+msgid "Recommended series"
+msgstr "Série recomendada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:870 admin/views/settings-page.php:966
+#: admin/views/settings-page.php:1061
+msgctxt "plugin interface"
+msgid "Recommended: 5-20. High values may affect readability."
+msgstr "Recomendado: 5-20. Valores elevados podem afetar a legibilidade."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:123 admin/views/partials/factura-cabina.php:125
+msgctxt "plugin interface"
+msgid "Regenerate PDF"
+msgstr "Regenerar o PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:121 admin/views/settings-page.php:441
+msgctxt "plugin interface"
+msgid "Regenerate images"
+msgstr "Regenerar imagens"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:331
+msgctxt "plugin interface"
+msgid "Regenerate invoice"
+msgstr "Regenerar a fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:402 admin/views/pdfs-page.php:405
+msgctxt "plugin interface"
+msgid "Regenerate selected"
+msgstr "Regenerar os selecionados"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:120 admin/views/partials/factura-cabina.php:123
+msgctxt "plugin interface"
+msgid "Regenerating..."
+msgstr "A regenerar..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:156
+msgctxt "plugin interface"
+msgid "Regeneration complete. Check the status of each image."
+msgstr "Regeneração concluída. Verifique o estado de cada imagem."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:213
+msgctxt "plugin interface"
+msgid "Regeneration is already in progress."
+msgstr "A regeneração já está em curso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:880
+msgctxt "plugin interface"
+msgid "Reload the active design before saving again."
+msgstr "Volte a carregar o design ativo antes de guardar novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:853 admin/views/settings-page.php:935
+#: admin/views/settings-page.php:1043 admin/views/settings-page.php:1114
+msgctxt "plugin interface"
+msgid "Remove image"
+msgstr "Remover a imagem"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:398
+msgctxt "plugin interface"
+msgid "Remove logo"
+msgstr "Remover o logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:165
+msgctxt "plugin interface"
+msgid "Required details"
+msgstr "Dados obrigatórios"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:325 admin/views/tab-general.php:290
+msgctxt "plugin interface"
+msgid "Required fields still missing:"
+msgstr "Campos obrigatórios ainda em falta:"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:175
+msgctxt "plugin interface"
+msgid "Required plan"
+msgstr "Plano necessário"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:174
+msgctxt "plugin interface"
+msgid "Required plan: %1$s"
+msgstr "Plano necessário: %1$s"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:46
+msgctxt "plugin interface"
+msgid "Resend invoice PDF"
+msgstr "Reenviar a fatura PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:326
+msgctxt "plugin interface"
+msgid "Resend invoice by email"
+msgstr "Reenviar a fatura por e-mail"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:376
+msgctxt "plugin interface"
+msgid "Restore"
+msgstr "Restaurar"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:425
+msgctxt "plugin interface"
+msgid "Right"
+msgstr "Direita"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:482
+msgctxt "plugin interface"
+msgid "Roboto"
+msgstr "Roboto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1255
+msgctxt "plugin interface"
+msgid "SELECTED"
+msgstr "SELECIONADO"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1123
+msgctxt "plugin interface"
+msgid "Safe mode"
+msgstr "Modo seguro"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:637
+msgctxt "plugin interface"
+msgid "Salmon"
+msgstr "Salmão"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:192 admin/views/tab-facturas.php:303
+#: admin/views/tab-facturas.php:471 admin/views/tab-general.php:273 admin/views/tab-general.php:436
+msgctxt "plugin interface"
+msgid "Save changes"
+msgstr "Guardar alterações"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1188
+msgctxt "plugin interface"
+msgid "Save design"
+msgstr "Guardar o design"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1183
+msgctxt "plugin interface"
+msgid "Save draft"
+msgstr "Guardar o rascunho"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:141
+msgctxt "plugin interface"
+msgid "Saving design..."
+msgstr "A guardar o design..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:146
+msgctxt "plugin interface"
+msgid "Saving draft..."
+msgstr "A guardar o rascunho..."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:698
+msgctxt "plugin interface"
+msgid "Secondary background"
+msgstr "Fundo secundário"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/class-fb-privacy.php:30
+#, python-format
+msgctxt "plugin interface"
+msgid ""
+"See the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">DACAR Digital privacy "
+"policy</a> and adapt this text to your business obligations and retention periods."
+msgstr ""
+"Consulte a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">política de privacidade "
+"de DACAR Digital</a> e adapte este texto às obrigações e aos prazos de conservação da sua "
+"empresa."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:105
+msgctxt "plugin interface"
+msgid "Select a valid image or prepare it again."
+msgstr "Selecione uma imagem válida ou prepare-a novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:878
+msgctxt "plugin interface"
+msgid "Select a valid sample document and try again."
+msgstr "Selecione um documento de exemplo válido e tente novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:104
+msgctxt "plugin interface"
+msgid "Select an image from the media library."
+msgstr "Selecione uma imagem na biblioteca multimédia."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:139
+msgctxt "plugin interface"
+msgid "Select at least one PDF to download as a ZIP."
+msgstr "Selecione pelo menos um PDF para descarregar em ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:154
+msgctxt "plugin interface"
+msgid "Select corporate background"
+msgstr "Selecionar fundo empresarial"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:852 admin/views/settings-page.php:934
+#: admin/views/settings-page.php:1042 admin/views/settings-page.php:1113
+msgctxt "plugin interface"
+msgid "Select image"
+msgstr "Selecionar imagem"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:396
+msgctxt "plugin interface"
+msgid "Select invoices in the table to prepare back-office document actions."
+msgstr "Selecione faturas na tabela para preparar as ações documentais de administração."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:150 admin/views/settings-page.php:394
+msgctxt "plugin interface"
+msgid "Select logo"
+msgstr "Selecionar logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:152
+msgctxt "plugin interface"
+msgid "Select watermark"
+msgstr "Selecionar marca de água"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:193 admin/views/partials/factura-cabina.php:195
+msgctxt "plugin interface"
+msgid "Send by email"
+msgstr "Enviar por e-mail"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:134 admin/views/tab-facturas.php:355
+#: admin/views/tab-facturas.php:388 admin/views/tab-facturas.php:430 admin/views/tab-general.php:320
+#: admin/views/tab-general.php:353 admin/views/tab-general.php:395
+msgctxt "plugin interface"
+msgid "Series"
+msgstr "Série"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/class-fb-admin.php:177
+msgctxt "plugin interface"
+msgid "Series %1$s with %2$d numeric digits."
+msgstr "Série %1$s com %2$d dígitos numéricos."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-general.php:156
+msgctxt "plugin interface"
+msgid "Set the issuer's tax identity and contact details that will appear on your documents here."
+msgstr ""
+"Defina aqui a identidade fiscal e os dados de contacto do emitente que irão aparecer nos seus "
+"documentos."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:606
+msgctxt "plugin interface"
+msgid "Set the main colors of your invoices."
+msgstr "Defina as cores principais das suas faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2859
+msgctxt "plugin interface"
+msgid "Settings saved and synchronized with Cerebro."
+msgstr "Definições guardadas e sincronizadas com Cerebro."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2879
+msgctxt "plugin interface"
+msgid "Settings saved locally and awaiting synchronization with Cerebro."
+msgstr "Definições guardadas localmente, a aguardar sincronização com Cerebro."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:170
+msgctxt "plugin interface"
+msgid "Settings synchronized."
+msgstr "Definições sincronizadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2871
+msgctxt "plugin interface"
+msgid "Settings were saved locally, but synchronization needs review."
+msgstr "As definições foram guardadas localmente, mas a sincronização precisa de revisão."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:147 admin/views/tab-general.php:136
+msgctxt "plugin interface"
+msgid "Setup pending"
+msgstr "Configuração por concluir"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:311 admin/views/tab-general.php:281
+msgctxt "plugin interface"
+msgid "Setup status"
+msgstr "Estado da configuração"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: admin/views/pdfs-page.php:458
+msgctxt "plugin interface"
+msgid "Showing %1$d-%2$d of %3$d invoices"
+msgstr "A apresentar %1$d-%2$d de %3$d faturas"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:178 admin/views/tab-facturas.php:347 admin/views/tab-facturas.php:483
+#: admin/views/tab-general.php:312 admin/views/tab-general.php:448
+msgctxt "plugin interface"
+msgid "Simplified invoice"
+msgstr "Fatura simplificada"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:375 admin/views/tab-general.php:340
+msgctxt "plugin interface"
+msgid ""
+"Simplified invoices are the basic documents used by default when a standard invoice is not "
+"required."
+msgstr ""
+"As faturas simplificadas são os documentos base utilizados por predefinição quando não é "
+"necessária uma fatura normal."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:612 admin/views/settings-page.php:639
+msgctxt "plugin interface"
+msgid "Sky blue"
+msgstr "Azul-celeste"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:363 admin/views/settings-page.php:408
+msgctxt "plugin interface"
+msgid "Small"
+msgstr "Pequeno"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:665
+msgctxt "plugin interface"
+msgid "Soft (recommended)"
+msgstr "Suave (recomendado)"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:480
+msgctxt "plugin interface"
+msgid "Source Sans 3"
+msgstr "Source Sans 3"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:947 admin/views/settings-page.php:1030
+msgctxt "plugin interface"
+msgid "Standard"
+msgstr "Normal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:380 admin/views/tab-facturas.php:487 admin/views/tab-general.php:345
+#: admin/views/tab-general.php:452
+msgctxt "plugin interface"
+msgid "Standard invoice"
+msgstr "Fatura normal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:126 admin/views/tab-general.php:115
+msgctxt "plugin interface"
+msgid "State / province"
+msgstr "Estado / província"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:271 admin/views/tab-general.php:241
+msgctxt "plugin interface"
+msgid "State / province *"
+msgstr "Estado / província *"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:213 admin/views/pdfs-page.php:256
+#: admin/views/tab-documento-cortesia.php:48 admin/views/tab-licencia.php:60
+msgctxt "plugin interface"
+msgid "Status"
+msgstr "Estado"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:33
+msgctxt "plugin interface"
+msgid "Status unavailable; check the connection"
+msgstr "Estado indisponível; verifique a ligação"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:379 admin/views/settings-page.php:667
+msgctxt "plugin interface"
+msgid "Strong"
+msgstr "Forte"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:405 admin/views/tab-general.php:370
+msgctxt "plugin interface"
+msgid "Summary standard invoice"
+msgstr "Fatura normal de resumo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:417 admin/views/tab-general.php:382
+msgctxt "plugin interface"
+msgid ""
+"Summary standard invoices currently have only a preparation switch. The request and issuing "
+"workflow will be defined separately."
+msgstr ""
+"As faturas normais de resumo têm atualmente apenas uma opção de preparação. O fluxo de pedido e "
+"emissão será definido em separado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:39
+msgctxt "plugin interface"
+msgid "Synchronization failed. The last valid state is kept."
+msgstr "A sincronização falhou. O último estado válido é conservado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:176
+msgctxt "plugin interface"
+msgid "Synchronization pending."
+msgstr "Sincronização pendente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:107
+msgctxt "plugin interface"
+msgid "Synchronize"
+msgstr "Sincronizar"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:123 admin/views/tab-general.php:112
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF in Spain)"
+msgstr "Identificação fiscal (NIF/CIF em Espanha)"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:250 admin/views/tab-general.php:220
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF in Spain) *"
+msgstr "Identificação fiscal (NIF/CIF em Espanha) *"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-integrations-wc.php:33 includes/class-fb-integrations-wc.php:60
+msgctxt "plugin interface"
+msgid "Tax ID (NIF/CIF/VAT)"
+msgstr "Identificação fiscal (NIF/CIF/IVA)"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:258 admin/views/tab-general.php:228
+msgctxt "plugin interface"
+msgid "Tax address"
+msgstr "Morada fiscal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:240 admin/views/tab-general.php:167 admin/views/tab-general.php:210
+msgctxt "plugin interface"
+msgid "Tax identity"
+msgstr "Identidade fiscal"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:62
+msgctxt "plugin interface"
+msgid "Template"
+msgstr "Modelo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:36
+msgctxt "plugin interface"
+msgid "Templates"
+msgstr "Modelos"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:342 admin/views/settings-page.php:832
+#: admin/views/settings-page.php:914 admin/views/settings-page.php:1010
+msgctxt "plugin interface"
+msgid "Text"
+msgstr "Texto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1132
+msgctxt "plugin interface"
+msgid "Text color in Impact mode"
+msgstr "Cor do texto no modo Impacto"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:263
+msgctxt "plugin interface"
+msgid ""
+"The Bonitas capabilities layer could not be loaded. Premium controls remain locked until the "
+"technical issue is resolved."
+msgstr ""
+"Não foi possível carregar as capacidades Bonitas. Os controlos Premium permanecem bloqueados até "
+"resolver o problema técnico."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2944
+msgctxt "plugin interface"
+msgid "The Bonitas modular preview could not be loaded."
+msgstr "Não foi possível carregar a pré-visualização modular Bonitas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:125
+msgctxt "plugin interface"
+msgid "The Free DCFR/ series is reserved and cannot be edited."
+msgstr "A série Free DCFR/ está reservada e não pode ser editada."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/preview/class-fb-bonitas-preview-renderer.php:369
+msgctxt "plugin interface"
+msgid "The Free preview template could not be loaded."
+msgstr "Não foi possível carregar o modelo Free de pré-visualização."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:203
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:423
+msgctxt "plugin interface"
+msgid "The PDF output module could not be found."
+msgstr "Não foi encontrado o módulo de saída PDF."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:159
+msgctxt "plugin interface"
+msgid "The PDF output module for creating the ZIP could not be found."
+msgstr "Não foi encontrado o módulo de saída PDF para criar o ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:178 admin/class-fb-admin.php:886
+msgctxt "plugin interface"
+msgid "The Premium visual action could not be completed."
+msgstr "Não foi possível concluir a ação visual Premium."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:277
+msgctxt "plugin interface"
+msgid ""
+"The WordPress image editor is unavailable on this server. New images cannot be optimized until GD"
+" or Imagick is enabled."
+msgstr ""
+"O editor de imagens WordPress não está disponível neste servidor. Não é possível otimizar novas "
+"imagens até ativar GD ou Imagick."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:155
+msgctxt "plugin interface"
+msgid "The ZIP file could not be created."
+msgstr "Não foi possível criar o ficheiro ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:163
+msgctxt "plugin interface"
+msgid "The active design could not be verified or loaded; your draft is kept."
+msgstr "Não foi possível verificar ou carregar o design ativo; o rascunho é conservado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:165
+msgctxt "plugin interface"
+msgid "The active design could not be verified. You can keep a local draft."
+msgstr "Não foi possível verificar o design ativo. Pode conservar um rascunho local."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:879
+msgctxt "plugin interface"
+msgid "The active design has changed. Reload it before saving again."
+msgstr "O design ativo foi alterado. Volte a carregá-lo antes de guardar novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:166
+msgctxt "plugin interface"
+msgid "The active design has changed. Reload it or save this draft locally."
+msgstr "O design ativo foi alterado. Volte a carregá-lo ou guarde este rascunho localmente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:159
+msgctxt "plugin interface"
+msgid "The active design no longer matches the draft baseline."
+msgstr "O design ativo já não corresponde à base do rascunho."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:883 admin/views/tab-licencia.php:40
+msgctxt "plugin interface"
+msgid "The connection to Facturas Bonitas is not configured."
+msgstr "A ligação a Facturas Bonitas não está configurada."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:403
+msgctxt "plugin interface"
+msgid "The courtesy receipt could not be resent."
+msgstr "Não foi possível reenviar o comprovativo de cortesia."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:92
+msgctxt "plugin interface"
+msgid "The courtesy receipt will be resent to the order billing email address. Continue?"
+msgstr "O comprovativo de cortesia será reenviado para o e-mail de faturação da encomenda. Continuar?"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:881
+msgctxt "plugin interface"
+msgid "The design was saved, but its local copy has not been recovered. Reload the page."
+msgstr "O design foi guardado, mas a cópia local não foi recuperada. Volte a carregar a página."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:427
+msgctxt "plugin interface"
+msgid "The document reference could not be validated."
+msgstr "Não foi possível validar a referência do documento."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2470 admin/class-fb-admin.php:2478
+msgctxt "plugin interface"
+msgid "The document type could not be determined."
+msgstr "Não foi possível determinar o tipo de documento."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:107
+msgctxt "plugin interface"
+msgid "The image dimensions are too large. Choose a smaller image."
+msgstr "As dimensões da imagem são demasiado grandes. Escolha uma imagem mais pequena."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:238 admin/views/settings-page.php:251
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:101
+msgctxt "plugin interface"
+msgid "The image is awaiting preparation."
+msgstr "A imagem aguarda preparação."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:148
+msgctxt "plugin interface"
+msgid "The image is waiting to be prepared."
+msgstr "A imagem aguarda preparação."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:106
+msgctxt "plugin interface"
+msgid "The image or image set is too large. Choose a smaller file."
+msgstr "A imagem ou o conjunto de imagens é demasiado grande. Escolha um ficheiro mais pequeno."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:206
+msgctxt "plugin interface"
+msgid "The image regenerator was not found."
+msgstr "Não foi encontrado o regenerador de imagens."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:183
+msgctxt "plugin interface"
+msgid "The invoice PDF could not be resent."
+msgstr "Não foi possível reenviar a fatura PDF."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:93 admin/views/pdfs-page.php:326
+msgctxt "plugin interface"
+msgid "The invoice will be resent to the order billing email address. Continue?"
+msgstr "A fatura será reenviada para o e-mail de faturação da encomenda. Continuar?"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:37
+msgctxt "plugin interface"
+msgid "The license could not be activated."
+msgstr "Não foi possível ativar a licença."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:169
+msgctxt "plugin interface"
+msgid "The local draft could not be saved."
+msgstr "Não foi possível guardar o rascunho local."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:171
+msgctxt "plugin interface"
+msgid "The local draft is awaiting synchronization."
+msgstr "O rascunho local aguarda sincronização."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:241 admin/views/tab-general.php:211
+msgctxt "plugin interface"
+msgid "The main details that will appear in the document header."
+msgstr "Os dados principais que irão aparecer no cabeçalho do documento."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:114
+msgctxt "plugin interface"
+msgid "The optimized copy could not be validated. Select the image again."
+msgstr "Não foi possível validar a cópia otimizada. Selecione novamente a imagem."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:113
+msgctxt "plugin interface"
+msgid "The optimized image is still too large. Choose a simpler or smaller image."
+msgstr "A imagem otimizada ainda é demasiado grande. Escolha uma imagem mais simples ou mais pequena."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:191
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:411
+msgctxt "plugin interface"
+msgid "The order does not have a valid billing email address."
+msgstr "A encomenda não tem um endereço de e-mail de faturação válido."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:415
+msgctxt "plugin interface"
+msgid "The order to resend the document was not found."
+msgstr "Não foi encontrada a encomenda para reenviar o documento."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:195
+msgctxt "plugin interface"
+msgid "The order to resend the invoice was not found."
+msgstr "Não foi encontrada a encomenda para reenviar a fatura."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:180
+msgctxt "plugin interface"
+msgid "The plan could not be determined. Premium settings remain locked."
+msgstr "Não foi possível determinar o plano. As definições Premium permanecem bloqueadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:122 admin/class-fb-admin.php:224
+msgctxt "plugin interface"
+msgid "The prepared images could not be regenerated."
+msgstr "Não foi possível regenerar as imagens preparadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:173
+msgctxt "plugin interface"
+msgid "The remote settings differ from the local draft."
+msgstr "As definições remotas diferem do rascunho local."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2868
+msgctxt "plugin interface"
+msgid "The remote settings differ. Your local draft was kept without overwriting them."
+msgstr "As definições remotas diferem. O rascunho local foi conservado sem as substituir."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:419
+msgctxt "plugin interface"
+msgid "The request to resend the document is invalid."
+msgstr "O pedido de reenvio do documento é inválido."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:199
+msgctxt "plugin interface"
+msgid "The request to resend the invoice is invalid."
+msgstr "O pedido de reenvio da fatura é inválido."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2153
+msgctxt "plugin interface"
+msgid "The requested invoice was not found."
+msgstr "Não foi encontrada a fatura solicitada."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:100
+msgctxt "plugin interface"
+msgid "The selected image could not be prepared."
+msgstr "Não foi possível preparar a imagem selecionada."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:110
+msgctxt "plugin interface"
+msgid "The selected image could not be read. Choose it again from the library."
+msgstr "Não foi possível ler a imagem selecionada. Escolha-a novamente na biblioteca."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:115
+msgctxt "plugin interface"
+msgid "The selected image could not be validated."
+msgstr "Não foi possível validar a imagem selecionada."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:58
+msgctxt "plugin interface"
+msgid "The selected template is kept as a draft until you save the design in Bonitas."
+msgstr "O modelo selecionado é mantido como rascunho até guardar o design em Bonitas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2851 includes/class-fb-settings.php:1344
+msgctxt "plugin interface"
+msgid "The series is invalid. Use one or two alphanumeric segments of up to 7 characters."
+msgstr "A série não é válida. Use um ou dois segmentos alfanuméricos com até 7 carateres cada."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:111
+msgctxt "plugin interface"
+msgid "The server cannot prepare images right now. Try again or contact your hosting provider."
+msgstr "O servidor não consegue preparar imagens neste momento. Tente novamente ou contacte o alojamento."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:174
+msgctxt "plugin interface"
+msgid "The settings could not be validated for synchronization."
+msgstr "Não foi possível validar as definições para sincronização."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:147
+msgctxt "plugin interface"
+msgid "The template could not be kept as a draft."
+msgstr "Não foi possível conservar o modelo como rascunho."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:715
+msgctxt "plugin interface"
+msgid "Text color adjusts automatically to the background."
+msgstr "A cor do texto ajusta-se automaticamente ao fundo."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:684
+msgctxt "plugin interface"
+msgid "The text is fixed to keep it readable."
+msgstr "O texto é fixo para manter a legibilidade."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:882
+msgctxt "plugin interface"
+msgid "The visual connection is temporarily unavailable. Try again."
+msgstr "A ligação visual está temporariamente indisponível. Tente novamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:877 includes/class-fb-settings.php:1329
+msgctxt "plugin interface"
+msgid "The watermark and corporate background cannot be enabled together."
+msgstr "A marca de água e o fundo empresarial não podem estar ativos em simultâneo."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:161
+msgctxt "plugin interface"
+msgid "There is no active design yet."
+msgstr "Ainda não existe um design ativo."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:211 admin/views/tab-general.php:181
+msgctxt "plugin interface"
+msgid ""
+"These details identify the issuer on documents and PDFs. Complete them before checking the design"
+" or issuing real documents."
+msgstr ""
+"Estes dados identificam o emitente nos documentos e PDF. Preencha-os antes de verificar o design "
+"ou emitir documentos reais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:259 admin/views/tab-general.php:229
+msgctxt "plugin interface"
+msgid "This address appears in the issuer's legal header. Complete it before issuing real documents."
+msgstr "Esta morada aparece no cabeçalho legal do emitente. Preencha-a antes de emitir documentos reais."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:108
+msgctxt "plugin interface"
+msgid "This format is not allowed. Use a JPEG, PNG or WebP image."
+msgstr "Este formato não é permitido. Utilize uma imagem JPEG, PNG ou WebP."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:109
+msgctxt "plugin interface"
+msgid "This image cannot be read. Choose another JPEG, PNG or WebP file."
+msgstr "Não é possível ler esta imagem. Escolha outro ficheiro JPEG, PNG ou WebP."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/bonitas/assets/class-fb-bonitas-assets.php:112
+msgctxt "plugin interface"
+msgid "This image could not be optimized. Try again or choose another."
+msgstr "Não foi possível otimizar esta imagem. Tente novamente ou escolha outra."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:348 admin/views/tab-general.php:313
+msgctxt "plugin interface"
+msgid ""
+"This is the basic document type and is enabled by default. WooCommerce uses it unless a standard "
+"invoice is explicitly requested."
+msgstr ""
+"Este é o tipo de documento base e está ativo por predefinição. WooCommerce utiliza-o salvo pedido"
+" explícito de uma fatura normal."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:467 admin/views/tab-general.php:432
+msgctxt "plugin interface"
+msgid ""
+"This screen prepares numbering and the correction type for the currently available manual "
+"workflow."
+msgstr "Este ecrã prepara a numeração e o tipo de correção para o fluxo manual atualmente disponível."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2865
+msgctxt "plugin interface"
+msgid ""
+"This series is already used on another website. Choose another to continue. Your local draft was "
+"kept, but settings were not synchronized."
+msgstr ""
+"Esta série já é utilizada noutro site. Escolha outra para continuar. O rascunho local foi "
+"conservado, mas as definições não foram sincronizadas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:304 admin/views/tab-general.php:274
+msgctxt "plugin interface"
+msgid ""
+"Tip: complete the issuer's required details first so design checks use complete document "
+"information."
+msgstr ""
+"Sugestão: preencha primeiro os dados obrigatórios do emitente para verificar o design com "
+"informação documental completa."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:492 admin/views/tab-general.php:457
+msgctxt "plugin interface"
+msgid "To correct an issued invoice when fixing an error, adjusting amounts or reflecting a later change."
+msgstr "Para corrigir uma fatura emitida em caso de erro, ajuste de valores ou alteração posterior."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:394
+msgctxt "plugin interface"
+msgid "Tools"
+msgstr "Ferramentas"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/class-fb-templates.php:101
+msgctxt "plugin interface"
+msgid "Totals and footer"
+msgstr "Totais e rodapé"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1181
+msgctxt "plugin interface"
+msgid "Update preview"
+msgstr "Atualizar pré-visualização"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1230
+msgctxt "plugin interface"
+msgid "Update the preview to see the selected design."
+msgstr "Atualize a pré-visualização para ver o design selecionado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:144
+msgctxt "plugin interface"
+msgid "Update the preview to see this sample document."
+msgstr "Atualize a pré-visualização para ver este documento de exemplo."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:126
+msgctxt "plugin interface"
+msgid "Use A-Z and 0-9. You can add an optional second segment; the final slash is added automatically."
+msgstr ""
+"Utilize A-Z e 0-9. Pode acrescentar um segundo segmento opcional; a barra final é acrescentada "
+"automaticamente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-documento-cortesia.php:60
+msgctxt "plugin interface"
+msgid "Use a courtesy receipt"
+msgstr "Usar um comprovativo de cortesia"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:426 admin/views/tab-general.php:391
+msgctxt "plugin interface"
+msgid "Use a short, distinct series for corrective invoices. Recommended example: FR/000001/2026."
+msgstr ""
+"Utilize uma série curta e distinta para faturas retificativas. Exemplo recomendado: "
+"FR/000001/2026."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:384 admin/views/tab-general.php:349
+msgctxt "plugin interface"
+msgid ""
+"Use a short, distinct series. Letters only; the final slash is added automatically. Recommended "
+"example: FN/000001/2026."
+msgstr ""
+"Utilize uma série curta e distinta. Apenas letras; a barra final é acrescentada automaticamente. "
+"Exemplo recomendado: FN/000001/2026."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:351 admin/views/tab-general.php:316
+msgctxt "plugin interface"
+msgid ""
+"Use a short, distinct series. Letters only; the final slash is added automatically. Recommended "
+"example: FS/000001/2026."
+msgstr ""
+"Utilize uma série curta e distinta. Apenas letras; a barra final é acrescentada automaticamente. "
+"Exemplo recomendado: FS/000001/2026."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:155
+msgctxt "plugin interface"
+msgid "Use background"
+msgstr "Utilizar fundo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:153
+msgctxt "plugin interface"
+msgid "Use image"
+msgstr "Utilizar imagem"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:151
+msgctxt "plugin interface"
+msgid "Use logo"
+msgstr "Utilizar logótipo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:172
+msgctxt "plugin interface"
+msgid "Use one or two alphanumeric segments of up to 7 characters."
+msgstr "Utilize um ou dois segmentos alfanuméricos de até 7 caracteres cada."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:477
+msgctxt "plugin interface"
+msgid ""
+"Use the JavaScript editor to save a Premium design. Neither the active design nor the draft has "
+"been changed."
+msgstr ""
+"Utilize o editor JavaScript para guardar um design Premium. Nem o design ativo nem o rascunho "
+"foram alterados."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2176
+msgctxt "plugin interface"
+msgid "Version restored successfully."
+msgstr "Versão restaurada com sucesso."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:338
+msgctxt "plugin interface"
+msgid "Versions"
+msgstr "Versões"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-print.php:153 includes/pdf-output/class-fb-pdf-print.php:282
+msgctxt "plugin interface"
+msgid "View PDF"
+msgstr "Ver PDF"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:318
+msgctxt "plugin interface"
+msgid "View document"
+msgstr "Ver o documento"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:54
+#: includes/pdf-output/class-fb-pdf-my-account.php:113
+msgctxt "plugin interface"
+msgid "View invoice"
+msgstr "Ver fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-my-account.php:37
+#: includes/pdf-output/class-fb-pdf-my-account.php:88
+msgctxt "plugin interface"
+msgid "View receipt"
+msgstr "Ver o comprovativo"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:714
+msgctxt "plugin interface"
+msgid ""
+"Warning: your chosen color may affect document readability. Always check the preview before "
+"saving."
+msgstr ""
+"Atenção: a cor escolhida pode afetar a legibilidade do documento. Verifique sempre a "
+"pré-visualização antes de guardar."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:765
+msgctxt "plugin interface"
+msgid "Watermark"
+msgstr "Marca de água"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:944
+msgctxt "plugin interface"
+msgid "Watermark mode"
+msgstr "Modo da marca de água"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:797 admin/views/settings-page.php:842
+#: admin/views/settings-page.php:924 admin/views/settings-page.php:1020
+msgctxt "plugin interface"
+msgid "Watermark text"
+msgstr "Texto da marca de água"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-licencia.php:69
+msgctxt "plugin interface"
+msgid "Website"
+msgstr "Site"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/tab-facturas.php:478 admin/views/tab-general.php:443
+msgctxt "plugin interface"
+msgid "When to use each invoice type"
+msgstr "Quando utilizar cada tipo de fatura"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:611 admin/views/settings-page.php:636
+msgctxt "plugin interface"
+msgid "White"
+msgstr "Branco"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:1136
+msgctxt "plugin interface"
+msgid "White text"
+msgstr "Texto branco"
+
+#. Interface text only; context separates UI from document translations.
+#: facturas-bonitas.php:334
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Facturas Bonitas remains loaded in its limited local mode."
+msgstr "O WooCommerce está inativo. O Facturas Bonitas permanece carregado no seu modo local limitado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2156
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Regenerating order-linked PDF documents is unavailable in limited mode."
+msgstr ""
+"WooCommerce está inativo. A regeneração de PDF ligados a encomendas não está disponível no modo "
+"limitado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2448
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. Searching for order-linked PDF documents is unavailable in limited mode."
+msgstr ""
+"O WooCommerce está inativo. A pesquisa de documentos PDF associados a encomendas não está "
+"disponível no modo limitado."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2832
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. You can still use Facturas Bonitas in WordPress."
+msgstr "O WooCommerce está inativo. Pode continuar a utilizar o Facturas Bonitas no WordPress."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/partials/factura-cabina.php:102
+msgctxt "plugin interface"
+msgid "WooCommerce is inactive. You can still use manual WordPress documents."
+msgstr "O WooCommerce está inativo. Pode continuar a utilizar documentos WordPress manuais."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2040
+msgctxt "plugin interface"
+msgid "You do not have permission to access this section."
+msgstr "Não tem permissão para aceder a esta secção."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:212
+msgctxt "plugin interface"
+msgid "You do not have permission to download PDFs."
+msgstr "Não tem permissão para descarregar PDF."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:475
+msgctxt "plugin interface"
+msgid "You do not have permission to edit this design."
+msgstr "Não tem permissão para editar este design."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2258
+msgctxt "plugin interface"
+msgid "You do not have permission to export logs."
+msgstr "Não tem permissão para exportar registos."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1076
+msgctxt "plugin interface"
+msgid "You do not have permission to manage the license."
+msgstr "Não tem permissão para gerir a licença."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:198
+msgctxt "plugin interface"
+msgid "You do not have permission to regenerate images."
+msgstr "Não tem permissão para regenerar imagens."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1414 admin/class-fb-admin.php:2207
+msgctxt "plugin interface"
+msgid "You do not have permission to regenerate invoices."
+msgstr "Não tem permissão para regenerar faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2333
+msgctxt "plugin interface"
+msgid "You do not have permission to restore versions."
+msgstr "Não tem permissão para restaurar versões."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2837
+msgctxt "plugin interface"
+msgid "You do not have permission to save these settings."
+msgstr "Não tem permissão para guardar estas definições."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2080
+msgctxt "plugin interface"
+msgid "You do not have permission to search for invoices."
+msgstr "Não tem permissão para pesquisar faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2216
+msgctxt "plugin interface"
+msgid "Your plan does not allow batch regeneration."
+msgstr "O seu plano não permite regenerar em lote."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:224
+msgctxt "plugin interface"
+msgid "Your plan does not allow downloading PDFs as a ZIP."
+msgstr "O seu plano não permite descarregar PDF em ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2267
+msgctxt "plugin interface"
+msgid "Your plan does not allow exporting logs."
+msgstr "O seu plano não permite exportar registos."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:395
+msgctxt "plugin interface"
+msgid "Your plan does not allow manually resending PDF documents."
+msgstr "O seu plano não permite reenviar documentos PDF manualmente."
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-admin-resend.php:175
+msgctxt "plugin interface"
+msgid "Your plan does not allow manually resending invoice PDFs."
+msgstr "O seu plano não permite reenviar faturas PDF manualmente."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:1428
+msgctxt "plugin interface"
+msgid "Your plan does not allow regenerating invoices."
+msgstr "O seu plano não permite regenerar faturas."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/class-fb-admin.php:2342
+msgctxt "plugin interface"
+msgid "Your plan does not allow restoring versions."
+msgstr "O seu plano não permite restaurar versões."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:181
+msgctxt "plugin interface"
+msgid "ZIP and manifest"
+msgstr "ZIP e manifesto"
+
+#. Interface text only; context separates UI from document translations.
+#. Keep numbered printf parameters, their types, and any HTML attributes unchanged.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:165
+msgctxt "plugin interface"
+msgid "ZIP created: %1$d PDFs included, %2$d skipped."
+msgstr "ZIP criado: %1$d PDF incluídos, %2$d ignorados."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:420 admin/views/pdfs-page.php:423
+msgctxt "plugin interface"
+msgid "ZIP for filtered results"
+msgstr "ZIP dos resultados filtrados"
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/pdfs-page.php:411 admin/views/pdfs-page.php:414
+msgctxt "plugin interface"
+msgid "ZIP for selected items"
+msgstr "ZIP dos elementos selecionados"
+
+#. Interface text only; context separates UI from document translations.
+#: includes/pdf-output/class-fb-pdf-bulk-zip.php:151
+msgctxt "plugin interface"
+msgid "ZipArchive is unavailable on this server, so ZIP files cannot be created."
+msgstr "ZipArchive não está disponível neste servidor, pelo que não é possível criar ficheiros ZIP."
+
+#. Interface text only; context separates UI from document translations.
+#: admin/views/settings-page.php:826 admin/views/settings-page.php:908
+#: admin/views/settings-page.php:1004
+msgctxt "plugin interface"
+msgid "Enable watermark"
+msgstr "Ativar marca de água"
+
+
+
+#: admin/class-fb-admin.php
+msgctxt "plugin interface"
+msgid "Update the preview to see the saved changes."
+msgstr "Atualize a pré-visualização para ver as alterações guardadas."
+
+#: includes/class-fb-orchestrator.php
+#, php-format
+msgctxt "plugin interface"
+msgid "This document supports a maximum of %1$d items. The order has %2$d; no PDF has been generated."
+msgstr "Este documento permite um máximo de %1$d artigos. A encomenda tem %2$d e o PDF não foi gerado."
+
+#. Advisory below the Bonitas preview; not part of the invoice.
+#: admin/views/settings-page.php:1226
+msgctxt "plugin interface"
+msgid "Invoices must be legible. Check that colours, images and watermarks allow all information to be read clearly. Consult your tax adviser about the requirements applicable in your country."
+msgstr "As faturas devem ser legíveis. Verifique se as cores, as imagens e as marcas de água permitem ler claramente todos os dados. Consulte o seu consultor fiscal sobre os requisitos aplicáveis no seu país."
+
+
+#: admin/views/settings-page.php:1227
+msgctxt "plugin interface"
+msgid "Check that the issuer and recipient details are fully visible. Use abbreviations if necessary to fit the available space."
+msgstr "Verifique se os dados do emitente e do destinatário estão totalmente visíveis. Utilize abreviaturas, se necessário, para os ajustar ao espaço disponível."
+
+#: admin/views/settings-page.php
+msgctxt "plugin interface"
+msgid "Single weight"
+msgstr "Espessura única"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Add-on permission"
+msgstr "Permissão do complemento"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Address line 2"
+msgstr "Complemento do endereço"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "An authorized operator connection is required."
+msgstr "É necessária uma ligação de operador autorizado."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Available"
+msgstr "Disponível"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Check again"
+msgstr "Verificar novamente"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Check this operation"
+msgstr "Verificar esta operação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Configuration"
+msgstr "Configuração"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Configuration, fiscal records and document custody are managed separately."
+msgstr "A configuração, os registos fiscais e a conservação documental são geridos separadamente."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Confirm the selected operation before continuing."
+msgstr "Confirme a operação selecionada antes de continuar."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Country code"
+msgstr "Código do país"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Current status could not be checked. No operation or empty pending list is assumed."
+msgstr "Não foi possível verificar o estado atual. Não se presume que uma operação foi realizada nem que não existam pendências."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Environment"
+msgstr "Ambiente"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Fiscal configuration"
+msgstr "Configuração fiscal"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Fiscal profile revision"
+msgstr "Revisão do perfil fiscal"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "I confirm the selected operation for this installation."
+msgstr "Confirmo a operação selecionada para esta instalação."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Installation"
+msgstr "Instalação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Issued"
+msgstr "Emissão"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Last checked"
+msgstr "Última verificação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Legal name"
+msgstr "Nome legal"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Oldest pending record"
+msgstr "Registo pendente mais antigo"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Operation"
+msgstr "Operação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Operation confirmed."
+msgstr "Operação confirmada."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF"
+msgstr "PDF"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Producer tax ID"
+msgstr "Identificação fiscal do produtor"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Region"
+msgstr "Região"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Rejected"
+msgstr "Rejeitado"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Remission"
 msgstr "Envio"
 
-#. Document message key: tax.sales_tax.rate
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.rate"
-msgid "Sales tax"
-msgstr "Imposto sobre vendas"
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Resume configuration"
+msgstr "Retomar configuração"
 
-#. Document message key: tax.sales_tax.taxable_subtotal
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.taxable_subtotal"
-msgid "Taxable subtotal"
-msgstr "Subtotal tributável"
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Retry checks the same intention; it does not create a new one."
+msgstr "A nova tentativa verifica a mesma intenção; não cria outra."
 
-#. Document message key: tax.sales_tax.amount
-#: includes/i18n/class-fb-document-catalog.php
-msgctxt "Document message key: tax.sales_tax.amount"
-msgid "Sales tax amount"
-msgstr "Valor do imposto sobre vendas"
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Revision"
+msgstr "Revisão"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Saving or validating does not activate VERIFACTU. Activation requires separately verified prerequisites."
+msgstr "Guardar ou validar não ativa o VERIFACTU. A ativação exige requisitos verificados separadamente."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Software producer"
+msgstr "Produtor do software"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Submit operation"
+msgstr "Executar operação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Suspend new issuance"
+msgstr "Suspender novas emissões"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System identifier"
+msgstr "Identificador do sistema"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System name"
+msgstr "Nome do sistema"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "System version"
+msgstr "Versão do sistema"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Tax ID"
+msgstr "Identificação fiscal"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The operation was rejected. Reload the current configuration before trying again."
+msgstr "A operação foi rejeitada. Recarregue a configuração atual antes de tentar novamente."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The result is not confirmed. Keep this intention and check its result before starting another operation."
+msgstr "O resultado não está confirmado. Conserve esta intenção e verifique o resultado antes de iniciar outra operação."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unavailable for new operations"
+msgstr "Indisponível para novas operações"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unconfirmed operation"
+msgstr "Operação não confirmada"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Unknown result"
+msgstr "Resultado desconhecido"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Validate"
+msgstr "Validar"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "You are not authorized to perform this operation."
+msgstr "Não tem autorização para realizar esta operação."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "All records"
+msgstr "Todos os registos"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Accepted with errors"
+msgstr "Aceite com erros"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Accepted"
+msgstr "Aceite"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "The selected document could not be checked."
+msgstr "Não foi possível consultar o documento selecionado."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Document custody and remote acceptance are separate. This view does not verify PDF availability."
+msgstr "A conservação do documento e a aceitação remota são independentes. Esta vista não verifica a disponibilidade do PDF."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Reconciliation"
+msgstr "Reconciliação"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Stored document data"
+msgstr "Dados conservados do documento"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Correct optional issuer contact details. The original document and fiscal record are preserved."
+msgstr "Corrija os contactos opcionais do emitente. O documento original e o registo fiscal são preservados."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Optional contact field"
+msgstr "Contacto opcional"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "New value"
+msgstr "Novo valor"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "I confirm this contact correction for the selected document and revision."
+msgstr "Confirmo esta correção de contacto para o documento e a revisão selecionados."
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Create document revision"
+msgstr "Criar revisão documental"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Draft"
+msgstr "Rascunho"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Validated"
+msgstr "Validada"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Active"
+msgstr "Ativa"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "New issuance suspended"
+msgstr "Novas emissões suspensas"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF pending"
+msgstr "PDF pendente"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Custodied; availability not checked"
+msgstr "Conservado; disponibilidade não verificada"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Not checked"
+msgstr "Não verificado"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Verified at the indicated time"
+msgstr "Verificado na data indicada"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF missing"
+msgstr "PDF não disponível"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "PDF integrity error"
+msgstr "Erro de integridade do PDF"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Not required"
+msgstr "Não necessária"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Resolved"
+msgstr "Resolvida"
+
+#: admin/class-fb-vf-operator.php admin/views/verifactu-operator.php
+msgctxt "plugin interface"
+msgid "Needs attention"
+msgstr "Requer atenção"
+
+msgctxt "plugin interface"
+msgid "A new cloud PDF uses one render when completed. Downloads and recovery of the same operation use no additional renders. The saved document design is preserved."
+msgstr "Um novo PDF na nuvem utiliza um render ao ser concluído. Descarregar ou recuperar a mesma operação não utiliza renders adicionais. O design guardado do documento é preservado."
+
+msgctxt "plugin interface"
+msgid "Billing and cloud renders"
+msgstr "Billing e renders na nuvem"
+
+msgctxt "plugin interface"
+msgid "Free visual access connected"
+msgstr "Acesso visual gratuito ligado"
+
+msgctxt "plugin interface"
+msgid "See connection status"
+msgstr "Consultar estado da ligação"
+
+msgctxt "plugin interface"
+msgid "Free renders available — this store"
+msgstr "Renders gratuitos disponíveis — esta loja"
+
+msgctxt "plugin interface"
+msgid "Bonus renders available — shared account"
+msgstr "Renders de pacotes disponíveis — conta partilhada"
+
+msgctxt "plugin interface"
+msgid "Free renders reserved — this store"
+msgstr "Renders gratuitos reservados — esta loja"
+
+msgctxt "plugin interface"
+msgid "Monthly renewal"
+msgstr "Renovação mensal"
+
+msgctxt "plugin interface"
+msgid "Next bonus lot expires (not all credits)"
+msgstr "Próximo pacote a expirar (não todos os créditos)"
+
+msgctxt "plugin interface"
+msgid "Observed balance; reservations are excluded. The service checks availability for each operation."
+msgstr "Saldo observado; as reservas estão excluídas. O serviço verifica a disponibilidade em cada operação."
+
+msgctxt "plugin interface"
+msgid "No renders available in this observation. Wait for the monthly renewal or use a valid bonus balance. Previews do not use renders."
+msgstr "Não há renders disponíveis nesta consulta. Aguarde a renovação mensal ou utilize saldo de pacotes válidos. As pré-visualizações não utilizam renders."
+
+msgctxt "plugin interface"
+msgid "Current render balance unavailable. This does not mean that your balance is zero."
+msgstr "Saldo atual de renders indisponível. Isto não significa que o saldo seja zero."
+
+msgctxt "plugin interface"
+msgid "Previews are free and subject to temporary service limits. Billing and VERIFACTU have separate permissions."
+msgstr "As pré-visualizações são gratuitas e estão sujeitas a limites temporários do serviço. Billing e VERIFACTU têm permissões independentes."
+
+msgctxt "plugin interface"
+msgid "New cloud PDFs are currently unavailable; check the connection status. This is separate from your balance."
+msgstr "Os novos PDF na nuvem estão indisponíveis; consulte o estado da ligação. Isto é independente do saldo."
+
+msgctxt "plugin interface"
+msgid "Before connecting to the cloud"
+msgstr "Antes de ligar à nuvem"
+
+msgctxt "plugin interface"
+msgid "Registration is free and requires no purchase or payment details. Local Free features remain available without an account."
+msgstr "O registo é gratuito e não exige compra nem dados de pagamento. As funções locais Free continuam disponíveis sem conta."
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Local invoice · Minimal Free"
+msgstr "Fatura local · Minimal Free"
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Bonitas cloud · optional service"
+msgstr "Bonitas cloud · serviço opcional"
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "These four layouts and the corporate background are generated by our cloud service. Connect a free account to use them; no Billing purchase is required."
+msgstr "Estes quatro modelos e o fundo corporativo são gerados pelo nosso serviço cloud. Ligue uma conta gratuita para os utilizar; não é necessário comprar Billing."
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Samples of the cloud service; they are not local Dompdf templates."
+msgstr "Amostras do serviço cloud; não são modelos locais do Dompdf."
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Cloud font catalog"
+msgstr "Catálogo de fontes cloud"
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Your cloud design is preserved. Reconnect to use it; these controls apply only to the local template."
+msgstr "O seu design cloud está preservado. Volte a ligar para o utilizar; estes controlos aplicam-se apenas ao modelo local."
+
+#. FB-COM-AJUSTES-P01: local/cloud context and preservation.
+msgctxt "plugin interface"
+msgid "Local settings were not saved because the previous cloud design could not be preserved. Please try again."
+msgstr "As definições locais não foram guardadas porque não foi possível preservar o design cloud anterior. Tente novamente."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Welcome to Facturas Bonitas"
+msgstr "Bem-vindo ao Facturas Bonitas"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Start with your local invoice, or connect a free account to use Bonitas cloud. Choose the option that suits your store."
+msgstr "Comece com a sua fatura local ou ligue uma conta gratuita para utilizar o Bonitas cloud. Escolha a opção mais adequada à sua loja."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Generate your local invoices with Minimal Free, without an account or cloud render allowance."
+msgstr "Gere as suas faturas locais com o Minimal Free, sem conta nem quota de renderizações cloud."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Configure my invoice"
+msgstr "Configurar a minha fatura"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "View templates"
+msgstr "Ver modelos"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Four official templates, fonts, colors, logos and a corporate background, generated by our external PDF service."
+msgstr "Quatro modelos oficiais, tipos de letra, cores, logótipos e fundo empresarial, gerados pelo nosso serviço externo de PDF."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connect a free account and get 10 final renders per month for this store, without a purchase or payment details."
+msgstr "Ligue uma conta gratuita e obtenha 10 renderizações finais por mês para esta loja, sem compra nem dados de pagamento."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "The free allowance renews on the first day of each calendar month (UTC). Unused free renders do not carry over."
+msgstr "A quota gratuita renova-se no primeiro dia de cada mês civil (UTC). As renderizações gratuitas não utilizadas não transitam para o mês seguinte."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connect Bonitas for free"
+msgstr "Ligar o Bonitas gratuitamente"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Connecting is optional. Opening this page does not register your store or send orders or customer data. Review the consent in the connection screen."
+msgstr "A ligação é opcional. Abrir esta página não regista a sua loja nem envia encomendas ou dados de clientes. Consulte o consentimento no ecrã de ligação."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "How cloud renders are counted"
+msgstr "Como são contadas as renderizações cloud"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Previews do not use final renders; technical limits apply."
+msgstr "As pré-visualizações não descontam renderizações finais; aplicam-se limites técnicos."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Downloading a PDF that has already been generated does not use another render."
+msgstr "Descarregar um PDF já gerado não consome outra renderização."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Each new final generation uses one render. Optional render packs provide additional capacity."
+msgstr "Cada nova geração final consome uma renderização. Os pacotes opcionais oferecem capacidade adicional."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Independent add-ons"
+msgstr "Complementos independentes"
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Billing is a separate paid invoicing add-on. A free Bonitas cloud account does not activate Billing."
+msgstr "O Billing é um complemento de faturação pago e independente. Uma conta gratuita do Bonitas cloud não ativa o Billing."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "VERIFACTU is being prepared as a separate add-on for Spain. It is not available through this page."
+msgstr "O VERIFACTU está a ser preparado como complemento independente para Espanha. Não está disponível nesta página."
+
+#. FB-COM-AJUSTES-P02: informational welcome.
+msgctxt "plugin interface"
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+#. FB-COM-AJUSTES-P03: additional final-invoice clarification.
+msgctxt "plugin interface"
+msgid "Only final renders count when completing the invoice for delivery to the end user or customer."
+msgstr "Só contam as renderizações finais ao concluir a fatura para envio ao utilizador final ou cliente."
+
+#: admin/views/tab-bienvenida.php:31
+msgctxt "plugin interface"
+msgid "Bonitas cloud connected"
+msgstr "Bonitas cloud ligado"
+
+msgctxt "plugin interface"
+msgid "We want to help you invoice correctly."
+msgstr "Queremos ajudar a emitir faturas corretamente."
+
+msgctxt "plugin interface"
+msgid "Complete your business details to avoid errors and have everything you need to issue documents and full invoices when needed."
+msgstr "Complete os dados da sua empresa para evitar erros e ter todas as informações necessárias para emitir documentos e faturas completas quando precisar."
+
+msgctxt "plugin interface"
+msgid "Fields marked with * are required to finish setting up Facturas Bonitas."
+msgstr "Os campos marcados com * são necessários para concluir a configuração do Facturas Bonitas."
+
+msgctxt "plugin interface"
+msgid "Complete your business details in General before issuing invoices or courtesy documents."
+msgstr "Complete os dados da sua empresa em Geral antes de emitir faturas ou documentos de cortesia."
+
+msgctxt "plugin interface"
+msgid "Changes not saved. Complete the required fields listed below."
+msgstr "As alterações não foram guardadas. Preencha os campos obrigatórios indicados abaixo."
+
+msgctxt "plugin interface"
+msgid "Document not issued. Complete the business details in Facturas Bonitas > General and review this order."
+msgstr "Documento não emitido. Complete os dados da empresa em Facturas Bonitas > Geral e verifique este pedido."

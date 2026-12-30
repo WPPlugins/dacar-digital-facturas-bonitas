@@ -47,7 +47,14 @@ class FB_Order_Meta_Migration
         '_fb_invoice_generation_updated_at' => '_dacar_fb_invoice_generation_updated_at',
         '_fb_invoice_number' => '_dacar_fb_invoice_number',
         '_fb_invoice_path' => '_dacar_fb_invoice_path',
+        '_fb_invoice_requested' => '_dacar_fb_invoice_requested',
+        '_fb_normal_substitution_from_simplified' => '_dacar_fb_normal_substitution_from_simplified',
         '_fb_numbering_line' => '_dacar_fb_numbering_line',
+        '_fb_rectification_mode' => '_dacar_fb_rectification_mode',
+        '_fb_rectification_type' => '_dacar_fb_rectification_type',
+        '_fb_request_invoice' => '_dacar_fb_request_invoice',
+        '_fb_request_standard_invoice' => '_dacar_fb_request_standard_invoice',
+        '_fb_wants_invoice' => '_dacar_fb_wants_invoice',
     ];
 
     public static function init(): void
@@ -401,79 +408,11 @@ class FB_Order_Meta_Migration
 
     private static function schedule_if_needed(): void
     {
-        $stored_state = get_option(self::STATE_OPTION, null);
-        $state = is_array($stored_state)
-            ? array_replace(self::default_state(), $stored_state)
-            : self::default_state();
+        $state = self::read_state();
         if (self::is_complete() || ($state['status'] ?? '') === 'blocked') {
             return;
         }
-
-        if ($stored_state === null) {
-            $legacy_data_exists = self::legacy_data_exists();
-            if ($legacy_data_exists === false) {
-                self::complete_without_scan();
-                return;
-            }
-        }
-
         self::schedule_next();
-    }
-
-    /**
-     * Check for legacy order metadata without loading or scanning every order.
-     *
-     * One key is queried at a time because a single OR meta query makes
-     * WooCommerce create one join per key in both order storage engines.
-     * A null result keeps the conservative full migration path enabled.
-     */
-    private static function legacy_data_exists(): ?bool
-    {
-        if (!function_exists('wc_get_orders')) {
-            return null;
-        }
-
-        foreach (array_keys(self::META_MAP) as $legacy_key) {
-            try {
-                $order_ids = wc_get_orders([
-                    'limit' => 1,
-                    'orderby' => 'ID',
-                    'order' => 'ASC',
-                    'return' => 'ids',
-                    'meta_query' => [
-                        [
-                            'key' => $legacy_key,
-                            'compare' => 'EXISTS',
-                        ],
-                    ],
-                ]);
-            } catch (\Throwable $error) {
-                return null;
-            }
-
-            if (!is_array($order_ids)) {
-                return null;
-            }
-            if ($order_ids !== []) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static function complete_without_scan(): void
-    {
-        $existing = get_option(self::MARKER_OPTION, null);
-        if ($existing === null) {
-            add_option(self::MARKER_OPTION, self::TARGET_VERSION, '', false);
-        } else {
-            update_option(self::MARKER_OPTION, self::TARGET_VERSION, false);
-        }
-
-        if (self::is_complete() && function_exists('wp_clear_scheduled_hook')) {
-            wp_clear_scheduled_hook(self::CRON_HOOK);
-        }
     }
 
     private static function schedule_next(): void

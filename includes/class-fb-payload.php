@@ -156,6 +156,10 @@ class FB_Payload {
             return $type;
         }
 
+        if (isset($payload['meta']['origin']) && $payload['meta']['origin'] === FB_Document_Origin::MANUAL) {
+            return 'manual_document';
+        }
+
         return 'simplified_invoice';
     }
 
@@ -163,7 +167,11 @@ class FB_Payload {
     {
         $value = sanitize_key((string) $value);
         $allowed = [
-            'generic_invoice', 'simplified_invoice',
+            'generic_invoice',
+            'simplified_invoice',
+            'standard_invoice',
+            'rectified_invoice',
+            'manual_document',
             'courtesy_document',
         ];
 

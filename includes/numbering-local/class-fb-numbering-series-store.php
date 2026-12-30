@@ -33,6 +33,20 @@ class FB_Numbering_Series_Store
             return false;
         }
 
+        try {
+            return self::validate_or_migrate_schema();
+        } catch (\UnexpectedValueException $error) {
+            $step = $error->getMessage();
+            FB_Logger::log('ERROR', 'numbering_schema_read_failed', [
+                'error_code' => preg_match('/^schema_[a-z_]{1,48}$/D', $step) ? $step : 'schema_read_invalid',
+            ]);
+
+            return false;
+        }
+    }
+
+    private static function validate_or_migrate_schema(): bool
+    {
         $series_table = self::series_table_name();
         $assignments_table = self::assignments_table_name();
         $legacy_series_table = self::legacy_series_table_name();
@@ -95,14 +109,9 @@ class FB_Numbering_Series_Store
                 return false;
             }
 
-            if (
-                !self::valid_table_pair($series_table, $assignments_table)
-                || !self::migrate_schema_option()
-            ) {
-                return false;
-            }
-
-            return (string) get_option(self::SCHEMA_OPTION, '') === self::SCHEMA_VERSION;
+            // Each branch validates the pair that will be active before a rename.
+            return self::migrate_schema_option()
+                && (string) get_option(self::SCHEMA_OPTION, '') === self::SCHEMA_VERSION;
         } finally {
             self::release_mysql_lock($migration_lock);
         }
@@ -242,7 +251,7 @@ class FB_Numbering_Series_Store
             return self::error_result('series_schema_unavailable');
         }
 
-        $lock_name = self::lock_name($plan_scope, $document_type, $series, $year);
+        $lock_name = self::lock_name($plan_scope, $document_type, $series);
         if (!self::acquire_mysql_lock($lock_name)) {
             return self::error_result('series_lock_unavailable');
         }
@@ -266,6 +275,9 @@ class FB_Numbering_Series_Store
                 return $existing;
             }
 
+            if ($plan_scope === 'free' && self::has_transfer_intent()) {
+                throw new \RuntimeException('local_numbering_transferred_to_cerebro');
+            }
             $state = self::find_state_for_update($plan_scope, $document_type, $series, $year);
             if (empty($state)) {
                 $now = self::now();
@@ -558,6 +570,7 @@ class FB_Numbering_Series_Store
         }
 
         $clauses = [];
+        $identifiers = [];
         foreach ($renames as $source => $target) {
             $source_identifier = self::quote_identifier($source);
             $target_identifier = self::quote_identifier($target);
@@ -571,16 +584,43 @@ class FB_Numbering_Series_Store
                 return false;
             }
             $clauses[] = $source_identifier . ' TO ' . $target_identifier;
+            $identifiers[] = $source;
+            $identifiers[] = $target;
         }
 
-        return $clauses !== [] && $wpdb->query('RENAME TABLE ' . implode(', ', $clauses)) !== false;
+        if ($clauses === []) {
+            return false;
+        }
+
+        $supports_identifiers = $wpdb->has_cap('identifier_placeholders');
+        if ($supports_identifiers && count($renames) === 2) {
+            $query = $wpdb->prepare(
+                // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedIdentifierPlaceholder -- The capability check limits %i to supporting WordPress versions.
+                'RENAME TABLE %i TO %i, %i TO %i',
+                $identifiers[0], $identifiers[1], $identifiers[2], $identifiers[3]
+            );
+        } elseif ($supports_identifiers && count($renames) === 4) {
+            $query = $wpdb->prepare(
+                // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedIdentifierPlaceholder -- The capability check limits %i to supporting WordPress versions.
+                'RENAME TABLE %i TO %i, %i TO %i, %i TO %i, %i TO %i',
+                $identifiers[0], $identifiers[1], $identifiers[2], $identifiers[3],
+                $identifiers[4], $identifiers[5], $identifiers[6], $identifiers[7]
+            );
+        } else {
+            $query = 'RENAME TABLE ' . implode(', ', $clauses);
+        }
+
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Legacy clauses contain only identifiers validated by quote_identifier() above.
+        return $wpdb->query($query) !== false;
     }
 
     private static function atomic_rename_supported(): bool
     {
         global $wpdb;
 
-        $raw_version = strtolower((string) $wpdb->get_var('SELECT VERSION()'));
+        $raw_version = $wpdb->get_var('SELECT VERSION()');
+        self::require_schema_result(is_string($raw_version) && $raw_version !== '', 'schema_server_version');
+        $raw_version = strtolower($raw_version);
         if (!preg_match('/([0-9]+\.[0-9]+\.[0-9]+)/', $raw_version, $match)) {
             return false;
         }
@@ -613,6 +653,7 @@ class FB_Numbering_Series_Store
         }
 
         $columns = $wpdb->get_results("SHOW FULL COLUMNS FROM {$quoted}", ARRAY_A);
+        self::require_schema_result(is_array($columns), 'schema_table_columns');
         $column_names = [];
         foreach ((array) $columns as $column) {
             $column_names[] = (string) ($column['Field'] ?? '');
@@ -627,6 +668,7 @@ class FB_Numbering_Series_Store
         }
 
         $rows = $wpdb->get_results("SHOW INDEX FROM {$quoted}", ARRAY_A);
+        self::require_schema_result(is_array($rows), 'schema_table_indexes');
         $indexes = [];
         foreach ((array) $rows as $row) {
             $name = (string) ($row['Key_name'] ?? '');
@@ -685,18 +727,16 @@ class FB_Numbering_Series_Store
     {
         global $wpdb;
 
-        $quoted = self::quote_identifier($table);
-        if ($quoted === '') {
-            return '';
-        }
-
+        $quoted = self::schema_identifier($table);
         $row = $wpdb->get_row("SHOW CREATE TABLE {$quoted}", ARRAY_A);
-        $values = is_array($row) ? array_values($row) : [];
-        $create = (string) ($values[1] ?? '');
-        $create = preg_replace('/^CREATE TABLE `[^`]+`/', 'CREATE TABLE `__table__`', $create);
+        $create = $row['Create Table'] ?? null;
+        self::require_schema_result(is_string($create) && $create !== '', 'schema_table_definition');
+        $create = preg_replace('/^CREATE TABLE (?:`[^`]+`|[A-Za-z0-9_]+)(?=\s*\()/i', 'CREATE TABLE `__table__`', $create, 1, $normalized);
         $create = preg_replace('/\sAUTO_INCREMENT=[0-9]+/', '', (string) $create);
 
-        return $create === '' ? '' : hash('sha256', $create);
+        self::require_schema_result($normalized === 1 && is_string($create) && $create !== '', 'schema_table_definition');
+
+        return hash('sha256', $create);
     }
 
     private static function table_triggers_fingerprint(string $table): string
@@ -707,75 +747,107 @@ class FB_Numbering_Series_Store
             $wpdb->prepare('SHOW TRIGGERS WHERE `Table` = %s', $table),
             ARRAY_A
         );
+        self::require_schema_result(is_array($rows), 'schema_table_triggers');
         $normalized = [];
-        foreach ((array) $rows as $row) {
+        foreach ($rows as $row) {
             unset($row['Trigger'], $row['Table'], $row['Created']);
             ksort($row);
             $normalized[] = $row;
         }
 
-        return hash('sha256', (string) wp_json_encode($normalized));
+        return self::schema_digest($normalized, 'schema_table_triggers');
     }
 
     private static function table_data_fingerprint(string $table): string
     {
         global $wpdb;
 
-        $quoted = self::quote_identifier($table);
-        if ($quoted === '') {
-            return '';
-        }
-
+        $quoted = self::schema_identifier($table);
         $rows = $wpdb->get_results("SELECT * FROM {$quoted} ORDER BY id ASC", ARRAY_A);
+        self::require_schema_result(is_array($rows), 'schema_table_data');
 
-        return hash('sha256', (string) wp_json_encode((array) $rows));
+        return self::schema_digest($rows, 'schema_table_data');
     }
 
     private static function auto_increment_is_equivalent(string $left, string $right): bool
     {
         $left_state = self::auto_increment_state($left);
         $right_state = self::auto_increment_state($right);
-        if ($left_state === [] || $right_state === []) {
-            return false;
-        }
-
         if ($left_state['next'] === $right_state['next']) {
             return true;
         }
 
-        return $left_state['next'] >= $left_state['minimum_next']
-            && $right_state['next'] >= $right_state['minimum_next'];
+        return $left_state['next'] > $left_state['max_id']
+            && $right_state['next'] > $right_state['max_id'];
     }
 
     /**
-     * @return array{next:int,minimum_next:int}|array{}
+     * @return array{next:int,max_id:int}
      */
     private static function auto_increment_state(string $table): array
     {
         global $wpdb;
 
-        $quoted = self::quote_identifier($table);
-        if ($quoted === '') {
-            return [];
-        }
-
+        $quoted = self::schema_identifier($table);
         $status = $wpdb->get_row(
             $wpdb->prepare('SHOW TABLE STATUS LIKE %s', self::escape_like($table)),
             ARRAY_A
         );
-        $max_id = (int) $wpdb->get_var("SELECT COALESCE(MAX(id), 0) FROM {$quoted}");
-        $next = max(1, (int) ($status['Auto_increment'] ?? 1));
+        $next = self::schema_integer($status['Auto_increment'] ?? null, 1, 'schema_auto_increment');
+        $max_id = self::schema_integer(
+            $wpdb->get_var("SELECT COALESCE(MAX(id), 0) FROM {$quoted}"),
+            0,
+            'schema_table_max_id'
+        );
 
-        return ['next' => $next, 'minimum_next' => $max_id + 1];
+        return ['next' => $next, 'max_id' => $max_id];
     }
 
     private static function table_row_count(string $table): int
     {
         global $wpdb;
 
-        $quoted = self::quote_identifier($table);
+        $quoted = self::schema_identifier($table);
 
-        return $quoted === '' ? -1 : (int) $wpdb->get_var("SELECT COUNT(*) FROM {$quoted}");
+        return self::schema_integer($wpdb->get_var("SELECT COUNT(*) FROM {$quoted}"), 0, 'schema_table_count');
+    }
+
+    private static function schema_identifier(string $table): string
+    {
+        $quoted = self::quote_identifier($table);
+        if ($quoted === '') {
+            throw new \UnexpectedValueException('schema_table_identifier');
+        }
+
+        return $quoted;
+    }
+
+    private static function schema_digest(array $rows, string $step): string
+    {
+        $json = wp_json_encode($rows);
+        self::require_schema_result(is_string($json), $step);
+
+        return hash('sha256', $json);
+    }
+
+    private static function schema_integer($raw, int $minimum, string $step): int
+    {
+        $value = is_string($raw) || is_int($raw)
+            ? filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => $minimum]])
+            : false;
+        self::require_schema_result($value !== false, $step);
+
+        return $value;
+    }
+
+    private static function require_schema_result(bool $valid, string $step): void
+    {
+        global $wpdb;
+
+        // Check before another query can replace wpdb's error state.
+        if (!$valid || $wpdb->last_error !== '') {
+            throw new \UnexpectedValueException(esc_html($step));
+        }
     }
 
     private static function migrate_schema_option(): bool
@@ -828,6 +900,7 @@ class FB_Numbering_Series_Store
         global $wpdb;
 
         $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', self::escape_like($table)));
+        self::require_schema_result($found === null || is_string($found), 'schema_table_exists');
 
         return $found === $table;
     }
@@ -840,6 +913,7 @@ class FB_Numbering_Series_Store
             $wpdb->prepare('SHOW TABLE STATUS LIKE %s', self::escape_like($table)),
             ARRAY_A
         );
+        self::require_schema_result(is_array($row), 'schema_table_engine');
         $engine = is_array($row) ? strtolower((string) ($row['Engine'] ?? '')) : '';
 
         return $engine === 'innodb';
@@ -879,9 +953,145 @@ class FB_Numbering_Series_Store
         $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock_name));
     }
 
-    private static function lock_name(string $plan_scope, string $document_type, string $series, int $year): string
+    private static function lock_name(string $plan_scope, string $document_type, string $series): string
     {
-        return 'dacar_fb_numbering_' . md5($plan_scope . '|' . $document_type . '|' . $series . '|' . $year);
+        global $wpdb;
+        $scope = $plan_scope === 'free' ? 'free' : $plan_scope . '|' . $document_type . '|' . $series;
+        return 'dacar_fb_numbering_' . md5($wpdb->prefix . '|' . $scope);
+    }
+
+    public static function has_transfer_intent(): bool
+    {
+        return self::transfer_intent('simplificada') !== null || self::transfer_intent('free_cortesia') !== null;
+    }
+
+    public static function transfer_intent(string $line): ?array
+    {
+        global $wpdb;
+        if (!in_array($line, ['simplificada', 'free_cortesia'], true)) {
+            return null;
+        }
+        $raw = $wpdb->get_var($wpdb->prepare(
+            "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+            self::transfer_option($line)
+        ));
+        if ($wpdb->last_error !== '') {
+            throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+        }
+        if ($raw === null) {
+            return null;
+        }
+        $intent = maybe_unserialize($raw);
+        if (!is_array($intent) || !isset($intent['transfer'], $intent['installation_id'], $intent['site_id'])) {
+            throw new \RuntimeException('fb_numbering_transfer_state_invalid');
+        }
+        return $intent;
+    }
+
+    /**
+     * Persist the freeze before handing the snapshot to the signed connector.
+     * This lock is the same one used by every local allocation of this series.
+     */
+    public static function freeze_free_series(string $line, string $series, callable $build): array
+    {
+        global $wpdb;
+        if (!in_array([$line, $series], [['simplificada', 'fsfr'], ['free_cortesia', 'dcfr']], true)
+            || !self::ensure_schema()) {
+            throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+        }
+        $key = self::lock_name('free', $line, $series);
+        if (!self::acquire_mysql_lock($key)) {
+            throw new \RuntimeException('fb_numbering_transfer_busy');
+        }
+        try {
+            $existing = self::transfer_intent($line);
+            if ($existing !== null) {
+                return $existing;
+            }
+            $series_table = self::series_table_name();
+            $assignments_table = self::assignments_table_name();
+            $series_identifier = self::quote_identifier($series_table);
+            $assignments_identifier = self::quote_identifier($assignments_table);
+            if ($series_identifier === '' || $assignments_identifier === '') {
+                throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+            }
+
+            $supports_identifiers = $wpdb->has_cap('identifier_placeholders');
+            if ($supports_identifiers) {
+                $counters_query = $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedIdentifierPlaceholder -- The capability check limits %i to supporting WordPress versions.
+                    'SELECT exercise_year, last_counter FROM %i WHERE plan_scope = %s AND document_type = %s AND series = %s ORDER BY exercise_year',
+                    $series_table, 'free', $line, $series
+                );
+            } else {
+                $counters_query = $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- WordPress before 6.2 requires the validated identifier here.
+                    'SELECT exercise_year, last_counter FROM ' . $series_identifier
+                    . ' WHERE plan_scope = %s AND document_type = %s AND series = %s ORDER BY exercise_year',
+                    'free', $line, $series
+                );
+            }
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Both branches prepare the values and either bind or validate the table identifier.
+            $counters = $wpdb->get_results($counters_query, ARRAY_A);
+            if (!is_array($counters) || $wpdb->last_error !== '') {
+                throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+            }
+
+            if ($supports_identifiers) {
+                $assignments_query = $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedIdentifierPlaceholder -- The capability check limits %i to supporting WordPress versions.
+                    'SELECT document_key, exercise_year, sequence_value, padding, formatted_number FROM %i WHERE plan_scope = %s AND document_type = %s AND series = %s',
+                    $assignments_table, 'free', $line, $series
+                );
+            } else {
+                $assignments_query = $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- WordPress before 6.2 requires the validated identifier here.
+                    'SELECT document_key, exercise_year, sequence_value, padding, formatted_number FROM ' . $assignments_identifier
+                    . ' WHERE plan_scope = %s AND document_type = %s AND series = %s',
+                    'free', $line, $series
+                );
+            }
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Both branches prepare the values and either bind or validate the table identifier.
+            $assignments = $wpdb->get_results($assignments_query, ARRAY_A);
+            if (!is_array($assignments) || $wpdb->last_error !== '') {
+                throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+            }
+            $intent = $build($counters, $assignments);
+            $option = self::transfer_option($line);
+            $inserted = $wpdb->query($wpdb->prepare(
+                "INSERT INTO {$wpdb->options} (option_name, option_value, autoload)
+                SELECT %s, %s, 'off' WHERE IS_USED_LOCK(%s) = CONNECTION_ID()",
+                $option, maybe_serialize($intent), $key
+            ));
+            if ($inserted !== 1) {
+                throw new \RuntimeException('fb_numbering_transfer_state_unavailable');
+            }
+            wp_cache_delete($option, 'options');
+            wp_cache_delete('notoptions', 'options');
+            return $intent;
+        } finally {
+            self::release_mysql_lock($key);
+        }
+    }
+
+    public static function confirm_free_transfer(string $line, array $intent, string $hash): bool
+    {
+        $stored = self::transfer_intent($line);
+        if ($stored === null || $stored['transfer'] !== $intent['transfer']
+            || $stored['site_id'] !== $intent['site_id'] || $stored['installation_id'] !== $intent['installation_id']) {
+            return false;
+        }
+        if (isset($stored['receipt'])) {
+            return hash_equals($stored['receipt'], $hash);
+        }
+        $stored['receipt'] = $hash;
+        update_option(self::transfer_option($line), $stored, false);
+        return (self::transfer_intent($line)['receipt'] ?? '') === $hash;
+    }
+
+    private static function transfer_option(string $line): string
+    {
+        return 'dacar_fb_numbering_transfer_v1_' . $line;
     }
 
     private static function migration_lock_name(): string

@@ -18,6 +18,12 @@ class FB_Document_Adapter_Resolver
                 : null;
         }
 
+        if ($origin->key() === FB_Document_Origin::MANUAL) {
+            return class_exists(__NAMESPACE__ . '\\FB_Manual_Document_Adapter')
+                ? new FB_Manual_Document_Adapter()
+                : null;
+        }
+
         return null;
     }
 }

@@ -11,6 +11,8 @@ if (!defined('ABSPATH')) {
 class FB_Document_Origin {
 
     public const WOOCOMMERCE = 'woocommerce';
+    public const MANUAL = 'manual';
+
     /** @var string */
     private $key;
 
@@ -22,6 +24,11 @@ class FB_Document_Origin {
     public static function woocommerce()
     {
         return new self(self::WOOCOMMERCE);
+    }
+
+    public static function manual()
+    {
+        return new self(self::MANUAL);
     }
 
     public function key()

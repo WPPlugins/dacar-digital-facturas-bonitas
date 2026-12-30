@@ -47,8 +47,8 @@ class FB_PDF {
             return false;
         }
         $options->set('chroot', $chroot);
-        $options->set('fontDir', $font_cache);
         $options->set('fontCache', $font_cache);
+        $options->set('fontDir', $font_cache);
         $dompdf = new Dompdf($options);
         $dompdf->loadHtml($html);
         $dompdf->setPaper('A4', 'portrait');

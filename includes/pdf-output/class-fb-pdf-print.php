@@ -65,11 +65,14 @@ class FB_PDF_Print {
             self::fail(404);
         }
 
-        if (!class_exists(__NAMESPACE__ . '\\FB_Document_Output_Facade')) {
+        if (!class_exists(__NAMESPACE__ . '\\FB_PDF_Output_Locator')) {
             self::fail(404);
         }
 
-        $path = FB_Document_Output_Facade::locate($order);
+        $issued_reference = FB_Admin::requested_issued_pdf_reference();
+        $path = $issued_reference !== ''
+            ? FB_Admin::get_issued_cabina_path($order_id, 'fiscal', $issued_reference)
+            : FB_PDF_Output_Locator::get_current_invoice_path($order);
         if ($path === '') {
             self::fail(404);
         }
@@ -84,6 +87,9 @@ class FB_PDF_Print {
             admin_url('admin-post.php')
         );
 
+        if ($issued_reference !== '') {
+            $download_url = add_query_arg('dacar_fb_issued_reference', rawurlencode($issued_reference), $download_url);
+        }
         $attachment_url = add_query_arg(
             [
                 'disposition' => 'attachment',
@@ -99,14 +105,14 @@ class FB_PDF_Print {
         <head>
             <meta charset="<?php echo esc_attr(get_bloginfo('charset')); ?>">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title><?php echo esc_html__('Print invoice', 'dacar-digital-facturas-bonitas'); ?></title>
+            <title><?php echo esc_html_x('Print invoice', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></title>
             <?php self::print_assets(); ?>
         </head>
         <body>
             <div class="fb-print-toolbar">
-                <button type="button" id="fb-print-button"><?php echo esc_html__('Print', 'dacar-digital-facturas-bonitas'); ?></button>
-                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View PDF', 'dacar-digital-facturas-bonitas'); ?></a>
-                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Download PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <button type="button" id="fb-print-button"><?php echo esc_html_x('Print', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></button>
+                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html_x('View PDF', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></a>
+                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html_x('Download PDF', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></a>
             </div>
             <iframe id="fb-print-frame" class="fb-print-frame" src="<?php echo esc_url($download_url); ?>"></iframe>
         </body>
@@ -130,11 +136,15 @@ class FB_PDF_Print {
             self::fail(404);
         }
 
-        if (!class_exists(__NAMESPACE__ . '\\FB_Document_Output_Facade') || !self::courtesy_document_key_matches($order_id, $document_key)) {
+        $issued_reference = FB_Admin::requested_issued_pdf_reference();
+        if (!class_exists(__NAMESPACE__ . '\\FB_Courtesy_Output_Locator')
+            || ($issued_reference === '' && !self::courtesy_document_key_matches($order_id, $document_key))) {
             self::fail(404);
         }
 
-        $path = FB_Document_Output_Facade::locate($order);
+        $path = $issued_reference !== ''
+            ? FB_Admin::get_issued_cabina_path($order_id, 'courtesy', $issued_reference)
+            : FB_Courtesy_Output_Locator::get_current_courtesy_document_path($order);
         if ($path === '') {
             self::fail(404);
         }
@@ -150,6 +160,9 @@ class FB_PDF_Print {
             admin_url('admin-post.php')
         );
 
+        if ($issued_reference !== '') {
+            $download_url = add_query_arg('dacar_fb_issued_reference', rawurlencode($issued_reference), $download_url);
+        }
         $attachment_url = add_query_arg(
             [
                 'disposition' => 'attachment',
@@ -165,14 +178,14 @@ class FB_PDF_Print {
         <head>
             <meta charset="<?php echo esc_attr(get_bloginfo('charset')); ?>">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title><?php echo esc_html__('Print courtesy receipt', 'dacar-digital-facturas-bonitas'); ?></title>
+            <title><?php echo esc_html_x('Print courtesy receipt', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></title>
             <?php self::print_assets(); ?>
         </head>
         <body>
             <div class="fb-print-toolbar">
-                <button type="button" id="fb-print-button"><?php echo esc_html__('Print', 'dacar-digital-facturas-bonitas'); ?></button>
-                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View PDF', 'dacar-digital-facturas-bonitas'); ?></a>
-                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html__('Download PDF', 'dacar-digital-facturas-bonitas'); ?></a>
+                <button type="button" id="fb-print-button"><?php echo esc_html_x('Print', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></button>
+                <a href="<?php echo esc_url($download_url); ?>" target="_blank" rel="noopener"><?php echo esc_html_x('View PDF', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></a>
+                <a href="<?php echo esc_url($attachment_url); ?>"><?php echo esc_html_x('Download PDF', 'plugin interface', 'dacar-digital-facturas-bonitas'); ?></a>
             </div>
             <iframe id="fb-print-frame" class="fb-print-frame" src="<?php echo esc_url($download_url); ?>"></iframe>
         </body>

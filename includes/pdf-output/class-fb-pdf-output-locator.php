@@ -17,6 +17,21 @@ class FB_PDF_Output_Locator {
             return '';
         }
 
+        try {
+            if (FB_Local_Emission_Store::has($order_id)) {
+                return FB_Local_Output_Commit::resolve($order_id, false);
+            }
+            // Consumers may hold a WC_Order created before generation.
+            $order_or_id = FB_Local_Emission_Store::order($order_id);
+        } catch (\RuntimeException $error) { return ''; }
+
+        if ($order_or_id instanceof \WC_Order) {
+            $cloud = FB_Storage::selected_cloud_invoice_output($order_or_id);
+            if ($cloud !== null) {
+                return $cloud['path'] ?? '';
+            }
+        }
+
         $legacy_path = class_exists(__NAMESPACE__ . '\\FB_Order_Meta')
             ? FB_Order_Meta::get($order_or_id, '_dacar_fb_invoice_path', true, '')
             : '';

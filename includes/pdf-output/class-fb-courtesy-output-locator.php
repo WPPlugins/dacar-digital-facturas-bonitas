@@ -17,6 +17,14 @@ class FB_Courtesy_Output_Locator
             return '';
         }
 
+        try {
+            if (FB_Local_Emission_Store::has($order_id)) {
+                return FB_Local_Output_Commit::resolve($order_id, true);
+            }
+            // Consumers may hold a WC_Order created before generation.
+            $order_or_id = FB_Local_Emission_Store::order($order_id);
+        } catch (\RuntimeException $error) { return ''; }
+
         $path = class_exists(__NAMESPACE__ . '\\FB_Order_Meta')
             ? FB_Order_Meta::get($order_or_id, '_dacar_fb_courtesy_document_path', true, '')
             : '';

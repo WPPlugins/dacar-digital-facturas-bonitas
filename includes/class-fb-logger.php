@@ -45,7 +45,7 @@ class FB_Logger {
     }
 
     /**
-     * Gate logger (raw, single-line).
+     * Gate logger (raw, single-line) for Fase 0.5 evidence.
      * Writes to fb-gate-0-5.log in the same private log directory.
      */
     public static function gate_log($message)

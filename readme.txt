@@ -1,120 +1,106 @@
 === Facturas Bonitas – PDF Invoices for WooCommerce ===
 Contributors: gabydacar
-Tags: woocommerce, pdf invoices, invoicing, receipts, pdf
+Tags: woocommerce, pdf invoices, invoicing, receipts, invoice templates
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-PDF invoices and courtesy receipts for WooCommerce, with local generation, email attachments and sixteen supported locales.
+PDF invoices and order receipts for WooCommerce. Add your logo and colours with 4 cloud templates and 10 free cloud PDFs per store each month.
 
 == Description ==
 
-= Beautiful PDF documents for your WooCommerce orders =
+Give customers a PDF that looks like it came from your store. Choose one of four Bonitas cloud designs, add your logo and brand colours, and preview the result before sending it. Each connected store gets 10 free final PDFs per month, with no credit card required. Previews don’t use your monthly allowance.
 
-Your customers notice the details. Give the documents they receive the same care as the rest of your store. Facturas Bonitas by DACAR Digital turns WooCommerce orders into clear, professional PDF invoices and courtesy receipts, created and stored directly in your WordPress installation.
+Prefer to keep PDF generation in WordPress? The built-in Minimal template works locally without a DACAR Digital account. Stores based in Spain can issue simplified invoices or non-fiscal courtesy receipts. Stores based elsewhere can issue non-fiscal courtesy receipts.
 
-Free allows invoice or non-fiscal courtesy receipt selection in every WooCommerce country. Spanish stores retain simplified invoices; other stores use a generic invoice title. The issuer must verify applicable requirements. [Check where you can invoice with Facturas Bonitas](https://dacardigital.com/facturas-bonitas/disponibilidad/).
+= Generate PDFs in WordPress =
 
-= From order to PDF, inside WooCommerce =
+* Set up your issuer details and preview the Minimal template.
+* Generate PDFs through the usual WooCommerce order workflow.
+* Use a text logo and an optional text watermark. Minimal includes layouts for VAT-style and US sales-tax presentation.
+* Use the PDF lookup to view, download or print an existing document by document number or WooCommerce order ID. When applicable, customers can receive the PDF with their WooCommerce email or access it from My Account.
+* Generate and store local PDFs in your WordPress installation. This works without a DACAR Digital account and uses no cloud renders.
 
-* Generate the applicable document when a WooCommerce order is completed.
-* Choose invoice or courtesy receipt for new documents in any country; Spanish invoice behavior is preserved.
-* View, download and print your PDFs from the document list.
-* Attach documents to the applicable WooCommerce emails.
-* Let customers access their documents from My Account.
-* Keep PDF generation and storage local, without sending order data to DACAR Digital to create the document.
+The local Minimal layout supports up to ten product lines. WooCommerce supplies the products, prices, discounts, shipping and taxes. Facturas Bonitas uses the saved order amounts in the PDF.
 
-WooCommerce supplies the products, quantities, amounts and taxes. Facturas Bonitas presents those saved values in the PDF; it does not change your order totals or calculate a different tax result.
+= Personalise your PDFs with Bonitas cloud =
 
-= A clean Minimal design, with your identity =
+Connect a free DACAR Digital account to save your design. Choose fonts, a watermark, a footer and a background to go with your logo and colours. DACAR Digital’s servers generate the cloud PDFs.
 
-Free includes the Minimal template, with layouts for VAT-style and US sales-tax presentation. The selected mode governs new documents. The store country distinguishes the existing Spanish simplified invoice from a general invoice, without certifying fiscal compliance in any country.
+Generating a final cloud PDF uses one render. Downloading an existing PDF uses none. The free allowance renews on the first day of each calendar month at 00:00 UTC. Unused free renders expire at renewal. You can buy additional render packs from your DACAR Digital account.
 
-Add your business name as a text logo, choose left or centre alignment, select one of two included backgrounds and use an optional text watermark. Check the local preview before generating documents.
+Billing is a separate add-on for additional invoicing and document management features.
 
-Free supports up to ten product lines per document. It uses the main product description, limited to sixty characters and displayed on one line, to keep the layout clear and consistent.
+= Languages =
 
-= Sixteen supported locales =
-
-Both the interface and document labels are available in Spanish, English (US and UK), French, German, Italian and Portuguese (Portugal and Brazil): es_ES, en_US, en_GB, fr_FR, de_DE, it_IT, pt_PT and pt_BR.
-
-Free includes a shared Latin American Spanish translation base with es_AR, es_MX, es_UY, es_PE, es_CO, es_CL, es_PR and es_EC for both the interface and document labels. Regional number, currency and date presentation is explicit; the order currency and WooCommerce amounts are preserved. The common base is not a new WordPress language selector.
-
-When updating from an earlier version, stores outside Spain retain courtesy receipts until the user selects invoice in the normal settings. Existing PDFs, numbering and document identities are preserved.
-
-The interface follows the standard WordPress language settings. Existing documents retain their original language and identity. Choosing a language does not change where invoicing is available.
-
-= See the result before choosing =
-
-[Explore Facturas Bonitas](https://dacardigital.com/facturas-bonitas/) or [try the product demo](https://dacardigital.com/demo-facturas-bonitas/). The demo lets you explore the wider product and its editions; some design options shown there belong to paid editions. The screenshots below show Free itself with sample data.
-
-== Requirements ==
-
-* WordPress 6.0 or later.
-* An active, compatible version of WooCommerce.
-* PHP 7.4 or later with the DOM and mbstring extensions.
+The interface follows your WordPress language settings. The plugin includes Spanish (Spain and eight Latin American variants), English (US and UK), French, German, Italian and Portuguese (Portugal and Brazil). Documents use the currency from the WooCommerce order.
 
 == Installation ==
 
-1. Install and activate WooCommerce.
-2. Install Facturas Bonitas from WordPress, or upload its ZIP from Plugins > Add New Plugin.
-3. Activate the plugin and open Facturas Bonitas in the administration menu.
-4. Complete the issuer details and review the document and design settings.
-5. Check the local preview, then use your normal WooCommerce order workflow.
+1. Install and activate WooCommerce and Facturas Bonitas.
+2. Open **Facturas Bonitas** in the WordPress administration menu. In the **Welcome** tab, choose **Configure my invoice** to set up local PDF generation.
+3. Complete your issuer details, check the document type and use the local preview.
+4. To use Bonitas cloud, choose **Connect Bonitas for free**. Sign in to your DACAR Digital account or create one and confirm your email. Complete the connection for the store that started the request.
+
+Requires WordPress 6.0 or later, an active WooCommerce installation and PHP 7.4 or later with DOM and mbstring.
 
 == Frequently Asked Questions ==
 
-= Can I generate invoices in my country? =
+= Can I use Facturas Bonitas without an account? =
 
-The normal settings allow invoice or courtesy receipt selection in every country. An invoice outside Spain uses a generic title and WooCommerce amounts. Check invoice content and tax presentation against the requirements for your activity and country and consult your tax adviser if uncertain. Technical availability is not worldwide fiscal certification. [See current availability](https://dacardigital.com/facturas-bonitas/disponibilidad/).
+Yes. Use Minimal to generate PDFs within WordPress. An account is required only to connect the optional Bonitas cloud service.
+
+= Which document can my store issue? =
+
+The store’s WooCommerce base country determines the options for new documents. Stores based in Spain can use simplified invoices or non-fiscal courtesy receipts. Stores based elsewhere use non-fiscal courtesy receipts for new documents. If you update from a version that allowed invoices outside Spain, this change applies to new documents. You can still look up and retrieve existing PDFs. Check the document and tax details required for your activity before issuing a fiscal document.
 
 = What is a courtesy receipt? =
 
-It is a PDF document that presents the order clearly and helps you maintain a consistent business image. It is labelled as a courtesy receipt and includes a visible non-fiscal notice. It has no fiscal validity and does not replace an invoice.
+A courtesy receipt summarises a WooCommerce order and is labelled as a non-fiscal document. Use it when you want to share a record of the order without issuing a fiscal invoice.
 
-= Are PDFs generated automatically? =
+= How do I retrieve an existing PDF? =
 
-Yes. Completing an applicable WooCommerce order generates the local document according to the store's selected document mode. You can then view, download or print it from Facturas Bonitas.
+Open the PDF lookup in Facturas Bonitas and enter the document number or WooCommerce order ID. Choose the document type when the order has more than one document. You can view, download or print the original PDF when it is available. The lookup works with the base plugin.
 
-= What can I customise in Free? =
+= What happens when I reach the free cloud allowance? =
 
-The included Minimal design offers a text logo, left or centre alignment, two backgrounds and an optional text watermark. Free supports ten product lines, using the main product description with a sixty-character limit and one-line presentation. Other visual options and templates shown in the product demo may belong to paid editions.
+When your balance reaches zero, you can still preview cloud designs and download PDFs already stored on your site. Previews have their own technical limits. To generate a new PDF locally, choose Minimal in the invoice settings. Minimal PDFs do not use renders. The free allowance renews at the start of the next calendar month in UTC.
 
-= Does it support multiple languages? =
+= What happens if my store loses its connection? =
 
-Free includes the sixteen locales listed above for both its interface and document labels. The interface follows WordPress language settings. This does not imply a separate language choice per customer or tested integration with a multilingual-store plugin.
+Minimal works without a connection when your store uses local numbering. If your store has transferred numbering to DACAR Digital, new documents require the numbering service, even when you select Minimal for the PDF. Reconnect before issuing new documents in a transferred series. PDFs already stored on your site remain available.
 
-= Does Facturas Bonitas change amounts or taxes? =
+== External Services ==
 
-No. It uses the order data already calculated and saved by WooCommerce. Prices, taxes, discounts and shipping remain WooCommerce's responsibility.
+Bonitas cloud is provided by DACAR Digital. Its servers associate your store with your account, store cloud design settings and assets, generate PDF previews and final documents, and manage the render allowance. Connecting is optional and requires your authorisation.
 
-= Can customers receive or download their documents? =
+* **Connecting a store.** DACAR Digital processes your account details, store URL and technical installation identifiers to authenticate the account and link the store. A new account requires email confirmation.
+* **Working on a cloud design.** The service receives the selected visual settings and assets, such as a logo, watermark or background image, to save the design and render previews.
+* **Generating a final PDF.** The service receives the document data needed for generation, including issuer information, order lines, amounts and taxes, and billing or recipient details when used in the document. The plugin also uses the connection to check service access and render availability and to retrieve cloud PDFs.
+* **Using Minimal locally.** WordPress generates and stores the PDF. A store with local numbering can generate it without contacting DACAR Digital.
+* **Using DACAR Digital for numbering.** If the store has transferred its numbering, the service receives the issuer, order and document data needed to assign and verify the number. WordPress still generates the Minimal PDF on the store.
+* **Disconnecting or uninstalling.** A confirmed disconnection removes local connection credentials. Uninstalling retains documents, numbering, settings and connection data for reinstallation.
 
-When applicable, the document is attached to the relevant WooCommerce email and is accessible from My Account. Authorised administrators can also view, download and print it from the plugin's document list.
-
-= Where are PDFs and personal data stored? =
-
-PDFs and their references are stored locally and linked to the order. Free does not send order data to DACAR Digital to generate the PDF. Personal data follows WooCommerce's privacy and retention tools; the plugin also supplies suggested privacy-policy text for you to review.
-
-= What happens if I uninstall the plugin? =
-
-Technical tasks are cleared. Documents, numbering, order references and settings are retained to avoid accidental loss of business records.
-
-= Does installing the plugin guarantee tax compliance? =
-
-No. Your store's data, configuration and applicable obligations determine the suitability of a document. Review the invoice content and tax presentation required for your activity and country, and consult your tax adviser if uncertain.
+[Bonitas cloud registration](https://dacardigital.com/bonitas-gratis/), [DACAR Digital terms](https://dacardigital.com/condiciones-generales-contratacion/) and [privacy policy](https://dacardigital.com/politica-privacidad/).
 
 == Screenshots ==
 
-1. Free issuer settings in English, using fictitious business details in a real WordPress installation.
-2. A simplified invoice for a Spain-based store: real Free PDF output in English, with sample WooCommerce order data.
-3. A US-style courtesy receipt: real Free PDF output in English, with sample order data and a visible non-fiscal notice.
+1. Facturas Bonitas settings in WordPress, with sample issuer details.
+2. A simplified invoice for a store based in Spain, generated with the local Minimal template.
+3. A courtesy receipt with US-style amounts and a visible non-fiscal notice, generated with the local Minimal template.
 
 == Changelog ==
+
+= 0.5.0 =
+* Add the optional Bonitas cloud connection, four cloud templates and 10 free final renders per connected store each month.
+* Add a Welcome tab with separate entry points for Minimal and Bonitas cloud.
+* Improve lookup of previously issued PDFs by document number or WooCommerce order ID.
+* Limit new fiscal documents to stores based in Spain. Stores based elsewhere can issue non-fiscal courtesy receipts.
+* Prepare compatibility with the separate Billing add-on.
 
 = 0.4.1 =
 * Add Spanish variants for Argentina, Mexico, Uruguay, Peru, Colombia, Chile, Puerto Rico and Ecuador to the interface and document labels, alongside the eight existing locales.
@@ -159,8 +145,8 @@ No. Your store's data, configuration and applicable obligations determine the su
 
 == Upgrade Notice ==
 
-= 0.4.1 =
-Adds eight Spanish variants, fuller WooCommerce billing details and invoice/courtesy choice in every country. Review local requirements; existing PDFs are preserved.
+= 0.5.0 =
+Adds optional Bonitas cloud. Stores outside Spain issue courtesy receipts for new orders. Existing PDFs remain available.
 
-= 0.4.0 =
-Adds eight locales and international courtesy layouts. Simplified invoicing is available for Spain-based stores; existing PDFs remain unchanged.
+= 0.4.1 =
+Adds eight Spanish variants, fuller WooCommerce billing details and invoice/courtesy choice in every country. Review local requirements. Existing PDFs are preserved.

@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Adds the current order document PDF to selected WooCommerce customer emails.
+ * Adds the current order PDF to selected WooCommerce customer emails.
  */
 class FB_PDF_Email_Attachments {
 
@@ -29,18 +29,26 @@ class FB_PDF_Email_Attachments {
             return $attachments;
         }
 
-        $resolved = self::resolve_current_document_attachment($order);
-        $path = (string) ($resolved['path'] ?? '');
-        $document_type = (string) ($resolved['document_type'] ?? '');
-        $status = (string) ($resolved['status'] ?? 'none');
-        if ($path === '') {
-            $missing_event = $status === 'ambiguous'
-                ? 'email_document_identity_ambiguous'
-                : 'email_document_attachment_missing';
-            self::log('warning', $missing_event, [
+        $invoice_path = class_exists(__NAMESPACE__ . '\\FB_PDF_Output_Locator')
+            ? FB_PDF_Output_Locator::get_current_invoice_path($order)
+            : '';
+        $courtesy_path = class_exists(__NAMESPACE__ . '\\FB_Courtesy_Output_Locator')
+            ? FB_Courtesy_Output_Locator::get_current_courtesy_document_path($order)
+            : '';
+        // Never guess which document is current if both output roots contain a PDF.
+        if ($invoice_path !== '' && $courtesy_path !== '') {
+            self::log('warning', 'email_document_output_ambiguous', [
                 'order_id' => absint($order->get_id()),
                 'email_id' => (string) $email_id,
-                'document_type' => $document_type,
+            ]);
+            return $attachments;
+        }
+        $is_courtesy = $courtesy_path !== '';
+        $path = $is_courtesy ? $courtesy_path : $invoice_path;
+        if ($path === '') {
+            self::log('warning', 'email_document_attachment_missing', [
+                'order_id' => absint($order->get_id()),
+                'email_id' => (string) $email_id,
             ]);
             return $attachments;
         }
@@ -49,55 +57,12 @@ class FB_PDF_Email_Attachments {
             $attachments[] = $path;
         }
 
-        $added_event = $document_type === 'courtesy'
-            ? 'email_courtesy_attachment_added'
-            : 'email_invoice_attachment_added';
-        self::log('info', $added_event, [
+        self::log('info', $is_courtesy ? 'email_courtesy_attachment_added' : 'email_invoice_attachment_added', [
             'order_id' => absint($order->get_id()),
             'email_id' => (string) $email_id,
-            'document_type' => $document_type,
         ]);
 
         return $attachments;
-    }
-
-    /**
-     * @return array{path:string,document_type:string,status:string}
-     */
-    private static function resolve_current_document_attachment(\WC_Order $order): array
-    {
-        // Generation may have persisted the PDF through another order instance.
-        // Read persisted metadata without changing the shared email order object.
-        $persisted_order = clone $order;
-        $persisted_order->read_meta_data(true);
-
-        $document = class_exists(__NAMESPACE__ . '\\FB_Persisted_Document_Identity')
-            ? FB_Persisted_Document_Identity::resolve($persisted_order)
-            : [];
-        $status = sanitize_key((string) ($document['status'] ?? 'none'));
-        if ($status !== 'resolved') {
-            return [
-                'path' => '',
-                'document_type' => '',
-                'status' => $status === 'ambiguous' ? 'ambiguous' : 'none',
-            ];
-        }
-
-        $type = sanitize_key((string) ($document['type'] ?? ''));
-        $path = is_string($document['path'] ?? null) ? (string) $document['path'] : '';
-        if (!in_array($type, ['invoice', 'courtesy'], true) || $path === '') {
-            return [
-                'path' => '',
-                'document_type' => '',
-                'status' => 'none',
-            ];
-        }
-
-        return [
-            'path' => $path,
-            'document_type' => $type,
-            'status' => 'resolved',
-        ];
     }
 
     private static function should_attach_to_email(string $email_id): bool
